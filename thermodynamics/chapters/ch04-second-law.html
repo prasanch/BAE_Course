@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="th" data-course="thermo" data-part="fa" data-chapter="4">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4 · The Second Law of Thermodynamics — Thermodynamics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&amp;family=IBM+Plex+Mono&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../../style.css">
+<script src="../../js/main.js"></script>
+<script src="../../js/analytics.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn nav-toggle" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="brand" href="../index.html"><span class="brand-mark">Δ</span><span class="brand-text"><span class="brand-title">Thermodynamics</span><span class="brand-sub"><span lang="th">อุณหพลศาสตร์และการปรับอากาศ</span><span lang="en">Course notes</span></span></span></a>
+  <div class="controls">
+    <div class="lang-switch" role="group" aria-label="Language"><button data-set-lang="th">ไทย</button><button data-set-lang="en">EN</button><button data-set-lang="both">TH+EN</button></div>
+    <button class="icon-btn theme-toggle" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Chapters"></nav>
+  <div class="scrim"></div>
+  <main class="content"><div class="inner">
+
+<header class="chapter-head">
+  <div class="kicker"><span><span lang="th">บทที่ 4</span><span lang="en">Chapter 4</span></span><span class="chip"><span lang="th">สัปดาห์ที่ 4</span><span lang="en">Week 4</span></span></div>
+  <h1><span lang="th">กฎข้อที่สองของอุณหพลศาสตร์</span><span lang="en">The Second Law of Thermodynamics</span></h1>
+  <p class="lead" lang="th">กฎข้อที่หนึ่งบอกว่าพลังงานอนุรักษ์ แต่ไม่ได้บอก “ทิศทาง” ของกระบวนการ กฎข้อที่สองเติมส่วนนั้นด้วยเอนโทรปี: กระบวนการจริงสร้างเอนโทรปีเสมอ และกระบวนการที่ทำให้เอนโทรปีรวมลดลงเกิดขึ้นไม่ได้</p>
+  <p class="lead" lang="en">The first law says energy is conserved but not which way a process goes. The second law supplies the direction through entropy: real processes always generate entropy, and a process that would lower total entropy cannot happen.</p>
+  <a class="source-link" href="../../Rawdata/Thermodynamics/Thermodynamics_WK4_2ndLaw%20of%20Thermodynamics_Colour.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span lang="th">เอกสารประกอบการสอนต้นฉบับ (PDF)</span><span lang="en">Original lecture notes (PDF)</span></a>
+</header>
+
+<nav class="toc" aria-label="On this page">
+  <span class="label"><span lang="th">ในบทนี้</span><span lang="en">In this chapter</span></span>
+  <ol>
+    <li><a href="#why"><span lang="th">ทำไมต้องมีกฎข้อที่สอง</span><span lang="en">Why a second law?</span></a></li>
+    <li><a href="#statements"><span lang="th">ข้อความของกฎข้อที่สอง</span><span lang="en">Statements of the second law</span></a></li>
+    <li><a href="#balance"><span lang="th">สมดุลเอนโทรปี</span><span lang="en">The entropy balance</span></a></li>
+    <li><a href="#change"><span lang="th">การเปลี่ยนแปลงเอนโทรปี</span><span lang="en">Entropy change formulas</span></a></li>
+    <li><a href="#mixer"><span lang="th">ตัวอย่าง: ถังผสม เกิดขึ้นได้จริงไหม</span><span lang="en">Example: is this mixer possible?</span></a></li>
+    <li><a href="#iron"><span lang="th">ตัวอย่าง: เหล็กร้อนในสระน้ำ</span><span lang="en">Example: hot iron in a lake</span></a></li>
+    <li><a href="#exercises"><span lang="th">แบบฝึกหัด</span><span lang="en">Exercises</span></a></li>
+  </ol>
+</nav>
+
+<!-- ============================================================ -->
+<h2 id="why"><span lang="th">1. ทำไมต้องมีกฎข้อที่สอง</span><span lang="en">1. Why a second law?</span></h2>
+<p lang="th">กฎข้อที่หนึ่ง \(Q = W + \Delta U\) อนุญาตทั้งสองทิศ: งานไฟฟ้าผ่านตัวต้านทานกลายเป็นความร้อน ✓ และใบพัดกวนน้ำกลายเป็นความร้อน ✓ — แต่<strong>ในทางกลับกัน</strong> การให้ความร้อนกับตัวต้านทานไม่ทำให้เกิดกระแสไฟฟ้า และการให้ความร้อนกับน้ำไม่ทำให้ใบพัดหมุนเอง ทั้งที่กฎข้อที่หนึ่งไม่ได้ห้าม</p>
+<p lang="en">The first law \(Q = W + \Delta U\) allows both directions. Electrical work through a resistor becomes heat ✓, and a paddle stirring water becomes heat ✓. But <strong>in reverse</strong>, heating a resistor does not drive a current, and heating water does not spin the paddle — even though the first law doesn’t forbid it.</p>
+<p lang="th">กฎข้อที่สองคือกฎที่บอกว่ากระบวนการใด “เกิดขึ้นเองได้” และใดเกิดไม่ได้</p>
+<p lang="en">The second law is what says which processes can happen on their own and which cannot.</p>
+
+<!-- ============================================================ -->
+<h2 id="statements"><span lang="th">2. ข้อความของกฎข้อที่สอง</span><span lang="en">2. Statements of the second law</span></h2>
+<ol>
+  <li><span lang="th"><strong>Kelvin–Planck:</strong> ไม่มีเครื่องจักรความร้อนใดมีประสิทธิภาพ 100% — ต้องทิ้งความร้อนส่วนหนึ่งให้แหล่งเย็นเสมอ (บทที่ 5)</span><span lang="en"><strong>Kelvin–Planck:</strong> no heat engine can be 100% efficient — some heat must always be rejected to a cold reservoir (Chapter 5).</span></li>
+  <li><span lang="th"><strong>Clausius:</strong> ความร้อนไม่สามารถไหลจากแหล่งอุณหภูมิต่ำไปยังแหล่งอุณหภูมิสูงได้โดยธรรมชาติ — ต้องใส่งาน เช่น ตู้เย็น (บทที่ 6)</span><span lang="en"><strong>Clausius:</strong> heat cannot flow by itself from a colder body to a hotter one — work must be supplied, as in a refrigerator (Chapter 6).</span></li>
+  <li><span lang="th"><strong>เอนโทรปี:</strong> เอนโทรปีของระบบโดดเดี่ยวไม่มีทางลดลง เป็นฟังก์ชันเพิ่มทางเดียวตามเวลา นักวิทยาศาสตร์จึงมองว่าเอนโทรปีบอก “ทิศทางของเวลา” ได้</span><span lang="en"><strong>Entropy:</strong> the entropy of an isolated system never decreases; it is monotonically increasing in time, which is why entropy is said to point the “arrow of time”.</span></li>
+</ol>
+
+<!-- ============================================================ -->
+<h2 id="balance"><span lang="th">3. สมดุลเอนโทรปี</span><span lang="en">3. The entropy balance</span></h2>
+<div class="box key">
+  <span class="label"><span lang="th">สมดุลเอนโทรปี (ระบบเปิด)</span><span lang="en">Entropy balance (open system)</span></span>
+  <div class="math">\[ \frac{dS_{sys}}{dt} = \sum\dot m\,s_{in} - \sum\dot m\,s_{out} + \sum\frac{\dot Q}{T} + \dot S_{gen} \]</div>
+  <p lang="th">\(T\) คืออุณหภูมิ<strong>สัมบูรณ์ (K)</strong> ที่ขอบเขตซึ่งความร้อนข้าม (มักใช้อุณหภูมิสิ่งแวดล้อม) และ \(\dot Q\) เป็นบวกเมื่อความร้อนเข้าระบบ</p>
+  <p lang="en">\(T\) is the <strong>absolute temperature (K)</strong> at the boundary where heat crosses (often the surroundings), and \(\dot Q\) is positive when heat enters the system.</p>
+</div>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>\(\dot S_{gen}\)</th><th><span lang="th">ความหมาย</span><span lang="en">Meaning</span></th></tr></thead>
+  <tbody>
+    <tr><td>\(= 0\)</td><td><span lang="th">กระบวนการผันกลับได้ (อุดมคติ)</span><span lang="en">reversible process (ideal)</span></td></tr>
+    <tr><td>\(&gt; 0\)</td><td><span lang="th">กระบวนการผันกลับไม่ได้ (กระบวนการจริงทุกกระบวนการ)</span><span lang="en">irreversible process (every real process)</span></td></tr>
+    <tr><td>\(&lt; 0\)</td><td><span lang="th">เป็นไปไม่ได้</span><span lang="en">impossible process</span></td></tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="change"><span lang="th">4. การเปลี่ยนแปลงเอนโทรปี</span><span lang="en">4. Entropy change formulas</span></h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th><span lang="th">กรณี</span><span lang="en">Case</span></th><th>\(\Delta S\)</th></tr></thead>
+  <tbody>
+    <tr><td><span lang="th">อุณหภูมิคงที่ (isothermal) เช่น แหล่งความร้อนขนาดใหญ่</span><span lang="en">Isothermal, e.g. a large reservoir</span></td><td>\(\dfrac{Q}{T}\)</td></tr>
+    <tr><td><span lang="th">ของเหลวหรือของแข็ง</span><span lang="en">Liquid or solid</span></td><td>\(m\,c_{avg}\ln\dfrac{T_2}{T_1}\)</td></tr>
+    <tr><td><span lang="th">แก๊ส ความดันคงที่</span><span lang="en">Gas, constant pressure</span></td><td>\(m\,c_{p,avg}\ln\dfrac{T_2}{T_1}\)</td></tr>
+    <tr><td><span lang="th">แก๊ส ปริมาตรคงที่</span><span lang="en">Gas, constant volume</span></td><td>\(m\,c_{v,avg}\ln\dfrac{T_2}{T_1}\)</td></tr>
+    <tr><td><span lang="th">น้ำ/ไอน้ำ</span><span lang="en">Water/steam</span></td><td>\(m(s_2 - s_1)\) <span lang="th">จากตารางไอน้ำ</span><span lang="en">from the steam tables</span></td></tr>
+  </tbody>
+</table>
+</div>
+<div class="box tip">
+  <span class="label"><span lang="th">เครื่องหมาย</span><span lang="en">Signs</span></span>
+  <p lang="th">เมื่อหินร้อน A วางในน้ำเย็น B: ถ้า A เป็นระบบ \(\Delta S_A = -Q_{out}/T\) (ลดลง) ถ้า B เป็นระบบ \(\Delta S_B = +Q_{in}/T\) (เพิ่มขึ้น) และ \(\Delta S_A + \Delta S_B &gt; 0\) เสมอ</p>
+  <p lang="en">For a hot stone A dropped into cold water B: with A as the system \(\Delta S_A = -Q_{out}/T\) (falls); with B as the system \(\Delta S_B = +Q_{in}/T\) (rises); and \(\Delta S_A + \Delta S_B &gt; 0\) always.</p>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="mixer"><span lang="th">5. ตัวอย่าง: ถังผสมนี้เกิดขึ้นได้จริงไหม</span><span lang="en">5. Example: is this mixer possible?</span></h2>
+<section class="example">
+  <header><span class="label"><span lang="th">ตัวอย่าง 4.1</span><span lang="en">Example 4.1</span></span></header>
+  <div class="body">
+    <p lang="th">ถังผสมที่ 0.1 MPa รับน้ำ 10 kg/s ที่ 25 °C และไอน้ำ 0.5 kg/s ที่ 100 °C ปล่อยของเหลวอิ่มตัว 10.5 kg/s สิ่งแวดล้อมอยู่ที่ 20 °C (1) ระบบนี้เกิดขึ้นได้จริงหรือไม่ (2) ถ้าไม่ได้ สิ่งแวดล้อมต้องมีอุณหภูมิเท่าไร</p>
+    <p lang="en">A mixing tank at 0.1 MPa takes 10 kg/s of water at 25 °C and 0.5 kg/s of steam at 100 °C and delivers 10.5 kg/s of saturated liquid. The surroundings are at 20 °C. (1) Is this possible? (2) If not, what surrounding temperature would be needed?</p>
+
+    <h4><span lang="th">คุณสมบัติแต่ละจุด</span><span lang="en">Properties at each state</span></h4>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th><span lang="th">จุด</span><span lang="en">State</span></th><th><span lang="th">สถานะ</span><span lang="en">Phase</span></th><th>\(h\) (kJ/kg)</th><th>\(s\) (kJ/kg·K)</th><th><span lang="th">ตาราง</span><span lang="en">Table</span></th></tr></thead>
+      <tbody>
+        <tr><td>1 · 25 °C</td><td><span lang="th">ของเหลวอัด</span><span lang="en">Compressed liquid</span></td><td>104.83</td><td>0.3672</td><td><span lang="th">A-4 (\(f\) ที่ 25 °C)</span><span lang="en">A-4 (\(f\) at 25 °C)</span></td></tr>
+        <tr><td>2 · 100 °C</td><td><span lang="th">ไอร้อนยิ่งยวด (\(T_{sat} = 99.61\,{}^\circ\text{C}\))</span><span lang="en">Superheated (\(T_{sat} = 99.61\,{}^\circ\text{C}\))</span></td><td>2675.8</td><td>7.3611</td><td><span lang="th">A-6 ที่ 0.1 MPa</span><span lang="en">A-6 at 0.1 MPa</span></td></tr>
+        <tr><td>3 · 99.61 °C</td><td><span lang="th">ของเหลวอิ่มตัว</span><span lang="en">Saturated liquid</span></td><td>417.51</td><td>1.3028</td><td><span lang="th">A-5 ที่ 100 kPa</span><span lang="en">A-5 at 100 kPa</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="box warn" style="margin:8px 0 12px">
+      <span class="label"><span lang="th">แก้ไขจากสไลด์</span><span lang="en">Correction to the slides</span></span>
+      <p lang="th">สไลด์ใช้ \(h_2 = 2687.5,\ s_2 = 8.4489\) ซึ่งเป็นค่าที่ <strong>0.01 MPa</strong> ใน A-6 — ที่ 0.1 MPa, 100 °C ค่าที่ถูกคือ \(h_2 = 2675.8,\ s_2 = 7.3611\) ข้อสรุปยังเหมือนเดิม แต่ตัวเลข \(\dot S_{gen}\) เปลี่ยน</p>
+      <p lang="en">The slides use \(h_2 = 2687.5,\ s_2 = 8.4489\), the <strong>0.01 MPa</strong> values in A-6. At 0.1 MPa and 100 °C the correct values are \(h_2 = 2675.8,\ s_2 = 7.3611\). The conclusion is unchanged, but the \(\dot S_{gen}\) value changes.</p>
+    </div>
+
+    <h4><span lang="th">สมดุลพลังงาน</span><span lang="en">Energy balance</span></h4>
+    <div class="math">\[ \dot Q_{in} = \dot m_3h_3 - \dot m_1h_1 - \dot m_2h_2 = 10.5(417.51) - 10(104.83) - 0.5(2675.8) = 1997.7\ \text{kW} \]</div>
+    <p lang="th">ค่าเป็นบวก → ความร้อนต้อง<strong>ไหลเข้า</strong>ถังเกือบ 2 MW จากสิ่งแวดล้อมที่ 20 °C ทั้งที่ของในถังร้อนกว่า 20 °C ทุกจุด — ขัดกับข้อความของ Clausius ทันที</p>
+    <p lang="en">Positive → almost 2 MW of heat must <strong>flow into</strong> the tank from 20 °C surroundings, although everything inside is hotter than 20 °C — which already violates the Clausius statement.</p>
+
+    <h4><span lang="th">(1) สมดุลเอนโทรปี</span><span lang="en">(1) Entropy balance</span></h4>
+    <p lang="th">ไหลคงที่ \(dS_{sys}/dt = 0\):</p><p lang="en">Steady flow, \(dS_{sys}/dt = 0\):</p>
+    <div class="math">\[ \dot S_{gen} = \dot m_3s_3 - \dot m_1s_1 - \dot m_2s_2 - \frac{\dot Q_{in}}{T_{surr}} = 13.679 - 3.672 - 3.681 - \frac{1997.7}{293.15} = -0.49\ \text{kW/K} \]</div>
+    <div class="answer"><span class="label"><span lang="th">คำตอบ</span><span lang="en">Answer</span></span><span lang="th">\(\dot S_{gen} &lt; 0\) → ระบบนี้<strong>เกิดขึ้นไม่ได้</strong></span><span lang="en">\(\dot S_{gen} &lt; 0\) → this process is <strong>impossible</strong></span></div>
+
+    <h4><span lang="th">(2) อุณหภูมิสิ่งแวดล้อมที่ต้องการ</span><span lang="en">(2) Required surrounding temperature</span></h4>
+    <p lang="th">ต้องการ \(\dot S_{gen} \ge 0\):</p><p lang="en">We need \(\dot S_{gen} \ge 0\):</p>
+    <div class="math">\[ \frac{1997.7}{T_{surr}} \le 13.679 - 3.672 - 3.681 = 6.326 \;\Rightarrow\; T_{surr} \ge 315.8\ \text{K} \approx 42.6\,{}^\circ\text{C} \]</div>
+    <p class="small muted" lang="th">(ข้อ 2 ไม่มีเฉลยในสไลด์ — นี่คือคำตอบจากสมดุลเอนโทรปีโดยตรง)</p>
+    <p class="small muted" lang="en">(Part 2 is not solved on the slides; this is the answer straight from the entropy balance.)</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<h2 id="iron"><span lang="th">6. ตัวอย่าง: เหล็กหล่อร้อนในสระน้ำ</span><span lang="en">6. Example: hot cast iron in a lake</span></h2>
+<section class="example">
+  <header><span class="label"><span lang="th">ตัวอย่าง 4.2</span><span lang="en">Example 4.2</span></span></header>
+  <div class="body">
+    <p lang="th">เหล็กหล่อ 50 kg ที่ 500 K ถูกโยนลงสระน้ำขนาดใหญ่ที่ 285 K ความจุความร้อนจำเพาะเฉลี่ยของเหล็ก 0.45 kJ/kg·K จงหา (1) การเปลี่ยนแปลงเอนโทรปีของเหล็ก (2) ของสระน้ำ (3) เอนโทรปีที่เกิดขึ้น</p>
+    <p lang="en">A 50 kg cast-iron block at 500 K is dropped into a large lake at 285 K. The iron’s average specific heat is 0.45 kJ/kg·K. Find (1) the entropy change of the iron, (2) of the lake, (3) the entropy generated.</p>
+    <p lang="th">เหล็กเย็นลงจนเท่าอุณหภูมิสระ (\(T_2 = 285\) K) ส่วนสระใหญ่มากจนอุณหภูมิไม่เปลี่ยน</p>
+    <p lang="en">The iron cools to the lake temperature (\(T_2 = 285\) K); the lake is so large its temperature does not change.</p>
+    <h4><span lang="th">(1) เหล็กหล่อ</span><span lang="en">(1) Cast iron</span></h4>
+    <div class="math">\[ \Delta S_{iron} = m\,c_{avg}\ln\frac{T_2}{T_1} = 50(0.45)\ln\frac{285}{500} = -12.65\ \text{kJ/K} \]</div>
+    <h4><span lang="th">(2) สระน้ำ</span><span lang="en">(2) Lake</span></h4>
+    <div class="math">\[ Q_{lake} = Q_{iron,out} = m\,c\,\Delta T = 50(0.45)(500 - 285) = 4837.5\ \text{kJ},\qquad \Delta S_{lake} = \frac{Q}{T} = \frac{4837.5}{285} = 16.97\ \text{kJ/K} \]</div>
+    <h4><span lang="th">(3) เอนโทรปีที่เกิดขึ้น</span><span lang="en">(3) Entropy generated</span></h4>
+    <div class="math">\[ S_{gen} = \Delta S_{iron} + \Delta S_{lake} = -12.65 + 16.97 = 4.32\ \text{kJ/K} \]</div>
+    <div class="answer"><span class="label"><span lang="th">คำตอบ</span><span lang="en">Answer</span></span><span lang="th">\(S_{gen} = 4.32\) kJ/K &gt; 0 → กระบวนการผันกลับไม่ได้ (ตามที่คาด)</span><span lang="en">\(S_{gen} = 4.32\) kJ/K &gt; 0 → irreversible, as expected</span></div>
+    <p class="small" lang="th">หน่วยของเอนโทรปีรวมคือ kJ/K (สไลด์เขียน kJ/kg·K ซึ่งเป็นหน่วยของเอนโทรปีจำเพาะ) และหน่วยของความจุความร้อนจำเพาะคือ kJ/kg·K</p>
+    <p class="small" lang="en">Total entropy is in kJ/K (the slide writes kJ/kg·K, which is the unit of specific entropy), and specific heat is in kJ/kg·K.</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<h2 id="exercises"><span lang="th">แบบฝึกหัด</span><span lang="en">Exercises</span></h2>
+<div class="exercises">
+  <div class="exercise"><div class="q"><span class="n">1.</span><div class="qbody">
+    <p lang="th">ความร้อน 1000 kJ ไหลจากแหล่งร้อน 800 K ไปยังแหล่งเย็น 300 K จงหาเอนโทรปีที่เกิดขึ้น และอธิบายว่าถ้าไหลกลับทิศจะเกิดอะไร</p>
+    <p lang="en">1000 kJ of heat flows from a reservoir at 800 K to one at 300 K. Find the entropy generated, and explain what the reverse direction would mean.</p>
+    <details class="solution"><summary><span lang="th">ดูเฉลย</span><span lang="en">Show solution</span></summary><div class="sol-body">
+      <div class="math">\[ S_{gen} = -\frac{1000}{800} + \frac{1000}{300} = -1.25 + 3.33 = 2.08\ \text{kJ/K} \]</div>
+      <p lang="th">ถ้ากลับทิศจะได้ \(S_{gen} = -2.08\) kJ/K &lt; 0 → เป็นไปไม่ได้ ตรงกับข้อความของ Clausius</p>
+      <p lang="en">Reversed, \(S_{gen} = -2.08\) kJ/K &lt; 0 → impossible, matching the Clausius statement.</p>
+    </div></details>
+  </div></div></div>
+
+  <div class="exercise"><div class="q"><span class="n">2.</span><div class="qbody">
+    <p lang="th">น้ำ 2 kg (\(c = 4.18\) kJ/kg·K) ถูกให้ความร้อนจาก 20 °C เป็น 80 °C จงหาการเปลี่ยนแปลงเอนโทรปีของน้ำ</p>
+    <p lang="en">2 kg of water (\(c = 4.18\) kJ/kg·K) is heated from 20 °C to 80 °C. Find its entropy change.</p>
+    <details class="solution"><summary><span lang="th">ดูเฉลย</span><span lang="en">Show solution</span></summary><div class="sol-body">
+      <div class="math">\[ \Delta S = 2(4.18)\ln\frac{353.15}{293.15} = 1.557\ \text{kJ/K} \]</div>
+      <p lang="th">ต้องใช้อุณหภูมิเคลวินในลอการิทึมเสมอ</p><p lang="en">Always use kelvins inside the logarithm.</p>
+    </div></details>
+  </div></div></div>
+
+  <div class="exercise"><div class="q"><span class="n">3.</span><div class="qbody">
+    <p lang="th">มีผู้อ้างว่าเครื่องยนต์รับความร้อน 100 kJ จากแหล่ง 500 K และให้งาน 70 kJ โดยทิ้งความร้อน 30 kJ ที่ 300 K เป็นไปได้หรือไม่</p>
+    <p lang="en">A claimed engine takes 100 kJ from a 500 K source, delivers 70 kJ of work and rejects 30 kJ at 300 K. Is this possible?</p>
+    <details class="solution"><summary><span lang="th">ดูเฉลย</span><span lang="en">Show solution</span></summary><div class="sol-body">
+      <div class="math">\[ S_{gen} = -\frac{100}{500} + \frac{30}{300} = -0.2 + 0.1 = -0.1\ \text{kJ/K} &lt; 0 \]</div>
+      <p lang="th">เป็นไปไม่ได้ — ประสิทธิภาพที่อ้าง 70% สูงกว่าค่าสูงสุดของคาร์โนต์ \(1 - 300/500 = 40\%\) (บทที่ 5)</p>
+      <p lang="en">Impossible — the claimed 70% efficiency exceeds the Carnot limit \(1 - 300/500 = 40\%\) (Chapter 5).</p>
+    </div></details>
+  </div></div></div>
+</div>
+
+<nav class="pager" id="pager" aria-label="Chapter navigation"></nav>
+
+  </div></main>
+</div>
+</body>
+</html>

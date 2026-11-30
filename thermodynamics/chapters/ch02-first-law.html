@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="th" data-course="thermo" data-part="fa" data-chapter="2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2 · The First Law of Thermodynamics — Thermodynamics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&amp;family=IBM+Plex+Mono&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../../style.css">
+<script src="../../js/main.js"></script>
+<script src="../../js/analytics.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn nav-toggle" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="brand" href="../index.html"><span class="brand-mark">Δ</span><span class="brand-text"><span class="brand-title">Thermodynamics</span><span class="brand-sub"><span lang="th">อุณหพลศาสตร์และการปรับอากาศ</span><span lang="en">Course notes</span></span></span></a>
+  <div class="controls">
+    <div class="lang-switch" role="group" aria-label="Language"><button data-set-lang="th">ไทย</button><button data-set-lang="en">EN</button><button data-set-lang="both">TH+EN</button></div>
+    <button class="icon-btn theme-toggle" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Chapters"></nav>
+  <div class="scrim"></div>
+  <main class="content"><div class="inner">
+
+<header class="chapter-head">
+  <div class="kicker"><span><span lang="th">บทที่ 2</span><span lang="en">Chapter 2</span></span><span class="chip"><span lang="th">สัปดาห์ที่ 2</span><span lang="en">Week 2</span></span></div>
+  <h1><span lang="th">กฎข้อที่หนึ่งของอุณหพลศาสตร์</span><span lang="en">The First Law of Thermodynamics</span></h1>
+  <p class="lead" lang="th">พลังงานไม่สูญหายและไม่เกิดขึ้นใหม่ แค่เปลี่ยนรูป บทนี้เรียนแก๊สอุดมคติ สมการพลังงาน \(Q = W + \Delta E\) สำหรับระบบปิด และใช้ร่วมกับตารางไอน้ำในบทที่ 1 แก้โจทย์ลูกสูบและถังแข็งเกร็ง</p>
+  <p class="lead" lang="en">Energy is neither created nor destroyed, only converted. This chapter covers ideal gases, the energy balance \(Q = W + \Delta E\) for closed systems, and uses the steam tables of Chapter 1 to solve piston and rigid-tank problems.</p>
+  <a class="source-link" href="../../Rawdata/Thermodynamics/Thermodynamics_WK2_1stLawOfThermodynamics_AfterClass%C2%ADStudent.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span lang="th">เอกสารประกอบการสอนต้นฉบับ (PDF)</span><span lang="en">Original lecture notes (PDF)</span></a>
+</header>
+
+<nav class="toc" aria-label="On this page">
+  <span class="label"><span lang="th">ในบทนี้</span><span lang="en">In this chapter</span></span>
+  <ol>
+    <li><a href="#law"><span lang="th">กฎข้อที่หนึ่ง</span><span lang="en">The first law</span></a></li>
+    <li><a href="#ideal"><span lang="th">แก๊สอุดมคติ</span><span lang="en">Ideal gases</span></a></li>
+    <li><a href="#cv"><span lang="th">ความจุความร้อนจำเพาะ</span><span lang="en">Specific heats</span></a></li>
+    <li><a href="#balance"><span lang="th">สมการพลังงานของระบบปิด</span><span lang="en">Energy balance for a closed system</span></a></li>
+    <li><a href="#piston"><span lang="th">ตัวอย่าง: ลูกสูบความดันคงที่</span><span lang="en">Example: constant-pressure piston</span></a></li>
+    <li><a href="#tank"><span lang="th">ตัวอย่าง: ถังแข็งเกร็ง</span><span lang="en">Example: rigid tank</span></a></li>
+    <li><a href="#exercises"><span lang="th">แบบฝึกหัด</span><span lang="en">Exercises</span></a></li>
+  </ol>
+</nav>
+
+<!-- ============================================================ -->
+<h2 id="law"><span lang="th">1. กฎข้อที่หนึ่งของอุณหพลศาสตร์</span><span lang="en">1. The first law of thermodynamics</span></h2>
+<div class="box def">
+  <span class="label"><span lang="th">กฎข้อที่หนึ่ง — การอนุรักษ์พลังงาน</span><span lang="en">First law — conservation of energy</span></span>
+  <p lang="th">พลังงานรวมของระบบโดดเดี่ยว (ซึ่งไม่มีพลังงานและมวลข้ามขอบเขต) มีค่าคงที่ พลังงานเปลี่ยนจากรูปหนึ่งไปอีกรูปหนึ่งได้ แต่สร้างขึ้นใหม่หรือทำลายไม่ได้</p>
+  <p lang="en">The total energy of an isolated system (no energy or matter crosses its boundary) is constant; energy can be transformed from one form to another but can be neither created nor destroyed.</p>
+</div>
+<p lang="th">ในวิชานี้เน้นสารในสถานะแก๊สเป็นหลัก เพราะงานทางวิศวกรรมส่วนใหญ่ใช้ประโยชน์จากแก๊สหรือไอ</p>
+<p lang="en">This course focuses mostly on gases and vapors, since most engineering devices put the substance to work in that state.</p>
+
+<!-- ============================================================ -->
+<h2 id="ideal"><span lang="th">2. แก๊สอุดมคติ</span><span lang="en">2. Ideal gases</span></h2>
+<ul>
+  <li><span lang="th"><strong>Boyle (1662):</strong> ที่อุณหภูมิคงที่ ปริมาตรของแก๊สแปรผกผันกับความดัน</span><span lang="en"><strong>Boyle (1662):</strong> at constant temperature, gas volume is inversely proportional to pressure.</span></li>
+  <li><span lang="th"><strong>Charles (1802):</strong> ที่ความดันคงที่ ปริมาตรของแก๊สแปรผันตรงกับอุณหภูมิสัมบูรณ์</span><span lang="en"><strong>Charles (1802):</strong> at constant pressure, gas volume is directly proportional to absolute temperature.</span></li>
+</ul>
+<div class="box key">
+  <span class="label"><span lang="th">สมการแก๊สอุดมคติ</span><span lang="en">Ideal-gas equation</span></span>
+  <div class="math">\[ Pv = RT \qquad\Longleftrightarrow\qquad PV = mRT = N R_u T, \qquad R = \frac{R_u}{M},\quad m = MN \]</div>
+  <p lang="th">\(P\) ความดันสัมบูรณ์, \(T\) อุณหภูมิสัมบูรณ์ (K), \(v\) ปริมาตรจำเพาะ, \(V\) ปริมาตร, \(R\) ค่าคงที่ของแก๊สนั้น, \(R_u = 8.314\) kJ/kmol·K ค่าคงที่สากลของแก๊ส, \(M\) มวลโมเลกุล (ตาราง A-1), \(N\) จำนวนโมล, \(m\) มวล</p>
+  <p lang="en">\(P\) absolute pressure, \(T\) absolute temperature (K), \(v\) specific volume, \(V\) volume, \(R\) the gas constant of that gas, \(R_u = 8.314\) kJ/kmol·K the universal gas constant, \(M\) molar mass (Table A-1), \(N\) number of moles, \(m\) mass.</p>
+</div>
+<div class="box warn">
+  <span class="label"><span lang="th">หมายเหตุจากสไลด์</span><span lang="en">Note on the slide</span></span>
+  <p lang="th">สไลด์เขียนว่า \(Pv = mR_uT\) ซึ่งหน่วยไม่สอดคล้อง รูปที่ถูกต้องคือ \(PV = mRT\) หรือ \(PV = NR_uT\) (ใช้ \(V\) ตัวใหญ่ = ปริมาตรรวม)</p>
+  <p lang="en">The slide writes \(Pv = mR_uT\), which is dimensionally inconsistent. The correct forms are \(PV = mRT\) or \(PV = NR_uT\) (capital \(V\) = total volume).</p>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="cv"><span lang="th">3. ความจุความร้อนจำเพาะของแก๊สอุดมคติ</span><span lang="en">3. Specific heats of ideal gases</span></h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th><span lang="th">ชนิดแก๊ส</span><span lang="en">Gas type</span></th><th><span lang="th">ตัวอย่าง</span><span lang="en">Examples</span></th><th>\(C_v\)</th><th>\(C_p = C_v + R\)</th><th>\(\gamma = C_p/C_v\)</th></tr></thead>
+  <tbody>
+    <tr><td><span lang="th">อะตอมเดี่ยว</span><span lang="en">Monatomic</span></td><td>He, Ne, Ar</td><td>\(\tfrac32 R\)</td><td>\(\tfrac52 R\)</td><td>\(\tfrac53\)</td></tr>
+    <tr><td><span lang="th">สองอะตอม</span><span lang="en">Diatomic</span></td><td>O₂, H₂, N₂</td><td>\(\tfrac52 R\)</td><td>\(\tfrac72 R\)</td><td>\(\tfrac75\)</td></tr>
+  </tbody>
+</table>
+</div>
+<p lang="th">ในตารางนี้ \(R = 8.31\) J/mol·K (ค่าต่อโมล) และ \(\gamma\) ใช้ในกระบวนการแอเดียแบติก (ไม่มีการถ่ายเทความร้อน) ซึ่งเป็นไปตาม \(PV^\gamma = \text{const}\)</p>
+<p lang="en">Here \(R = 8.31\) J/mol·K (per mole), and \(\gamma\) is used in adiabatic processes (no heat transfer), which follow \(PV^\gamma = \text{const}\).</p>
+
+<!-- ============================================================ -->
+<h2 id="balance"><span lang="th">4. สมการพลังงานของระบบปิด</span><span lang="en">4. Energy balance for a closed system</span></h2>
+<figure>
+  <div class="fig">
+    <svg class="diagram" viewBox="0 0 420 220" role="img" aria-label="Piston-cylinder with heat Q added from below and work W done on the piston">
+      <defs><marker id="fl-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" class="t-fa"/></marker>
+      <marker id="fl-ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" class="t-la"/></marker></defs>
+      <path d="M100 30 V180 H240 V30" style="fill:none;stroke:var(--ink-2);stroke-width:3"/>
+      <rect x="103" y="70" width="134" height="22" style="fill:var(--la);opacity:.75"/>
+      <rect x="103" y="92" width="134" height="86" class="fill-soft"/>
+      <text x="170" y="140" text-anchor="middle" style="font-size:14px">gas</text>
+      <line x1="170" y1="66" x2="170" y2="24" class="v1" marker-end="url(#fl-ah2)"/>
+      <text x="180" y="34" class="t-la">W</text>
+      <line x1="170" y1="212" x2="170" y2="186" class="v2" marker-end="url(#fl-ah)"/>
+      <text x="182" y="207" class="t-fa">Q</text>
+      <text x="270" y="92" style="font-size:15px">Q = W + ΔE</text>
+      <text x="270" y="122" class="t-muted" style="font-size:13px">W = W_b + W_other</text>
+      <text x="270" y="146" class="t-muted" style="font-size:13px">ΔE = ΔU + ΔKE + ΔPE</text>
+    </svg>
+  </div>
+  <figcaption><span lang="th">ความร้อนที่ใส่เข้าไป = งานที่ได้ (ลูกสูบเคลื่อน) + พลังงานที่ระบบเก็บไว้</span><span lang="en">Heat added = work done (the piston moves) + energy stored in the system.</span></figcaption>
+</figure>
+
+<div class="box key">
+  <span class="label"><span lang="th">สมการพลังงาน</span><span lang="en">Energy balance</span></span>
+  <div class="math">\[ Q = W + \Delta E, \qquad W = W_b + W_{other}, \qquad \Delta E = \Delta U + \Delta KE + \Delta PE \]</div>
+  <ul>
+    <li><span lang="th">\(Q\) เป็นบวกเมื่อความร้อน<strong>เข้า</strong>ระบบ, \(W\) เป็นบวกเมื่อระบบ<strong>ทำงาน</strong>ออกไป</span><span lang="en">\(Q\) is positive when heat goes <strong>into</strong> the system; \(W\) is positive when the system <strong>does</strong> work.</span></li>
+    <li><span lang="th">\(W_b\) งานจากขอบเขตเคลื่อนที่ (boundary work) — ที่ความดันคงที่ \(W_b = P(V_2 - V_1)\)</span><span lang="en">\(W_b\) is boundary (moving-boundary) work — at constant pressure \(W_b = P(V_2 - V_1)\).</span></li>
+    <li><span lang="th">\(W_{other}\) งานอื่น เช่น ไฟฟ้า ใบพัด — งานที่<strong>ใส่เข้า</strong>ระบบมีเครื่องหมายลบ</span><span lang="en">\(W_{other}\) is other work, e.g. electrical or paddle — work put <strong>into</strong> the system is negative.</span></li>
+    <li><span lang="th">ระบบนิ่ง \(\Delta KE = \Delta PE = 0\) จึงได้ \(Q = W + \Delta U\)</span><span lang="en">For a stationary system \(\Delta KE = \Delta PE = 0\), so \(Q = W + \Delta U\).</span></li>
+  </ul>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="piston"><span lang="th">5. ตัวอย่าง: ลูกสูบที่ความดันคงที่</span><span lang="en">5. Example: a constant-pressure piston</span></h2>
+<section class="example">
+  <header><span class="label"><span lang="th">ตัวอย่าง 2.1</span><span lang="en">Example 2.1</span></span></header>
+  <div class="body">
+    <p lang="th">ลูกสูบบรรจุไออิ่มตัว 25 g ที่ 300 kPa ใส่พลังงานผ่านขดลวดไฟฟ้า 0.2 A จากแหล่ง 120 V เป็นเวลา 5 นาที ขณะเดียวกันสูญเสียความร้อนออก 3.7 kJ โดยความดันคงที่ตลอดกระบวนการ</p>
+    <p lang="en">A piston holds 25 g of saturated water vapor at 300 kPa. An electric heater draws 0.2 A from a 120 V source for 5 minutes while 3.7 kJ of heat is lost, at constant pressure throughout.</p>
+
+    <h4><span lang="th">(ก) แสดงว่าสำหรับระบบปิดที่ความดันคงที่ \(Q - W_{other} = \Delta H\)</span><span lang="en">(a) Show that for a closed system at constant pressure \(Q - W_{other} = \Delta H\)</span></h4>
+    <div class="math">\[ Q = W_b + W_{other} + \Delta U = P(V_2 - V_1) + W_{other} + (U_2 - U_1) \]</div>
+    <p lang="th">เพราะ \(P_1 = P_2 = P\):</p><p lang="en">Since \(P_1 = P_2 = P\):</p>
+    <div class="math">\[ Q - W_{other} = (U_2 + P_2V_2) - (U_1 + P_1V_1) = H_2 - H_1 = \Delta H \]</div>
+    <p lang="th">นี่คือเหตุผลที่นิยามเอนทาลปี \(H = U + PV\) — ที่ความดันคงที่ งานขอบเขตถูก “รวม” อยู่ใน \(\Delta H\) แล้ว</p>
+    <p lang="en">This is why enthalpy \(H = U + PV\) is defined: at constant pressure the boundary work is already folded into \(\Delta H\).</p>
+
+    <h4><span lang="th">(ข) ความดันและอุณหภูมิที่สภาวะสุดท้าย</span><span lang="en">(b) The final pressure and temperature</span></h4>
+    <div class="math">\[ W_{other} = -VI\Delta t = -(120)(0.2)(5\times60) = -7200\ \text{J} = -7.2\ \text{kJ} \qquad (\text{work in}) \]</div>
+    <div class="math">\[ Q = -3.7\ \text{kJ} \qquad (\text{heat lost}) \]</div>
+    <p lang="th">สภาวะ 1: ไออิ่มตัวที่ 300 kPa (A-5) → \(h_1 = h_g = 2724.9\) kJ/kg</p>
+    <p lang="en">State 1: saturated vapor at 300 kPa (A-5) → \(h_1 = h_g = 2724.9\) kJ/kg.</p>
+    <div class="math">\[ Q - W_{other} = m(h_2 - h_1) \;\Rightarrow\; -3.7 - (-7.2) = 0.025\,(h_2 - 2724.9) \;\Rightarrow\; h_2 = 2864.9\ \text{kJ/kg} \]</div>
+    <p lang="th">ที่ \(P_2 = 300\) kPa ค่า \(h_2 &gt; h_g\) → ไอร้อนยิ่งยวด เปิด A-6 ที่ 0.30 MPa: ที่ 200 °C มี \(h = 2865.9\) kJ/kg</p>
+    <p lang="en">At \(P_2 = 300\) kPa, \(h_2 &gt; h_g\) → superheated. A-6 at 0.30 MPa gives \(h = 2865.9\) kJ/kg at 200 °C.</p>
+    <div class="answer"><span class="label"><span lang="th">คำตอบ</span><span lang="en">Answer</span></span>\(P_2 = 300\ \text{kPa},\ T_2 \approx 200\,{}^\circ\text{C}\)</div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<h2 id="tank"><span lang="th">6. ตัวอย่าง: ถังแข็งเกร็ง</span><span lang="en">6. Example: a rigid tank</span></h2>
+<section class="example">
+  <header><span class="label"><span lang="th">ตัวอย่าง 2.2</span><span lang="en">Example 2.2</span></span></header>
+  <div class="body">
+    <p lang="th">ถังแข็งเกร็งถูกแบ่งเป็นสองส่วนเท่ากันด้วยแผ่นกั้น ด้านหนึ่งมีน้ำ 5 kg ที่ 200 kPa, 25 °C อีกด้านเป็นสุญญากาศ เมื่อดึงแผ่นกั้นออก น้ำขยายตัวจนเต็มถังโดยอุณหภูมิคงที่ จงหา (ก) ปริมาตรถัง (ข) ความดันสุดท้าย (ค) ความร้อนที่ถ่ายเท</p>
+    <p lang="en">A rigid tank is split into two equal halves by a partition. One side holds 5 kg of water at 200 kPa and 25 °C; the other is evacuated. The partition is removed and the water expands to fill the tank at constant temperature. Find (a) the tank volume, (b) the final pressure, (c) the heat transfer.</p>
+
+    <p lang="th"><strong>สมมติฐาน:</strong> ถังแข็งเกร็ง → ระบบปิด, ปริมาตรคงที่ \(W_b = 0\), \(W_{other} = 0\), \(\Delta KE = \Delta PE = 0\) ดังนั้น</p>
+    <p lang="en"><strong>Assumptions:</strong> rigid tank → closed system, constant volume so \(W_b = 0\), \(W_{other} = 0\), \(\Delta KE = \Delta PE = 0\). Hence</p>
+    <div class="math">\[ Q = \Delta U = m(u_2 - u_1) \]</div>
+
+    <h4><span lang="th">(ก) ปริมาตรถัง</span><span lang="en">(a) Tank volume</span></h4>
+    <p lang="th">ที่ 25 °C, \(P_{sat} = 3.17\) kPa &lt; 200 kPa → ของเหลวอัด (เย็นยิ่ง) และ 200 kPa ต่ำกว่า 5 MPa จึงใช้ค่าของเหลวอิ่มตัวที่ 25 °C จาก A-4: \(v_1 \approx v_f = 0.001003\) m³/kg, \(u_1 \approx u_f = 104.83\) kJ/kg</p>
+    <p lang="en">At 25 °C, \(P_{sat} = 3.17\) kPa &lt; 200 kPa → compressed (subcooled) liquid, and 200 kPa is below 5 MPa, so use saturated liquid at 25 °C from A-4: \(v_1 \approx v_f = 0.001003\) m³/kg, \(u_1 \approx u_f = 104.83\) kJ/kg.</p>
+    <div class="math">\[ V_{water} = m v_1 = 5(0.001003) = 0.005\ \text{m}^3 \;\Rightarrow\; V_{tank} = 2(0.005) = 0.01\ \text{m}^3 \]</div>
+
+    <h4><span lang="th">(ข) ความดันสุดท้าย</span><span lang="en">(b) Final pressure</span></h4>
+    <div class="math">\[ v_2 = \frac{0.01}{5} = 0.002\ \text{m}^3/\text{kg} \]</div>
+    <p lang="th">ที่ 25 °C: \(v_f = 0.001003 &lt; v_2 &lt; v_g = 43.340\) → ของผสมอิ่มตัว ความดันจึงเป็นความดันอิ่มตัวที่ 25 °C</p>
+    <p lang="en">At 25 °C: \(v_f = 0.001003 &lt; v_2 &lt; v_g = 43.340\) → saturated mixture, so the pressure is the saturation pressure at 25 °C.</p>
+    <div class="answer"><span class="label"><span lang="th">คำตอบ</span><span lang="en">Answer</span></span>\(P_2 = 3.1698\ \text{kPa}\)</div>
+
+    <h4><span lang="th">(ค) ความร้อนที่ถ่ายเท</span><span lang="en">(c) Heat transfer</span></h4>
+    <div class="math">\[ x_2 = \frac{0.002 - 0.001003}{43.340 - 0.001003} = 2.3\times10^{-5} \]</div>
+    <div class="math">\[ u_2 = u_f + x_2 u_{fg} = 104.83 + (2.3\times10^{-5})(2304.3) = 104.883\ \text{kJ/kg} \]</div>
+    <div class="math">\[ Q = m(u_2 - u_1) = 5(104.883 - 104.83) = 5(0.053) \approx 0.26\ \text{kJ} \]</div>
+    <div class="answer"><span class="label"><span lang="th">คำตอบ</span><span lang="en">Answer</span></span><span lang="th">\(Q \approx 0.26\) kJ เข้าระบบ (0.053 kJ ต่อกิโลกรัม) — แทบเป็นศูนย์ เพราะระเหยไปเพียงเล็กน้อยมาก</span><span lang="en">\(Q \approx 0.26\) kJ into the system (0.053 kJ per kg) — almost zero, because only a tiny amount evaporates.</span></div>
+    <div class="box warn" style="margin:12px 0 0">
+      <span class="label"><span lang="th">หมายเหตุจากสไลด์</span><span lang="en">Notes on the slides</span></span>
+      <p lang="th">สไลด์หน้า 12 ได้ \(x = 2.3\times10^{-5}\) แต่หน้า 13 เขียน \(2.5\times10^{-5}\) — ค่าที่ถูกคือ \(2.3\times10^{-5}\) และสไลด์ตอบเป็น kJ/kg (0.0529) ขณะที่โจทย์ถามปริมาณความร้อน จึงต้องคูณมวล 5 kg</p>
+      <p lang="en">Slide 12 gets \(x = 2.3\times10^{-5}\) but slide 13 writes \(2.5\times10^{-5}\); 2.3 is correct. The slide also answers in kJ/kg (0.0529) while the question asks for the heat, so multiply by the 5 kg mass.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<h2 id="exercises"><span lang="th">แบบฝึกหัด</span><span lang="en">Exercises</span></h2>
+<div class="exercises">
+  <div class="exercise"><div class="q"><span class="n">1.</span><div class="qbody">
+    <p lang="th">อากาศ (\(R = 0.287\) kJ/kg·K) 2 kg อยู่ในถังขนาด 1 m³ ที่ 27 °C จงหาความดัน</p>
+    <p lang="en">2 kg of air (\(R = 0.287\) kJ/kg·K) is in a 1 m³ tank at 27 °C. Find the pressure.</p>
+    <details class="solution"><summary><span lang="th">ดูเฉลย</span><span lang="en">Show solution</span></summary><div class="sol-body">
+      <div class="math">\[ P = \frac{mRT}{V} = \frac{2(0.287)(300)}{1} = 172.2\ \text{kPa} \]</div>
+      <p lang="th">อย่าลืมแปลงเป็นเคลวิน: 27 + 273 = 300 K</p><p lang="en">Remember Kelvin: 27 + 273 = 300 K.</p>
+    </div></details>
+  </div></div></div>
+
+  <div class="exercise"><div class="q"><span class="n">2.</span><div class="qbody">
+    <p lang="th">แก๊สในลูกสูบได้รับความร้อน 50 kJ และขยายตัวที่ความดันคงที่ 200 kPa จาก 0.1 m³ เป็น 0.25 m³ จงหาการเปลี่ยนแปลงพลังงานภายใน</p>
+    <p lang="en">A gas in a piston receives 50 kJ of heat and expands at a constant 200 kPa from 0.1 m³ to 0.25 m³. Find the change in internal energy.</p>
+    <details class="solution"><summary><span lang="th">ดูเฉลย</span><span lang="en">Show solution</span></summary><div class="sol-body">
+      <div class="math">\[ W_b = 200(0.25 - 0.1) = 30\ \text{kJ},\qquad \Delta U = Q - W_b = 50 - 30 = 20\ \text{kJ} \]</div>
+    </div></details>
+  </div></div></div>
+
+  <div class="exercise"><div class="q"><span class="n">3.</span><div class="qbody">
+    <p lang="th">ถังแข็งเกร็งบรรจุน้ำ 1 kg เป็นไออิ่มตัวที่ 200 kPa ระบายความร้อนออกจนความดันเหลือ 100 kPa จงหาคุณภาพไอสุดท้าย (A-5: ที่ 200 kPa \(v_g = 0.88578\); ที่ 100 kPa \(v_f = 0.001043,\ v_g = 1.6941\) m³/kg)</p>
+    <p lang="en">A rigid tank holds 1 kg of saturated water vapor at 200 kPa. It is cooled until the pressure is 100 kPa. Find the final quality (A-5: at 200 kPa \(v_g = 0.88578\); at 100 kPa \(v_f = 0.001043,\ v_g = 1.6941\) m³/kg).</p>
+    <details class="solution"><summary><span lang="th">ดูเฉลย</span><span lang="en">Show solution</span></summary><div class="sol-body">
+      <p lang="th">ถังแข็งเกร็ง → ปริมาตรจำเพาะคงที่ \(v_2 = v_1 = 0.88578\) m³/kg</p>
+      <p lang="en">Rigid tank → constant specific volume, \(v_2 = v_1 = 0.88578\) m³/kg.</p>
+      <div class="math">\[ x_2 = \frac{0.88578 - 0.001043}{1.6941 - 0.001043} = 0.523 \]</div>
+    </div></details>
+  </div></div></div>
+</div>
+
+<nav class="pager" id="pager" aria-label="Chapter navigation"></nav>
+
+  </div></main>
+</div>
+</body>
+</html>

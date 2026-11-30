@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="th" data-course="thermo" data-part="la" data-chapter="6">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6 · Ideal & Actual Refrigeration Cycles — Thermodynamics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&amp;family=IBM+Plex+Mono&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../../style.css">
+<script src="../../js/main.js"></script>
+<script src="../../js/analytics.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn nav-toggle" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="brand" href="../index.html"><span class="brand-mark">Δ</span><span class="brand-text"><span class="brand-title">Thermodynamics</span><span class="brand-sub"><span lang="th">อุณหพลศาสตร์และการปรับอากาศ</span><span lang="en">Course notes</span></span></span></a>
+  <div class="controls">
+    <div class="lang-switch" role="group" aria-label="Language"><button data-set-lang="th">ไทย</button><button data-set-lang="en">EN</button><button data-set-lang="both">TH+EN</button></div>
+    <button class="icon-btn theme-toggle" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Chapters"></nav>
+  <div class="scrim"></div>
+  <main class="content"><div class="inner">
+
+<header class="chapter-head">
+  <div class="kicker"><span><span lang="th">บทที่ 6</span><span lang="en">Chapter 6</span></span><span class="chip"><span lang="th">สัปดาห์ที่ 7–8</span><span lang="en">Weeks 7–8</span></span></div>
+  <h1><span lang="th">วัฏจักรทำความเย็นอุดมคติและวัฏจักรจริง</span><span lang="en">Ideal &amp; Actual Refrigeration Cycles</span></h1>
+  <p class="lead" lang="th">ระบบทำความเย็นแบบอัดไอ: คอมเพรสเซอร์ คอนเดนเซอร์ วาล์วลดความดัน และอีวาพอเรเตอร์ อ่านวัฏจักรบนแผนภาพ P–h ของสารทำความเย็น หาค่า COP แล้วดูวิธีเพิ่ม COP ด้วย flash tank, intercooler และระบบหลายคอมเพรสเซอร์/หลายอีวาพอเรเตอร์</p>
+  <p class="lead" lang="en">The vapor-compression refrigeration system: compressor, condenser, expansion valve and evaporator. Read the cycle on a refrigerant’s P–h diagram, find the COP, then see how flash tanks, intercoolers and multi-compressor / multi-evaporator systems raise it.</p>
+  <a class="source-link" href="../../Rawdata/Thermodynamics/Thermodynamics_WK8_RefrigerationCycle_Ideal%20and%20Actual%20Refrigeration%20Cycle-Color.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span lang="th">เอกสารประกอบการสอนต้นฉบับ (PDF)</span><span lang="en">Original lecture notes (PDF)</span></a>
+</header>
+
+<nav class="toc" aria-label="On this page">
+  <span class="label"><span lang="th">ในบทนี้</span><span lang="en">In this chapter</span></span>
+  <ol>
+    <li><a href="#heat"><span lang="th">พื้นฐานเรื่องความร้อน</span><span lang="en">Heat basics</span></a></li>
+    <li><a href="#intro"><span lang="th">การทำความเย็นและการปรับอากาศ</span><span lang="en">Refrigeration &amp; air conditioning</span></a></li>
+    <li><a href="#vcr"><span lang="th">ระบบอัดไอ</span><span lang="en">The vapor-compression system</span></a></li>
+    <li><a href="#ph"><span lang="th">แผนภาพ P–h และ COP</span><span lang="en">The P–h diagram &amp; COP</span></a></li>
+    <li><a href="#r134a"><span lang="th">ตัวอย่าง: R134a</span><span lang="en">Example: R134a</span></a></li>
+    <li><a href="#actual"><span lang="th">วัฏจักรจริง</span><span lang="en">The actual cycle</span></a></li>
+    <li><a href="#increase"><span lang="th">การเพิ่ม COP: flash tank</span><span lang="en">Raising COP: the flash tank</span></a></li>
+    <li><a href="#two-stage"><span lang="th">ตัวอย่าง: ระบบอัดสองขั้น</span><span lang="en">Example: two-stage compression</span></a></li>
+    <li><a href="#multi"><span lang="th">หลายอีวาพอเรเตอร์/คอมเพรสเซอร์</span><span lang="en">Multiple evaporators &amp; compressors</span></a></li>
+    <li><a href="#exercises"><span lang="th">แบบฝึกหัด</span><span lang="en">Exercises</span></a></li>
+  </ol>
+</nav>
+
+<!-- ============================================================ -->
+<h2 id="heat"><span lang="th">1. พื้นฐานเรื่องความร้อน</span><span lang="en">1. Heat basics</span></h2>
+<ul>
+  <li><span lang="th"><strong>อุณหภูมิ</strong> บอก “ระดับ” ของความร้อนเทียบกับจุดที่ไม่มีความร้อน ส่วน<strong>ปริมาณ</strong>ความร้อนวัดเป็น BTU หรือจูล</span><span lang="en"><strong>Temperature</strong> describes the <em>level</em> of heat relative to no heat; the <strong>quantity</strong> of heat is measured in BTU or joules.</span></li>
+  <li><span lang="th"><strong>1 BTU</strong> = ความร้อนที่ทำให้น้ำ 1 lb (ประมาณ 1 pint) ร้อนขึ้นหรือเย็นลง 1 °F ≈ 1055 J (หน่วย SI คือจูล) วัดด้วยแคลอริมิเตอร์</span><span lang="en"><strong>1 BTU</strong> = the heat that raises or lowers 1 lb of water (about 1 pint) by 1 °F ≈ 1055 J (the SI unit is the joule); it is measured with a calorimeter.</span></li>
+  <li><span lang="th">ความร้อนถ่ายเทเมื่อมีความต่างอุณหภูมิ — ยิ่งต่างมากยิ่งถ่ายเทมาก ผ่าน 3 กลไก: การนำ การพา และการแผ่รังสี</span><span lang="en">Heat flows whenever there is a temperature difference — the bigger the difference, the more heat — by conduction, convection and radiation.</span></li>
+</ul>
+<div class="table-wrap">
+<table>
+  <thead><tr><th><span lang="th">ชนิด</span><span lang="en">Type</span></th><th><span lang="th">ความหมาย</span><span lang="en">Meaning</span></th></tr></thead>
+  <tbody>
+    <tr><td><span lang="th">ความร้อนสัมผัส (sensible)</span><span lang="en">Sensible heat</span></td><td><span lang="th">ทำให้อุณหภูมิเปลี่ยน แต่สถานะไม่เปลี่ยน</span><span lang="en">changes the temperature, not the phase</span></td></tr>
+    <tr><td><span lang="th">ความร้อนแฝง (latent)</span><span lang="en">Latent heat</span></td><td><span lang="th">ทำให้สถานะเปลี่ยน โดยอุณหภูมิไม่เปลี่ยน</span><span lang="en">changes the phase at constant temperature</span></td></tr>
+    <tr><td><span lang="th">ความร้อนจำเพาะ (specific)</span><span lang="en">Specific heat</span></td><td><span lang="th">ความร้อนที่ทำให้สาร 1 lb ร้อนขึ้น 1 °F — เช่น เหล็ก 0.116 BTU/lb·°F</span><span lang="en">heat to raise 1 lb of a substance by 1 °F — e.g. steel, 0.116 BTU/lb·°F</span></td></tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="intro"><span lang="th">2. การทำความเย็นและการปรับอากาศ</span><span lang="en">2. Refrigeration &amp; air conditioning</span></h2>
+<div class="cols">
+  <div class="panel"><h4><span lang="th">การทำความเย็น</span><span lang="en">Refrigeration</span></h4>
+    <p class="small" lang="th">กระบวนการทำให้และรักษาอุณหภูมิให้ต่ำกว่าสิ่งแวดล้อม เพื่อทำให้ผลิตภัณฑ์หรือพื้นที่เย็นถึงอุณหภูมิที่ต้องการ</p>
+    <p class="small" lang="en">Achieving and maintaining a temperature below the surroundings, to cool a product or space to a required temperature.</p></div>
+  <div class="panel"><h4><span lang="th">การปรับอากาศ</span><span lang="en">Air conditioning</span></h4>
+    <p class="small" lang="th">การปรับสภาพอากาศพร้อมกันทั้งอุณหภูมิ ความชื้น และความสะอาด ตามที่ผู้อยู่อาศัย กระบวนการ หรือผลิตภัณฑ์ต้องการ (บทที่ 7–8)</p>
+    <p class="small" lang="en">Treating air to control its temperature, moisture and cleanliness together, as occupants, processes or products require (Chapters 7–8).</p></div>
+</div>
+<p lang="th">ในอดีตใช้การทำความเย็นตามธรรมชาติ: ขนน้ำแข็งจากเขตหนาว เก็บน้ำแข็งฤดูหนาวไว้ในโรงน้ำแข็ง (ice house) หุ้มฟางหรือขี้เลื่อย, การแผ่รังสีตอนกลางคืน (ถาดน้ำตื้นในอินเดียแข็งตัวได้เพราะแผ่ความร้อนสู่ท้องฟ้า), การระเหย (เหงื่อ) และสารละลายเกลือ (NaCl ได้ถึง −20 °C, CaCl₂ ถึง −50 °C) — ระบบปรับอากาศสมัยใหม่ประดิษฐ์โดย Willis Carrier ในปี 1902</p>
+<p lang="en">Historically, cooling was natural: ice shipped from cold regions, winter ice stored in straw- or sawdust-packed ice houses, night-sky radiation (shallow water trays in India froze by radiating to the sky), evaporation (sweating), and salt solutions (NaCl down to −20 °C, CaCl₂ to −50 °C). Modern air conditioning was invented by Willis Carrier in 1902.</p>
+
+<!-- ============================================================ -->
+<h2 id="vcr"><span lang="th">3. ระบบทำความเย็นแบบอัดไอ</span><span lang="en">3. The vapor-compression system</span></h2>
+<figure>
+  <div class="fig">
+    <svg class="diagram" viewBox="0 0 500 290" role="img" aria-label="Vapor compression cycle: compressor, condenser, expansion valve, evaporator">
+      <defs><marker id="vc-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" class="t-muted"/></marker></defs>
+      <rect x="160" y="30" width="180" height="54" rx="8" style="fill:var(--fa-soft);stroke:var(--fa);stroke-width:2"/>
+      <text x="250" y="62" text-anchor="middle" style="font-weight:600">Condenser</text>
+      <rect x="160" y="206" width="180" height="54" rx="8" style="fill:var(--la-soft);stroke:var(--la);stroke-width:2"/>
+      <text x="250" y="238" text-anchor="middle" style="font-weight:600">Evaporator</text>
+      <path d="M400 120 L440 105 L440 185 L400 170 Z" style="fill:var(--key-soft);stroke:var(--key);stroke-width:2"/>
+      <text x="462" y="208" text-anchor="middle" style="font-size:13px;font-weight:600">Compressor</text>
+      <rect x="72" y="125" width="26" height="40" rx="4" style="fill:var(--ode-soft);stroke:var(--ode);stroke-width:2"/>
+      <text x="40" y="150" text-anchor="middle" style="font-size:12px;font-weight:600">Exp.</text>
+      <text x="40" y="164" text-anchor="middle" style="font-size:12px;font-weight:600">valve</text>
+      <path d="M420 105 V57 H344" class="axis" marker-end="url(#vc-ah)"/>
+      <path d="M156 57 H85 V121" class="axis" marker-end="url(#vc-ah)"/>
+      <path d="M85 169 V233 H156" class="axis" marker-end="url(#vc-ah)"/>
+      <path d="M344 233 H420 V189" class="axis" marker-end="url(#vc-ah)"/>
+      <text x="430" y="80" style="font-weight:600">D</text>
+      <text x="96" y="80" style="font-weight:600">A</text>
+      <text x="96" y="222" style="font-weight:600">B</text>
+      <text x="428" y="252" style="font-weight:600">C</text>
+      <text x="250" y="22" text-anchor="middle" class="t-fa" style="font-size:13px">Q_H (heat out)</text>
+      <text x="250" y="282" text-anchor="middle" class="t-la" style="font-size:13px">Q_L (heat in, from the cold space)</text>
+      <text x="452" y="150" class="t-muted" style="font-size:13px">W_in</text>
+    </svg>
+  </div>
+  <figcaption><span lang="th">สารทำความเย็นวนเป็นวงรอบ: C→D อัด, D→A ควบแน่น (คายความร้อน), A→B ลดความดัน, B→C ระเหย (ดูดความร้อนจากที่ที่ต้องการทำให้เย็น)</span><span lang="en">The refrigerant circulates: C→D compressed, D→A condensed (rejects heat), A→B throttled, B→C evaporated (absorbs heat from the space being cooled).</span></figcaption>
+</figure>
+<div class="table-wrap">
+<table>
+  <thead><tr><th><span lang="th">จุด</span><span lang="en">Point</span></th><th><span lang="th">สถานะ</span><span lang="en">State</span></th><th><span lang="th">อุปกรณ์ถัดไปทำอะไร</span><span lang="en">Next device does</span></th></tr></thead>
+  <tbody>
+    <tr><td>A</td><td><span lang="th">ของเหลวอิ่มตัว, \(P_H\), \(T_H\)</span><span lang="en">Saturated liquid, \(P_H\), \(T_H\)</span></td><td><span lang="th">วาล์วลดความดัน: \(h\) คงที่ (แอเดียแบติก) ความดันและอุณหภูมิลด</span><span lang="en">Expansion valve: constant \(h\) (adiabatic); \(P\) and \(T\) drop</span></td></tr>
+    <tr><td>B</td><td><span lang="th">ของผสมอิ่มตัว, \(P_L\), \(T_L\)</span><span lang="en">Saturated mixture, \(P_L\), \(T_L\)</span></td><td><span lang="th">อีวาพอเรเตอร์: \(P, T\) คงที่ ระเหยจนเป็นไอ ดูดความร้อน \(Q_L\)</span><span lang="en">Evaporator: constant \(P, T\); evaporates, absorbing \(Q_L\)</span></td></tr>
+    <tr><td>C</td><td><span lang="th">ไออิ่มตัว, \(P_L\), \(T_L\)</span><span lang="en">Saturated vapor, \(P_L\), \(T_L\)</span></td><td><span lang="th">คอมเพรสเซอร์: ไอเซนโทรปิก (\(\Delta s = 0\)) เพิ่มความดัน รับงาน \(W_{in}\)</span><span lang="en">Compressor: isentropic (\(\Delta s = 0\)); raises pressure, takes \(W_{in}\)</span></td></tr>
+    <tr><td>D</td><td><span lang="th">ไอร้อนยิ่งยวด, \(P_H\), \(T_D\)</span><span lang="en">Superheated vapor, \(P_H\), \(T_D\)</span></td><td><span lang="th">คอนเดนเซอร์: \(P\) คงที่ เย็นลงถึง E (ไออิ่มตัว) แล้วควบแน่นจนเป็น A คายความร้อน \(Q_H\)</span><span lang="en">Condenser: constant \(P\); cools to E (saturated vapor), then condenses to A, rejecting \(Q_H\)</span></td></tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="ph"><span lang="th">4. แผนภาพ P–h และ COP</span><span lang="en">4. The P–h diagram &amp; COP</span></h2>
+<p lang="th">งานด้านทำความเย็นนิยมใช้<strong>แผนภาพ P–h</strong> (ความดัน–เอนทาลปี) เพราะทุกขั้นอ่านค่าได้ตรง ๆ: การระเหยและการควบแน่นเป็นเส้นแนวนอน (\(P\) คงที่) วาล์วลดความดันเป็นเส้นแนวตั้ง (\(h\) คงที่) และความร้อน/งานคือ “ความยาว” ตามแกน \(h\)</p>
+<p lang="en">Refrigeration work uses the <strong>P–h diagram</strong> (pressure–enthalpy) because every step reads directly: evaporation and condensation are horizontal lines (constant \(P\)), the expansion valve is a vertical line (constant \(h\)), and heat and work are lengths along the \(h\) axis.</p>
+<div class="box key">
+  <span class="label"><span lang="th">สมการของวัฏจักร (ต่อ kg สารทำความเย็น)</span><span lang="en">Cycle equations (per kg of refrigerant)</span></span>
+  <div class="math">\[ q_L = h_C - h_B,\qquad w_{in} = h_D - h_C,\qquad q_H = h_D - h_A,\qquad h_A = h_B \]</div>
+  <div class="math">\[ \text{COP} = \frac{Q_L}{W_{in}} = \frac{h_C - h_B}{h_D - h_C} \qquad\qquad q_H = q_L + w_{in} \]</div>
+  <p lang="th">COP (coefficient of performance) บอกว่าได้ความเย็นกี่หน่วยต่องานที่ใส่ 1 หน่วย — มากกว่า 1 ได้ (ไม่ใช่ “ประสิทธิภาพ” ที่ต้องน้อยกว่า 100%)</p>
+  <p lang="en">The COP (coefficient of performance) is units of cooling per unit of work; it can exceed 1 (unlike an efficiency, which stays below 100%).</p>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="r134a"><span lang="th">5. ตัวอย่าง: วัฏจักรอิ่มตัวอย่างง่ายของ R134a</span><span lang="en">5. Example: a simple saturated R134a cycle</span></h2>
+<section class="example">
+  <header><span class="label"><span lang="th">ตัวอย่าง 6.1</span><span lang="en">Example 6.1</span></span></header>
+  <div class="body">
+    <p lang="th">ระบบทำความเย็นใช้ R134a ทำงานแบบวัฏจักรอุดมคติ อุณหภูมิที่อีวาพอเรเตอร์ −10 °C และที่ทางออกคอนเดนเซอร์ 70 °C จงวาดวัฏจักรบนแผนภาพ P–h ประมาณค่าความดัน อุณหภูมิ เอนทาลปี ที่ทางเข้าของแต่ละอุปกรณ์ และหา COP</p>
+    <p lang="en">A refrigerator uses R134a on the ideal cycle, with the evaporator at −10 °C and the condenser exit at 70 °C. Draw the cycle on the P–h diagram, estimate the pressure, temperature and enthalpy at each device inlet, and find the COP.</p>
+    <p lang="th">อ่านจากแผนภาพ P–h ของ R134a:</p><p lang="en">Read from the R134a P–h chart:</p>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th><span lang="th">จุด</span><span lang="en">Point</span></th><th>\(P\) (bar)</th><th>\(T\) (°C)</th><th>\(h\) (kJ/kg)</th><th><span lang="th">สถานะ</span><span lang="en">State</span></th></tr></thead>
+      <tbody>
+        <tr><td><span lang="th">A (ออกคอนเดนเซอร์)</span><span lang="en">A (condenser exit)</span></td><td>≈ 20</td><td>70</td><td>300</td><td><span lang="th">ของเหลวอิ่มตัว</span><span lang="en">sat. liquid</span></td></tr>
+        <tr><td><span lang="th">B (เข้าอีวาพอเรเตอร์)</span><span lang="en">B (evaporator inlet)</span></td><td>≈ 2</td><td>−10</td><td>300</td><td><span lang="th">ของผสม</span><span lang="en">mixture</span></td></tr>
+        <tr><td><span lang="th">C (เข้าคอมเพรสเซอร์)</span><span lang="en">C (compressor inlet)</span></td><td>≈ 2</td><td>−10</td><td>390</td><td><span lang="th">ไออิ่มตัว</span><span lang="en">sat. vapor</span></td></tr>
+        <tr><td><span lang="th">D (เข้าคอนเดนเซอร์)</span><span lang="en">D (condenser inlet)</span></td><td>≈ 20</td><td>≈ 75</td><td>440</td><td><span lang="th">ไอร้อนยิ่งยวด (ตามเส้น \(s\) คงที่จาก C)</span><span lang="en">superheated (along constant \(s\) from C)</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="math">\[ q_L = 390 - 300 = 90,\qquad w = 440 - 390 = 50,\qquad q_H = 440 - 300 = 140 = 90 + 50\ \ \text{kJ/kg} \]</div>
+    <div class="answer"><span class="label"><span lang="th">คำตอบ</span><span lang="en">Answer</span></span>\(\text{COP} = \dfrac{90}{50} = 1.8\)</div>
+    <p class="small" lang="th">ค่าที่อ่านจากแผนภาพเป็นค่าประมาณ — ตาราง R134a ให้ \(h_A \approx 304\), \(h_C \approx 393\) kJ/kg และ \(P_{sat}(70\,{}^\circ\text{C}) \approx 21\) bar ซึ่งใกล้เคียง (เทียบ COP คาร์โนต์ \(263/80 = 3.3\))</p>
+    <p class="small" lang="en">Chart readings are approximate; R134a tables give \(h_A \approx 304\), \(h_C \approx 393\) kJ/kg and \(P_{sat}(70\,{}^\circ\text{C}) \approx 21\) bar — close. (The Carnot COP for comparison: \(263/80 = 3.3\).)</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<h2 id="actual"><span lang="th">6. วัฏจักรจริง</span><span lang="en">6. The actual cycle</span></h2>
+<p lang="th">ในระบบจริง วัฏจักรเบี่ยงจากอุดมคติ (เส้นสีแดงในสไลด์):</p>
+<p lang="en">A real system departs from the ideal cycle (the red loop on the slides):</p>
+<ul>
+  <li><span lang="th"><strong>ความดันตก</strong> ในคอนเดนเซอร์ อีวาพอเรเตอร์ และท่อ — เส้น “ความดันคงที่” จึงลาดลง</span><span lang="en"><strong>Pressure drops</strong> in the condenser, evaporator and piping, so the “constant-pressure” lines slope down.</span></li>
+  <li><span lang="th"><strong>Superheat</strong> ที่ทางออกอีวาพอเรเตอร์ — ให้สารเป็นไอทั้งหมดก่อนเข้าคอมเพรสเซอร์ (กันของเหลวเข้าคอมเพรสเซอร์)</span><span lang="en"><strong>Superheat</strong> at the evaporator exit, so only vapor reaches the compressor (no liquid slugging).</span></li>
+  <li><span lang="th"><strong>Subcooling</strong> ที่ทางออกคอนเดนเซอร์ — ของเหลวเย็นกว่าจุดอิ่มตัว ทำให้ \(h_B\) ลดลง ได้ความเย็นต่อ kg มากขึ้น</span><span lang="en"><strong>Subcooling</strong> at the condenser exit — liquid colder than saturation lowers \(h_B\) and increases cooling per kg.</span></li>
+  <li><span lang="th">คอมเพรสเซอร์<strong>ไม่ไอเซนโทรปิก</strong> — ใช้งานมากขึ้น และ \(T_D\) สูงขึ้น</span><span lang="en">The compressor is <strong>not isentropic</strong>: more work and a higher \(T_D\).</span></li>
+</ul>
+<p lang="th">ความร้อนที่คอนเดนเซอร์แบ่งเป็นสองส่วน: ความร้อนสัมผัส D→E (ไอเย็นลงถึงอิ่มตัว) และความร้อนแฝง E→A (ควบแน่น) อุปกรณ์ที่ใช้ร่วม เช่น เครื่องทำน้ำเย็น (chiller) และเครื่องแลกเปลี่ยนความร้อน หอผึ่งเย็น (cooling tower) หรือคอนเดนเซอร์แบบระเหย และวาล์วลดความดันแบบควบคุมอุณหภูมิ (TXV) ซึ่งปรับการไหลเพื่อรักษาค่า superheat</p>
+<p lang="en">Condenser heat has two parts: sensible D→E (vapor cools to saturation) and latent E→A (condensation). Related equipment: chillers and heat exchangers, cooling towers or evaporative condensers, and the thermostatic expansion valve (TXV), which throttles the flow to hold a set superheat.</p>
+
+<!-- ============================================================ -->
+<h2 id="increase"><span lang="th">7. การเพิ่ม COP: flash tank</span><span lang="en">7. Raising COP: the flash tank</span></h2>
+<p lang="th">COP = \(Q_E/W\) จึงเพิ่มได้ 3 ทาง: (1) เพิ่ม \(Q_E\) (2) ลด \(W\) (3) ทำทั้งสองอย่าง</p>
+<p lang="en">Since COP = \(Q_E/W\), there are three ways to raise it: (1) increase \(Q_E\), (2) decrease \(W\), (3) do both.</p>
+<div class="box def">
+  <span class="label"><span lang="th">Flash gas</span><span lang="en">Flash gas</span></span>
+  <p lang="th">ไอของสารทำความเย็นที่เกิดขึ้นทันทีเมื่อของเหลวผ่านวาล์วลดความดัน ไอส่วนนี้ไม่ช่วยทำความเย็นในอีวาพอเรเตอร์ (ไหลผ่านไปเปล่า ๆ) แต่คอมเพรสเซอร์ยังต้องอัดมันกลับขึ้นไป</p>
+  <p lang="en">Refrigerant vapor that forms immediately as liquid passes the expansion valve. It does no cooling in the evaporator (it just passes through), yet the compressor still has to pump it back up.</p>
+</div>
+<p lang="th"><strong>Flash tank</strong> แก้ปัญหานี้: ลดความดันเป็นสองขั้น ที่ความดันกลางของเหลวตกลงก้นถังแล้วไปอีวาพอเรเตอร์ ส่วนไอ (flash gas) ถูกดูดออกด้านบนไปยังคอมเพรสเซอร์โดยตรงที่ความดันกลาง ไม่ต้องถูกอัดจากความดันต่ำสุด ของเหลวที่เข้าอีวาพอเรเตอร์จึงดูดความร้อนได้มากขึ้นต่อ kg และงานอัดลดลง</p>
+<p lang="en">A <strong>flash tank</strong> fixes this by throttling in two steps. At the intermediate pressure the liquid settles to the bottom and goes on to the evaporator, while the vapor (flash gas) is drawn off the top straight to a compressor at that intermediate pressure — so it is never compressed from the lowest pressure. The liquid reaching the evaporator absorbs more heat per kg, and compression work falls.</p>
+<p lang="th"><strong>Intercooler</strong> คล้ายกัน: ระบายความร้อนไอระหว่างคอมเพรสเซอร์ขั้นต่ำและขั้นสูง ทำให้คอมเพรสเซอร์ขั้นสูงรับไอที่เย็นกว่า (ใกล้ไออิ่มตัว) และใช้งานน้อยลง ใช้ในโรงงานที่มีหลายอุณหภูมิ เช่น นมที่ 10 °C และไอศกรีมที่ −20 °C</p>
+<p lang="en">An <strong>intercooler</strong> is similar: it cools the vapor between the low- and high-stage compressors, so the high stage takes cooler vapor (near saturated) and uses less work. It is used in plants with several temperatures, e.g. milk at 10 °C and ice cream at −20 °C.</p>
+
+<!-- ============================================================ -->
+<h2 id="two-stage"><span lang="th">8. ตัวอย่าง: ระบบอัดสองขั้นพร้อม flash tank</span><span lang="en">8. Example: two-stage compression with a flash tank</span></h2>
+<section class="example">
+  <header><span class="label"><span lang="th">ตัวอย่าง 6.2</span><span lang="en">Example 6.2</span></span></header>
+  <div class="body">
+    <p lang="th">อีวาพอเรเตอร์ที่ −30 °C ต้องการความเย็น 180 kW คอนเดนเซอร์ที่ 40 °C มี flash tank ที่ความดันกลาง คอมเพรสเซอร์ขั้นต่ำอัด 1→2 คอมเพรสเซอร์ขั้นสูงอัด flash gas 3→4 แล้ว 2 กับ 4 ผสมกันเป็น 9 ก่อนเข้าคอนเดนเซอร์ ค่าจากแผนภาพ (kJ/kg): \(h_1 = 375,\ h_2 = 440,\ h_3 = 390,\ h_4 = 425,\ h_5 = h_6 = 255,\ h_7 = h_8 = 200\), \(x_6 = 0.3\) จงหา COP</p>
+    <p lang="en">An evaporator at −30 °C must supply 180 kW of cooling; the condenser is at 40 °C, with a flash tank at an intermediate pressure. The low-stage compressor compresses 1→2, the high-stage compresses the flash gas 3→4, and 2 and 4 mix into 9 before the condenser. Chart values (kJ/kg): \(h_1 = 375,\ h_2 = 440,\ h_3 = 390,\ h_4 = 425,\ h_5 = h_6 = 255,\ h_7 = h_8 = 200\), \(x_6 = 0.3\). Find the COP.</p>
+    <ol class="steps">
+      <li><span lang="th"><strong>อีวาพอเรเตอร์:</strong></span><span lang="en"><strong>Evaporator:</strong></span>
+        <div class="math">\[ Q_E = \dot m_8(h_1 - h_8) \;\Rightarrow\; \dot m_8 = \frac{180}{375 - 200} = 1.029\ \text{kg/s} = \dot m_7 = \dot m_1 = \dot m_2 \]</div></li>
+      <li><span lang="th"><strong>Flash tank:</strong> \(\dot m_6 = \dot m_7 + \dot m_3\) และไอที่แยกออกคือ \(\dot m_3 = x_6\dot m_6\)</span><span lang="en"><strong>Flash tank:</strong> \(\dot m_6 = \dot m_7 + \dot m_3\), and the vapor separated is \(\dot m_3 = x_6\dot m_6\).</span>
+        <div class="math">\[ \dot m_6 = \frac{\dot m_7}{1 - x_6} = \frac{1.029}{0.7} = 1.469,\qquad \dot m_3 = 0.3(1.469) = 0.441\ \text{kg/s} \]</div></li>
+      <li><span lang="th"><strong>งานคอมเพรสเซอร์:</strong></span><span lang="en"><strong>Compressor work:</strong></span>
+        <div class="math">\[ W_{LS} = \dot m_1(h_2 - h_1) = 1.029(65) = 66.9\ \text{kW},\qquad W_{HS} = \dot m_3(h_4 - h_3) = 0.441(35) = 15.4\ \text{kW} \]</div></li>
+      <li><span lang="th"><strong>จุดผสม 9:</strong></span><span lang="en"><strong>Mixing point 9:</strong></span>
+        <div class="math">\[ h_9 = \frac{\dot m_4h_4 + \dot m_2h_2}{\dot m_9} = \frac{0.441(425) + 1.029(440)}{1.469} = 435.5\ \text{kJ/kg} \]</div></li>
+    </ol>
+    <div class="answer"><span class="label"><span lang="th">คำตอบ</span><span lang="en">Answer</span></span>\(\text{COP} = \dfrac{180}{66.9 + 15.4} = 2.19\)</div>
+    <div class="box warn" style="margin:12px 0 0">
+      <span class="label"><span lang="th">แก้ไขจากสไลด์</span><span lang="en">Correction to the slides</span></span>
+      <p lang="th">สไลด์คำนวณ \(\dot m_8 = 0.972\) ซึ่งเป็น \(175/180\) (กลับเศษส่วน) — ที่ถูกคือ \(180/175 = 1.029\) kg/s อัตราการไหลทุกจุดในสไลด์จึงต่ำไปประมาณ 6% และได้ \(Q_E = 170.1\) แทน 180 kW แต่ COP ไม่เปลี่ยน (2.18 ≈ 2.19) เพราะทุกพจน์คูณด้วยตัวประกอบเดียวกัน</p>
+      <p lang="en">The slides compute \(\dot m_8 = 0.972\), which is \(175/180\) (the fraction inverted); it should be \(180/175 = 1.029\) kg/s. Every mass flow on the slides is therefore about 6% low and \(Q_E\) comes out as 170.1 instead of 180 kW. The COP is unchanged (2.18 ≈ 2.19) because every term scales by the same factor.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<h2 id="multi"><span lang="th">9. ระบบหลายอีวาพอเรเตอร์และหลายคอมเพรสเซอร์</span><span lang="en">9. Multiple evaporators &amp; compressors</span></h2>
+<p lang="th">ทุกระบบแก้ด้วยหลักเดียวกัน: <strong>สมดุลมวล</strong> และ <strong>สมดุลความร้อน</strong> ที่จุดผสมหรือจุดแยก (บทที่ 3) แล้วรวม COP</p>
+<p lang="en">Every layout is solved the same way: a <strong>mass balance</strong> and a <strong>heat balance</strong> at each mixing or splitting point (Chapter 3), then the overall COP.</p>
+<div class="box key">
+  <span class="label"><span lang="th">COP ของระบบหลายตัว</span><span lang="en">COP of a multi-unit system</span></span>
+  <div class="math">\[ \text{COP} = \frac{Q_{E1} + Q_{E2} + Q_{E3}}{W_1 + W_2 + W_3},\qquad \dot m_1h_1 + \dot m_2h_2 = \dot m_3h_3 \ \ (\text{mixing}) \]</div>
+</div>
+<div class="table-wrap">
+<table>
+  <thead><tr><th><span lang="th">รูปแบบ</span><span lang="en">Layout</span></th><th><span lang="th">ลักษณะ</span><span lang="en">Description</span></th></tr></thead>
+  <tbody>
+    <tr><td><span lang="th">หลายอีวาพอเรเตอร์ อุณหภูมิเดียว</span><span lang="en">Several evaporators, one temperature</span></td><td><span lang="th">เช่น 3 ตัวที่ −10 °C (35, 70, 105 kW) ต่อขนานกับคอมเพรสเซอร์ตัวเดียว \(\dot m_1 = \dot m_6 + \dot m_8 + \dot m_{10}\)</span><span lang="en">e.g. three at −10 °C (35, 70, 105 kW) in parallel on one compressor, \(\dot m_1 = \dot m_6 + \dot m_8 + \dot m_{10}\)</span></td></tr>
+    <tr><td><span lang="th">หลายอีวาพอเรเตอร์ หลายอุณหภูมิ คอมเพรสเซอร์เดียว</span><span lang="en">Several temperatures, one compressor</span></td><td><span lang="th">อีวาพอเรเตอร์ที่อุณหภูมิสูงกว่า (10 °C, 5 °C) ต้องมีวาล์วลดความดันก่อนรวมที่ความดันต่ำสุด — จุดเข้าคอมเพรสเซอร์หาจากสมดุลมวลและความร้อน</span><span lang="en">the warmer evaporators (10 °C, 5 °C) need pressure-reducing valves before joining at the lowest pressure; the compressor inlet state comes from mass and heat balances</span></td></tr>
+    <tr><td><span lang="th">หลายอีวาพอเรเตอร์ หลายคอมเพรสเซอร์</span><span lang="en">Several evaporators and compressors</span></td><td><span lang="th">แต่ละอีวาพอเรเตอร์มีคอมเพรสเซอร์ของตัวเอง แล้วรวมกันที่ความดันสูงก่อนเข้าคอนเดนเซอร์ — ประหยัดงานกว่าเพราะไม่ต้องลดความดันทิ้ง</span><span lang="en">each evaporator has its own compressor and they join at high pressure before the condenser — less work, since no pressure is thrown away</span></td></tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="exercises"><span lang="th">แบบฝึกหัด</span><span lang="en">Exercises</span></h2>
+<div class="exercises">
+  <div class="exercise"><div class="q"><span class="n">1.</span><div class="qbody">
+    <p lang="th">วัฏจักรทำความเย็นมี \(h_A = h_B = 250,\ h_C = 395,\ h_D = 430\) kJ/kg และต้องการความเย็น 10 kW จงหาอัตราการไหลของสารทำความเย็น กำลังคอมเพรสเซอร์ และ COP</p>
+    <p lang="en">A refrigeration cycle has \(h_A = h_B = 250,\ h_C = 395,\ h_D = 430\) kJ/kg and must provide 10 kW of cooling. Find the refrigerant flow rate, compressor power and COP.</p>
+    <details class="solution"><summary><span lang="th">ดูเฉลย</span><span lang="en">Show solution</span></summary><div class="sol-body">
+      <div class="math">\[ \dot m = \frac{10}{395 - 250} = 0.069\ \text{kg/s},\quad \dot W = 0.069(35) = 2.41\ \text{kW},\quad \text{COP} = \frac{145}{35} = 4.14 \]</div>
+    </div></details>
+  </div></div></div>
+
+  <div class="exercise"><div class="q"><span class="n">2.</span><div class="qbody">
+    <p lang="th">ในตัวอย่าง 6.1 ถ้า subcool ของเหลวจนทำให้ \(h_A\) ลดจาก 300 เหลือ 280 kJ/kg (ค่าอื่นเท่าเดิม) COP จะเป็นเท่าไร</p>
+    <p lang="en">In Example 6.1, if subcooling lowers \(h_A\) from 300 to 280 kJ/kg (everything else unchanged), what is the COP?</p>
+    <details class="solution"><summary><span lang="th">ดูเฉลย</span><span lang="en">Show solution</span></summary><div class="sol-body">
+      <div class="math">\[ q_L = 390 - 280 = 110,\quad \text{COP} = \frac{110}{50} = 2.2 \]</div>
+      <p lang="th">เพิ่มจาก 1.8 เป็น 2.2 — subcooling เพิ่มความเย็นโดยไม่เพิ่มงานอัด</p>
+      <p lang="en">Up from 1.8 to 2.2 — subcooling adds cooling without adding compressor work.</p>
+    </div></details>
+  </div></div></div>
+
+  <div class="exercise"><div class="q"><span class="n">3.</span><div class="qbody">
+    <p lang="th">ทำไม COP ของตู้แช่แข็ง (−25 °C) จึงต่ำกว่าตู้เย็นธรรมดา (4 °C) เมื่อคอนเดนเซอร์อยู่ที่อุณหภูมิเดียวกัน</p>
+    <p lang="en">Why is a freezer (−25 °C) less efficient (lower COP) than a fridge (4 °C) when both condense at the same temperature?</p>
+    <details class="solution"><summary><span lang="th">ดูเฉลย</span><span lang="en">Show solution</span></summary><div class="sol-body">
+      <p lang="th">ความต่างอุณหภูมิ (และความดัน) ระหว่างอีวาพอเรเตอร์กับคอนเดนเซอร์มากขึ้น คอมเพรสเซอร์จึงต้องอัดมากขึ้น (งานเพิ่ม) และ \(q_L\) ต่อ kg ลดลง — เหมือน COP คาร์โนต์ \(T_L/(T_H - T_L)\) ที่ลดลงเมื่อ \(T_L\) ต่ำลง</p>
+      <p lang="en">The temperature (and pressure) gap between evaporator and condenser is larger, so the compressor works harder and \(q_L\) per kg falls — just as the Carnot COP \(T_L/(T_H - T_L)\) drops when \(T_L\) is lowered.</p>
+    </div></details>
+  </div></div></div>
+</div>
+
+<nav class="pager" id="pager" aria-label="Chapter navigation"></nav>
+
+  </div></main>
+</div>
+</body>
+</html>

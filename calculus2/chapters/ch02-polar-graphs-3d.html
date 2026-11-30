@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="th" data-course="cal2" data-part="key" data-chapter="2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2 · Polar Graphs, Areas &amp; Lengths; 3D Coordinates — Calculus 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&amp;family=IBM+Plex+Mono&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../../style.css">
+<script src="../../js/main.js"></script>
+<script src="../../js/analytics.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn nav-toggle" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="brand" href="../index.html"><span class="brand-mark">∫</span><span class="brand-text"><span class="brand-title">Calculus 2</span><span class="brand-sub"><span lang="th">แคลคูลัส 2 (01006031)</span><span lang="en">Course notes · 01006031</span></span></span></a>
+  <div class="controls">
+    <div class="lang-switch" role="group" aria-label="Language"><button data-set-lang="th">ไทย</button><button data-set-lang="en">EN</button><button data-set-lang="both">TH+EN</button></div>
+    <button class="icon-btn theme-toggle" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Chapters"></nav>
+  <div class="scrim"></div>
+  <main class="content"><div class="inner">
+
+<header class="chapter-head">
+  <div class="kicker"><span><span lang="th">บทที่ 2</span><span lang="en">Chapter 2</span></span><span class="chip"><span lang="th">สัปดาห์ที่ 2</span><span lang="en">Week 2</span></span><span class="chip">§10.4–11.1</span><span class="draft-badge"><span lang="th">เร็ว ๆ นี้</span><span lang="en">Soon</span></span></div>
+  <h1><span lang="th">กราฟเชิงขั้ว พื้นที่และความยาว และระบบพิกัดสามมิติ</span><span lang="en">Polar Graphs, Areas &amp; Lengths; 3D Coordinates</span></h1>
+  <a class="source-link" href="../../Rawdata/Calculus2/Rawdata/cal2_lecture02_10.4%2C10.5%2C11.1.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span lang="th">เอกสารประกอบการสอนต้นฉบับ (PDF)</span><span lang="en">Original lecture notes (PDF)</span></a>
+</header>
+
+<!--
+  ======================= CHAPTER TEMPLATE =======================
+  This page is a template. When the notes are ready:
+    1. Replace the "template-box" section below with the content.
+    2. In js/main.js, remove `draft: true` from this chapter.
+  Building blocks (copy as needed; see linear-algebra/chapters/ for full examples):
+
+  <h2 id="topic"><span lang="th">1. หัวข้อ</span><span lang="en">1. Topic</span></h2>
+  <p lang="th">…</p><p lang="en">…</p>
+
+  <div class="box def"><span class="label"><span lang="th">นิยาม</span><span lang="en">Definition</span></span>
+    <div class="math">\[ … \]</div></div>              (also: box key / box tip / box warn)
+
+  <section class="example">
+    <header><span class="label"><span lang="th">ตัวอย่าง 1.1</span><span lang="en">Example 1.1</span></span><span class="title">…</span></header>
+    <div class="body"> … <div class="answer"><span class="label">Answer</span> … </div></div>
+  </section>
+
+  <div class="exercise"><div class="q"><span class="n">1.</span><div class="qbody">
+    <p>…question…</p>
+    <details class="solution"><summary><span lang="th">ดูเฉลย</span><span lang="en">Show solution</span></summary><div class="sol-body">…</div></details>
+  </div></div></div>
+
+  Inline math: \( … \)   Display math: \[ … \]
+  ================================================================
+-->
+<section class="template-box">
+  <h2><span lang="th">กำลังเรียบเรียงเนื้อหา</span><span lang="en">Notes in preparation</span></h2>
+  <p lang="th">เนื้อหาของบทนี้ (สรุป ตัวอย่างทีละขั้น และแบบฝึกหัดพร้อมเฉลย) กำลังเรียบเรียง ระหว่างนี้ดูเอกสารประกอบการสอนต้นฉบับได้จากลิงก์ด้านบน</p>
+  <p lang="en">The notes for this chapter (summary, step-by-step examples and exercises with solutions) are being prepared. In the meantime, use the original lecture notes linked above.</p>
+    <h3><span lang="th">หัวข้อในบทนี้</span><span lang="en">Topics in this chapter</span></h3>
+    <ul>
+      <li><strong>10.4</strong> <span lang="th">การวาดกราฟสมการเชิงขั้ว</span><span lang="en">Graphing polar coordinate equations</span></li>
+      <li><strong>10.5</strong> <span lang="th">พื้นที่และความยาวในพิกัดเชิงขั้ว</span><span lang="en">Areas & lengths in polar coordinates</span></li>
+      <li><strong>11.1</strong> <span lang="th">ระบบพิกัดสามมิติ</span><span lang="en">Three-dimensional coordinate systems</span></li>
+    </ul>
+</section>
+
+<nav class="pager" id="pager" aria-label="Chapter navigation"></nav>
+
+  </div></main>
+</div>
+</body>
+</html>

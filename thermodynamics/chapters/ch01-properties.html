@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="th" data-course="thermo" data-part="fa" data-chapter="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1 · Thermodynamic Properties — Thermodynamics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&amp;family=IBM+Plex+Mono&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../../style.css">
+<script src="../../js/main.js"></script>
+<script src="../../js/analytics.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn nav-toggle" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="brand" href="../index.html"><span class="brand-mark">Δ</span><span class="brand-text"><span class="brand-title">Thermodynamics</span><span class="brand-sub"><span lang="th">อุณหพลศาสตร์และการปรับอากาศ</span><span lang="en">Course notes</span></span></span></a>
+  <div class="controls">
+    <div class="lang-switch" role="group" aria-label="Language"><button data-set-lang="th">ไทย</button><button data-set-lang="en">EN</button><button data-set-lang="both">TH+EN</button></div>
+    <button class="icon-btn theme-toggle" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Chapters"></nav>
+  <div class="scrim"></div>
+  <main class="content"><div class="inner">
+
+<header class="chapter-head">
+  <div class="kicker"><span><span lang="th">บทที่ 1</span><span lang="en">Chapter 1</span></span><span class="chip"><span lang="th">สัปดาห์ที่ 1</span><span lang="en">Week 1</span></span></div>
+  <h1><span lang="th">คุณสมบัติทางอุณหพลศาสตร์</span><span lang="en">Thermodynamic Properties</span></h1>
+  <p class="lead" lang="th">รู้จักระบบทางอุณหพลศาสตร์และกฎข้อที่ศูนย์ จากนั้นเรียนสถานะทั้ง 5 ของสารบริสุทธิ์ (เช่น น้ำ) แผนภาพ T–v และวิธีเปิดตารางไอน้ำ A-4 ถึง A-7 เพื่อหาคุณสมบัติ \(v, u, h, s\) รวมถึงการหาคุณภาพไอ \(x\) และการประมาณค่าในช่วง (interpolation)</p>
+  <p class="lead" lang="en">Thermodynamic systems and the zeroth law, then the five states of a pure substance such as water, the T–v diagram, and how to read steam tables A-4 to A-7 for \(v, u, h, s\) — including the quality \(x\) and linear interpolation.</p>
+  <a class="source-link" href="../../Rawdata/Thermodynamics/Thermodynamics_WK1_ThermodynamicsProperties_Student.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span lang="th">เอกสารประกอบการสอนต้นฉบับ (PDF)</span><span lang="en">Original lecture notes (PDF)</span></a>
+</header>
+
+<nav class="toc" aria-label="On this page">
+  <span class="label"><span lang="th">ในบทนี้</span><span lang="en">In this chapter</span></span>
+  <ol>
+    <li><a href="#intro"><span lang="th">อุณหพลศาสตร์คืออะไร</span><span lang="en">What is thermodynamics?</span></a></li>
+    <li><a href="#systems"><span lang="th">ระบบ สิ่งแวดล้อม ขอบเขต</span><span lang="en">System, surroundings, boundary</span></a></li>
+    <li><a href="#zeroth"><span lang="th">กฎข้อที่ศูนย์</span><span lang="en">The zeroth law</span></a></li>
+    <li><a href="#phases"><span lang="th">สถานะทั้ง 5 ของสาร</span><span lang="en">Five states of a substance</span></a></li>
+    <li><a href="#tv"><span lang="th">แผนภาพ T–v และ P–v</span><span lang="en">T–v and P–v diagrams</span></a></li>
+    <li><a href="#tables"><span lang="th">ตารางไอน้ำ A-4 ถึง A-7</span><span lang="en">Steam tables A-4 to A-7</span></a></li>
+    <li><a href="#quality"><span lang="th">คุณภาพไอ x และการประมาณค่าในช่วง</span><span lang="en">Quality x &amp; interpolation</span></a></li>
+    <li><a href="#examples"><span lang="th">ตัวอย่าง: เติมตารางคุณสมบัติ</span><span lang="en">Examples: completing the property table</span></a></li>
+    <li><a href="#boiler"><span lang="th">ตัวอย่าง: หม้อไอน้ำ</span><span lang="en">Example: a boiler</span></a></li>
+    <li><a href="#exercises"><span lang="th">แบบฝึกหัด</span><span lang="en">Exercises</span></a></li>
+  </ol>
+</nav>
+
+<!-- ============================================================ -->
+<h2 id="intro"><span lang="th">1. อุณหพลศาสตร์คืออะไร</span><span lang="en">1. What is thermodynamics?</span></h2>
+<p lang="th"><strong>Thermo</strong> (ความร้อน) + <strong>dynamics</strong> (การเคลื่อนที่) — คือศาสตร์ของ “การไหลของความร้อน” และการเปลี่ยนความร้อนเป็นงาน พัฒนาขึ้นในช่วงปฏิวัติอุตสาหกรรมศตวรรษที่ 18 เพื่อสร้างเครื่องจักรไอน้ำและเครื่องยนต์เชื้อเพลิง และปัจจุบันใช้ตั้งแต่ระดับใหญ่ไปจนถึงระดับเล็ก</p>
+<p lang="en"><strong>Thermo</strong> (heat) + <strong>dynamics</strong> (motion): the science of the flow of heat and its conversion into work. It grew out of the 18th-century industrial revolution and steam and fuel engines, and today applies from large to very small scales.</p>
+<p lang="th">ตัวอย่างการประยุกต์: เครื่องยนต์ เครื่องยนต์ไอพ่น โรงไฟฟ้า โรงเรือนระบบอีแวป ตู้เย็น สถานีอวกาศ และแม้แต่ระบบหายใจของร่างกาย</p>
+<p lang="en">Applications: car engines, jet engines, power plants, evaporative-cooling greenhouses, refrigerators, the space station — even the human respiratory system.</p>
+
+<!-- ============================================================ -->
+<h2 id="systems"><span lang="th">2. ระบบ สิ่งแวดล้อม และขอบเขต</span><span lang="en">2. System, surroundings and boundary</span></h2>
+<p lang="th"><strong>ระบบ (system)</strong> คือส่วนที่เราสนใจ <strong>สิ่งแวดล้อม (surroundings)</strong> คือทุกอย่างที่อยู่นอกระบบ และ <strong>ขอบเขต (boundary)</strong> คือผิวที่แยกทั้งสองออกจากกัน ซึ่งอาจอยู่กับที่ (fixed) หรือเคลื่อนที่ได้ (moving boundary) เช่น ลูกสูบ</p>
+<p lang="en">The <strong>system</strong> is the part we study, the <strong>surroundings</strong> are everything outside it, and the <strong>boundary</strong> separates them. A boundary may be fixed or moving (e.g. a piston).</p>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th><span lang="th">ชนิดระบบ</span><span lang="en">System</span></th><th><span lang="th">มวลข้ามขอบเขต</span><span lang="en">Mass crosses</span></th><th><span lang="th">พลังงานข้ามขอบเขต</span><span lang="en">Energy crosses</span></th><th><span lang="th">หมายเหตุ</span><span lang="en">Notes</span></th></tr></thead>
+  <tbody>
+    <tr><td><span lang="th">ระบบปิด</span><span lang="en">Closed system</span></td><td class="no">✗</td><td class="ok">✓</td><td><span lang="th">เรียกอีกชื่อว่า control mass</span><span lang="en">also called a control mass</span></td></tr>
+    <tr><td><span lang="th">ระบบเปิด</span><span lang="en">Open system</span></td><td class="ok">✓</td><td class="ok">✓</td><td><span lang="th">มีทางเข้า–ออกของสาร (บทที่ 3)</span><span lang="en">has inlets/outlets (Chapter 3)</span></td></tr>
+    <tr><td><span lang="th">ระบบโดดเดี่ยว</span><span lang="en">Isolated system</span></td><td class="no">✗</td><td class="no">✗</td><td><span lang="th">ส่วนใหญ่มีฉนวนหุ้ม</span><span lang="en">usually insulated</span></td></tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="zeroth"><span lang="th">3. กฎข้อที่ศูนย์ของอุณหพลศาสตร์</span><span lang="en">3. The zeroth law of thermodynamics</span></h2>
+<div class="box def">
+  <span class="label"><span lang="th">กฎข้อที่ศูนย์</span><span lang="en">Zeroth law</span></span>
+  <p lang="th">ถ้าระบบสองระบบต่างอยู่ในสมดุลทางความร้อนกับระบบที่สาม แล้วระบบทั้งสองย่อมอยู่ในสมดุลทางความร้อนซึ่งกันและกัน</p>
+  <p lang="en">If two thermodynamic systems are each in thermal equilibrium with a third system, then they are in thermal equilibrium with each other.</p>
+</div>
+<p lang="th">เป็นกฎที่ “ฟังดูเป็นสามัญสำนึก” แต่เป็นรากฐานของการวัดอุณหภูมิ — เทอร์โมมิเตอร์ก็คือ “ระบบที่สาม” นั่นเอง</p>
+<p lang="en">It sounds like common sense, but it is the basis of temperature measurement: a thermometer is the “third system”.</p>
+
+<!-- ============================================================ -->
+<h2 id="phases"><span lang="th">4. สถานะทั้ง 5 ของสารบริสุทธิ์</span><span lang="en">4. The five states of a pure substance</span></h2>
+<p lang="th">ให้ความร้อนกับน้ำในกระบอกสูบที่ความดันคงที่ 1 atm แล้วสังเกตสถานะตามลำดับ:</p>
+<p lang="en">Heat water in a piston–cylinder at a constant 1 atm and watch the states it passes through:</p>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th><span lang="th">จุด</span><span lang="en">Point</span></th><th><span lang="th">สถานะ</span><span lang="en">State</span></th><th><span lang="th">ความหมาย</span><span lang="en">Meaning</span></th><th>\(x\)</th></tr></thead>
+  <tbody>
+    <tr><td>1 · 20 °C</td><td><span lang="th">ของเหลวอัด / ของเหลวเย็นยิ่ง</span><span lang="en">Compressed / subcooled liquid</span></td><td><span lang="th">ของเหลวที่ยังไม่พร้อมจะเป็นไอ</span><span lang="en">liquid not about to vaporize</span></td><td>—</td></tr>
+    <tr><td>2 · 100 °C</td><td><span lang="th">ของเหลวอิ่มตัว</span><span lang="en">Saturated liquid</span></td><td><span lang="th">ของเหลวที่กำลังจะเป็นไอ</span><span lang="en">liquid about to vaporize</span></td><td>0</td></tr>
+    <tr><td>3 · 100 °C</td><td><span lang="th">ของผสมอิ่มตัว</span><span lang="en">Saturated mixture</span></td><td><span lang="th">ของเหลวและไออยู่ร่วมกัน</span><span lang="en">liquid and vapor together</span></td><td>0–1</td></tr>
+    <tr><td>4 · 100 °C</td><td><span lang="th">ไออิ่มตัว</span><span lang="en">Saturated vapor</span></td><td><span lang="th">ไอที่กำลังจะควบแน่นเป็นของเหลว</span><span lang="en">vapor about to condense</span></td><td>1</td></tr>
+    <tr><td>5 · 300 °C</td><td><span lang="th">ไอร้อนยิ่งยวด</span><span lang="en">Superheated vapor</span></td><td><span lang="th">ไอที่ยังไม่พร้อมจะควบแน่น</span><span lang="en">vapor not about to condense</span></td><td>—</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="box tip">
+  <span class="label"><span lang="th">สังเกต</span><span lang="en">Notice</span></span>
+  <p lang="th">ระหว่างจุด 2 ถึง 4 อุณหภูมิคงที่ที่ 100 °C แม้จะใส่ความร้อนเพิ่ม เพราะความร้อนถูกใช้เปลี่ยนสถานะ (ความร้อนแฝง) ไม่ได้ใช้เพิ่มอุณหภูมิ อุณหภูมินี้เรียกว่า <strong>อุณหภูมิอิ่มตัว \(T_{sat}\)</strong> ซึ่งขึ้นกับความดัน — ความดันสูงขึ้น \(T_{sat}\) ก็สูงขึ้น</p>
+  <p lang="en">From 2 to 4 the temperature stays at 100 °C even though heat is added: the heat changes the phase (latent heat) instead of raising the temperature. This is the <strong>saturation temperature \(T_{sat}\)</strong>, and it depends on pressure — higher pressure, higher \(T_{sat}\).</p>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="tv"><span lang="th">5. แผนภาพ T–v และ P–v</span><span lang="en">5. The T–v and P–v diagrams</span></h2>
+
+<figure>
+  <div class="fig">
+    <svg class="diagram" viewBox="0 0 520 330" role="img" aria-label="T-v diagram with saturation dome, critical point and constant-pressure lines">
+      <defs><marker id="tv-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" class="t-muted"/></marker></defs>
+      <line x1="50" y1="300" x2="500" y2="300" class="axis" marker-end="url(#tv-ah)"/>
+      <line x1="50" y1="300" x2="50" y2="20" class="axis" marker-end="url(#tv-ah)"/>
+      <text x="490" y="322" class="t-muted">v</text>
+      <text x="28" y="30" class="t-muted">T</text>
+      <path d="M95 280 C 120 150, 150 70, 185 62 C 225 70, 300 190, 440 280" style="fill:var(--accent-soft);stroke:var(--warn, #b0301f);stroke-width:2.5"/>
+      <circle cx="185" cy="62" r="6" style="fill:var(--warn, #b0301f)"/>
+      <text x="196" y="52"><tspan>Critical point</tspan></text>
+      <path d="M70 290 L 108 220 L 352 220 C 390 195, 420 150, 460 115" class="v2"/>
+      <path d="M62 292 L 128 165 L 255 165 C 300 130, 340 90, 380 60" class="v1"/>
+      <text x="465" y="112" class="t-fa">P₁</text>
+      <text x="385" y="58" class="t-la">P₂ &gt; P₁</text>
+      <text x="62" y="140" class="t-muted" style="font-size:13px">Compressed</text>
+      <text x="62" y="156" class="t-muted" style="font-size:13px">liquid</text>
+      <text x="185" y="262" text-anchor="middle" class="t-muted" style="font-size:13px">Saturated mixture</text>
+      <text x="400" y="200" class="t-muted" style="font-size:13px">Superheated</text>
+      <text x="400" y="216" class="t-muted" style="font-size:13px">vapor</text>
+      <circle cx="108" cy="220" r="5" class="t-fa"/><text x="88" y="236" class="t-fa" style="font-size:13px">f</text>
+      <circle cx="352" cy="220" r="5" class="t-fa"/><text x="356" y="238" class="t-fa" style="font-size:13px">g</text>
+    </svg>
+  </div>
+  <figcaption><span lang="th">โดม (เส้นอิ่มตัว) แบ่งแผนภาพเป็น 3 บริเวณ เส้นความดันคงที่วิ่งในแนวนอนภายในโดม จุด f = ของเหลวอิ่มตัว, g = ไออิ่มตัว</span><span lang="en">The dome (saturation line) splits the diagram into three regions. Constant-pressure lines are horizontal inside the dome; f = saturated liquid, g = saturated vapor.</span></figcaption>
+</figure>
+
+<div class="box def">
+  <span class="label"><span lang="th">จุดวิกฤต (Critical point)</span><span lang="en">Critical point</span></span>
+  <p lang="th">จุดที่ของเหลวอิ่มตัวและไออิ่มตัวเป็นจุดเดียวกัน สารที่สภาวะนี้มีคุณสมบัติเหมือนทั้งของเหลวอิ่มตัวและไออิ่มตัว สำหรับน้ำ: \(T_{cr} = 374.14\,{}^\circ\text{C}\), \(P_{cr} = 22.09\,\text{MPa}\), \(v_{cr} = 0.003155\,\text{m}^3/\text{kg}\) — ที่ความดันสูงกว่านี้ไม่มีช่วงของผสม</p>
+  <p lang="en">The point where saturated liquid and saturated vapor become the same state. For water \(T_{cr} = 374.14\,{}^\circ\text{C}\), \(P_{cr} = 22.09\,\text{MPa}\), \(v_{cr} = 0.003155\,\text{m}^3/\text{kg}\); above this pressure there is no mixture region.</p>
+</div>
+
+<p lang="th">แผนภาพ P–v มีรูปร่างโดมเหมือนกัน แต่เส้นที่ลากคือ<strong>เส้นอุณหภูมิคงที่</strong> (\(T_2 &gt; T_1\)) ซึ่งลดลงจากซ้ายไปขวา</p>
+<p lang="en">The P–v diagram has the same dome, but its lines are <strong>constant-temperature lines</strong> (\(T_2 &gt; T_1\)) that fall from left to right.</p>
+
+<!-- ============================================================ -->
+<h2 id="tables"><span lang="th">6. ตารางไอน้ำ A-4 ถึง A-7</span><span lang="en">6. Steam tables A-4 to A-7</span></h2>
+<p lang="th">การเปิดตารางให้ค่าที่แม่นยำกว่าการอ่านจากแผนภาพ ตารางของน้ำแบ่งตามสถานะ:</p>
+<p lang="en">Tables give far more accurate values than reading the diagram. Water’s tables are split by state:</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th><span lang="th">ตาราง</span><span lang="en">Table</span></th><th><span lang="th">เนื้อหา</span><span lang="en">Contents</span></th><th><span lang="th">เปิดด้วย</span><span lang="en">Look up by</span></th></tr></thead>
+  <tbody>
+    <tr><td>A-4</td><td><span lang="th">น้ำอิ่มตัว — ตารางอุณหภูมิ</span><span lang="en">Saturated water — temperature table</span></td><td>\(T\)</td></tr>
+    <tr><td>A-5</td><td><span lang="th">น้ำอิ่มตัว — ตารางความดัน</span><span lang="en">Saturated water — pressure table</span></td><td>\(P\)</td></tr>
+    <tr><td>A-6</td><td><span lang="th">ไอน้ำร้อนยิ่งยวด</span><span lang="en">Superheated water</span></td><td>\(P\) <span lang="th">และ</span><span lang="en">and</span> \(T\)</td></tr>
+    <tr><td>A-7</td><td><span lang="th">น้ำของเหลวอัด</span><span lang="en">Compressed liquid water</span></td><td>\(P\) <span lang="th">และ</span><span lang="en">and</span> \(T\)</td></tr>
+  </tbody>
+</table>
+</div>
+<p lang="th">แต่ละตารางให้คุณสมบัติ 4 ตัว: <strong>ปริมาตรจำเพาะ \(v\)</strong> (m³/kg), <strong>พลังงานภายใน \(u\)</strong> (kJ/kg), <strong>เอนทาลปี \(h\)</strong> (kJ/kg) และ <strong>เอนโทรปี \(s\)</strong> (kJ/kg·K) ในตารางอิ่มตัว ตัวห้อย \(f\) = ของเหลวอิ่มตัว, \(g\) = ไออิ่มตัว, \(fg = g - f\) (ค่าที่ใช้ในการระเหย)</p>
+<p lang="en">Each table lists four properties: <strong>specific volume \(v\)</strong> (m³/kg), <strong>internal energy \(u\)</strong> (kJ/kg), <strong>enthalpy \(h\)</strong> (kJ/kg) and <strong>entropy \(s\)</strong> (kJ/kg·K). In the saturation tables, subscript \(f\) = saturated liquid, \(g\) = saturated vapor and \(fg = g - f\) (the change on evaporation).</p>
+
+<div class="box key">
+  <span class="label"><span lang="th">ขั้นตอนหาสถานะ — เริ่มที่ตารางอิ่มตัวทุกครั้ง</span><span lang="en">Finding the state — always start at a saturation table</span></span>
+  <ol class="steps">
+    <li><span lang="th">เปิด A-4 (ถ้ารู้ \(T\)) หรือ A-5 (ถ้ารู้ \(P\)) แล้วเทียบค่าที่โจทย์ให้กับค่า \(f\) และ \(g\)</span><span lang="en">Open A-4 (if \(T\) is known) or A-5 (if \(P\) is known) and compare the given value with the \(f\) and \(g\) values.</span></li>
+    <li><span lang="th">ถ้า \(u_f &lt; u &lt; u_g\) (หรือ \(v, h, s\) ตัวอื่น) → <strong>ของผสมอิ่มตัว</strong> หา \(x\)</span><span lang="en">If \(u_f &lt; u &lt; u_g\) (or another of \(v, h, s\)) → <strong>saturated mixture</strong>; find \(x\).</span></li>
+    <li><span lang="th">ถ้า \(u &gt; u_g\) หรือ \(T &gt; T_{sat}\) ที่ \(P\) นั้น → <strong>ไอร้อนยิ่งยวด</strong> ใช้ A-6</span><span lang="en">If \(u &gt; u_g\), or \(T &gt; T_{sat}\) at that \(P\) → <strong>superheated vapor</strong>; use A-6.</span></li>
+    <li><span lang="th">ถ้า \(u &lt; u_f\) หรือ \(P &gt; P_{sat}\) ที่ \(T\) นั้น → <strong>ของเหลวอัด</strong> ใช้ A-7 — แต่ A-7 เริ่มที่ 5 MPa ถ้าความดันต่ำกว่านั้น อนุโลมใช้ค่าของเหลวอิ่มตัวที่อุณหภูมิเดียวกัน (\(v \approx v_f@T,\ u \approx u_f@T\)) จาก A-4</span><span lang="en">If \(u &lt; u_f\), or \(P &gt; P_{sat}\) at that \(T\) → <strong>compressed liquid</strong>; use A-7. A-7 starts at 5 MPa, so below that approximate with saturated-liquid values at the same temperature (\(v \approx v_f@T,\ u \approx u_f@T\)) from A-4.</span></li>
+  </ol>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="quality"><span lang="th">7. คุณภาพไอ \(x\) และการประมาณค่าในช่วง</span><span lang="en">7. Quality \(x\) and linear interpolation</span></h2>
+
+<div class="box def">
+  <span class="label"><span lang="th">คุณภาพไอ (Quality)</span><span lang="en">Quality</span></span>
+  <p lang="th">สัดส่วนมวลของไอในของผสมอิ่มตัว: \(x = 0\) คือของเหลวอิ่มตัว, \(x = 1\) คือไออิ่มตัว</p>
+  <p lang="en">The mass fraction of vapor in a saturated mixture: \(x = 0\) is saturated liquid, \(x = 1\) is saturated vapor.</p>
+  <div class="math">\[ x = \frac{m_g}{m_f + m_g} \]</div>
+</div>
+
+<div class="box key">
+  <span class="label"><span lang="th">คุณสมบัติของของผสม (ให้ \(\Delta\) แทน \(v, u, h\) หรือ \(s\))</span><span lang="en">Mixture properties (\(\Delta\) stands for \(v, u, h\) or \(s\))</span></span>
+  <div class="math">\[ \Delta = (1 - x)\,\Delta_f + x\,\Delta_g = \Delta_f + x\,\Delta_{fg} \qquad\qquad x = \frac{\Delta - \Delta_f}{\Delta_g - \Delta_f} = \frac{\Delta - \Delta_f}{\Delta_{fg}} \]</div>
+</div>
+
+<p lang="th">ค่าในตารางมีเป็นช่วง ๆ ถ้าค่าที่ต้องการอยู่ระหว่างสองแถว ใช้<strong>การประมาณค่าในช่วงแบบเส้นตรง</strong> — สูตรของคุณภาพไอข้างบนก็คือการประมาณค่าระหว่าง \(x = 0\) กับ \(x = 1\) นั่นเอง:</p>
+<p lang="en">Tables list values at intervals. When a value lies between two rows, use <strong>linear interpolation</strong> — the quality formula above is exactly interpolation between \(x = 0\) and \(x = 1\):</p>
+<div class="math">\[ \frac{y - y_1}{y_2 - y_1} = \frac{x - x_1}{x_2 - x_1} \]</div>
+
+<section class="example">
+  <header><span class="label"><span lang="th">ตัวอย่าง 1.1</span><span lang="en">Example 1.1</span></span><span class="title">\(P = 2.5\ \text{kPa},\ x = 0.3\)</span></header>
+  <div class="body">
+    <p lang="th">จาก A-5 ที่ 2.5 kPa: \(T_{sat} = 21.08\,{}^\circ\text{C}\), \(h_f = 88.42\), \(h_g = 2539.4\) kJ/kg</p>
+    <p lang="en">From A-5 at 2.5 kPa: \(T_{sat} = 21.08\,{}^\circ\text{C}\), \(h_f = 88.42\), \(h_g = 2539.4\) kJ/kg.</p>
+    <div class="math">\[ \frac{h - 88.42}{2539.4 - 88.42} = \frac{0.3 - 0}{1 - 0} \;\Rightarrow\; h = 88.42 + 0.3(2450.98) = 823.71\ \text{kJ/kg} \]</div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<h2 id="examples"><span lang="th">8. ตัวอย่าง: เติมตารางคุณสมบัติให้สมบูรณ์</span><span lang="en">8. Examples: completing the property table</span></h2>
+<p lang="th">โจทย์ให้คุณสมบัติสองตัว ให้หาสถานะและคุณสมบัติที่เหลือ (ใช้ตาราง Çengel, SI)</p>
+<p lang="en">Each row gives two properties; find the state and the rest (Çengel tables, SI units).</p>
+
+<section class="example">
+  <header><span class="label"><span lang="th">ตัวอย่าง 1.2</span><span lang="en">Example 1.2</span></span><span class="title">(a) \(P = 850\ \text{kPa},\ x = 0\)</span></header>
+  <div class="body">
+    <p lang="th">\(x = 0\) → ของเหลวอิ่มตัว เปิด A-5 ที่ 850 kPa อ่านค่าตัวห้อย \(f\) ได้ทันที</p>
+    <p lang="en">\(x = 0\) → saturated liquid. Open A-5 at 850 kPa and read the \(f\) values directly.</p>
+    <div class="answer"><span class="label"><span lang="th">คำตอบ</span><span lang="en">Answer</span></span>\(T = 172.94\,{}^\circ\text{C},\ v = 0.001118\ \text{m}^3/\text{kg},\ u = 731.00,\ h = 731.95\ \text{kJ/kg},\ s = 2.0705\ \text{kJ/kg·K}\)</div>
+  </div>
+</section>
+
+<section class="example">
+  <header><span class="label"><span lang="th">ตัวอย่าง 1.3</span><span lang="en">Example 1.3</span></span><span class="title">(b) \(P = 200\ \text{kPa},\ x = 0.6\)</span></header>
+  <div class="body">
+    <p lang="th">\(0 &lt; x &lt; 1\) → ของผสมอิ่มตัว, \(T = T_{sat} = 120.21\,{}^\circ\text{C}\) จาก A-5 ที่ 200 kPa:</p>
+    <p lang="en">\(0 &lt; x &lt; 1\) → saturated mixture at \(T = T_{sat} = 120.21\,{}^\circ\text{C}\). From A-5 at 200 kPa:</p>
+    <div class="math">\[
+    \begin{aligned}
+    u &= u_f + x\,u_{fg} = 504.50 + 0.6(2024.6) = 1719.26\ \text{kJ/kg} \\
+    v &= v_f + x\,(v_g - v_f) = 0.001061 + 0.6(0.88578 - 0.001061) = 0.5319\ \text{m}^3/\text{kg} \\
+    h &= h_f + x\,h_{fg} = 504.71 + 0.6(2201.6) = 1825.67\ \text{kJ/kg} \\
+    s &= s_f + x\,s_{fg} = 1.5302 + 0.6(5.5968) = 4.8883\ \text{kJ/kg·K}
+    \end{aligned}
+    \]</div>
+    <div class="box warn" style="margin:12px 0 0">
+      <span class="label"><span lang="th">ระวังสับสน \(u_g\) กับ \(u_{fg}\)</span><span lang="en">Don’t mix up \(u_g\) and \(u_{fg}\)</span></span>
+      <p lang="th">ถ้าใช้สูตร \(\frac{u - u_f}{u_g - u_f}\) ตัวส่วนต้องเป็น \(u_g = 2529.1\) ไม่ใช่ \(u_{fg} = 2024.6\) — หรือใช้ \(u = u_f + x\,u_{fg}\) ตรง ๆ ซึ่งได้ผลเท่ากัน</p>
+      <p lang="en">With \(\frac{u - u_f}{u_g - u_f}\) the denominator uses \(u_g = 2529.1\), not \(u_{fg} = 2024.6\). Or use \(u = u_f + x\,u_{fg}\) directly — same result.</p>
+    </div>
+  </div>
+</section>
+
+<section class="example">
+  <header><span class="label"><span lang="th">ตัวอย่าง 1.4</span><span lang="en">Example 1.4</span></span><span class="title">(c) \(T = 125\,{}^\circ\text{C},\ u = 1600\ \text{kJ/kg}\)</span></header>
+  <div class="body">
+    <p lang="th">A-4 ที่ 125 °C: \(u_f = 524.83 &lt; 1600 &lt; u_g = 2534.3\) → ของผสมอิ่มตัว, \(P = P_{sat} = 232.23\) kPa</p>
+    <p lang="en">A-4 at 125 °C: \(u_f = 524.83 &lt; 1600 &lt; u_g = 2534.3\) → saturated mixture, \(P = P_{sat} = 232.23\) kPa.</p>
+    <div class="math">\[ x = \frac{1600 - 524.83}{2534.3 - 524.83} = 0.5350 \]</div>
+    <div class="math">\[ h = 525.07 + 0.5350(2188.1) = 1695.8\ \text{kJ/kg},\quad s = 1.5816 + 0.5350(5.4956) = 4.522\ \text{kJ/kg·K},\quad v = 0.4126\ \text{m}^3/\text{kg} \]</div>
+  </div>
+</section>
+
+<section class="example">
+  <header><span class="label"><span lang="th">ตัวอย่าง 1.5</span><span lang="en">Example 1.5</span></span><span class="title">(d) \(P = 1000\ \text{kPa},\ u = 2950\ \text{kJ/kg}\)</span></header>
+  <div class="body">
+    <p lang="th">A-5 ที่ 1000 kPa: \(u_g = 2582.8 &lt; 2950\) → <strong>ไอร้อนยิ่งยวด</strong> (ไม่มี \(x\)) เปิด A-6 ที่ \(P = 1.00\) MPa: ค่า 2950 อยู่ระหว่าง 350 °C (\(u = 2875.7\)) กับ 400 °C (\(u = 2957.9\))</p>
+    <p lang="en">A-5 at 1000 kPa: \(u_g = 2582.8 &lt; 2950\) → <strong>superheated vapor</strong> (no \(x\)). In A-6 at \(P = 1.00\) MPa, 2950 lies between 350 °C (\(u = 2875.7\)) and 400 °C (\(u = 2957.9\)).</p>
+    <div class="math">\[ \frac{2950 - 2875.7}{2957.9 - 2875.7} = \frac{T - 350}{400 - 350} = 0.9039 \;\Rightarrow\; T = 395.2\,{}^\circ\text{C} \]</div>
+    <div class="math">\[ h = 3158.2 + 0.9039(3264.5 - 3158.2) = 3254.3\ \text{kJ/kg},\quad s = 7.3029 + 0.9039(0.1641) = 7.451\ \text{kJ/kg·K} \]</div>
+  </div>
+</section>
+
+<section class="example">
+  <header><span class="label"><span lang="th">ตัวอย่าง 1.6</span><span lang="en">Example 1.6</span></span><span class="title">(e) \(T = 75\,{}^\circ\text{C},\ P = 500\ \text{kPa}\)</span></header>
+  <div class="body">
+    <p lang="th">A-4 ที่ 75 °C: ของเหลวอิ่มตัวควรมีความดัน \(P_{sat} = 38.597\) kPa แต่โจทย์ให้ 500 kPa ซึ่งสูงกว่า → <strong>ของเหลวอัด</strong></p>
+    <p lang="en">A-4 at 75 °C: saturated liquid would be at \(P_{sat} = 38.597\) kPa, but the given 500 kPa is higher → <strong>compressed liquid</strong>.</p>
+    <p lang="th">ตาราง A-7 เริ่มที่ 5 MPa ซึ่งสูงกว่า 500 kPa มาก จึงอนุโลมใช้ค่าของเหลวอิ่มตัวที่ 75 °C จาก A-4:</p>
+    <p lang="en">Table A-7 starts at 5 MPa, far above 500 kPa, so approximate with saturated liquid at 75 °C from A-4:</p>
+    <div class="answer"><span class="label"><span lang="th">คำตอบ</span><span lang="en">Answer</span></span>\(v \approx 0.001026\ \text{m}^3/\text{kg},\ u \approx 313.99,\ h \approx 314.03\ \text{kJ/kg},\ s \approx 1.0158\ \text{kJ/kg·K}\)</div>
+  </div>
+</section>
+
+<section class="example">
+  <header><span class="label"><span lang="th">ตัวอย่าง 1.7</span><span lang="en">Example 1.7</span></span><span class="title">(f) \(u = 2508\ \text{kJ/kg},\ x = 1\)</span></header>
+  <div class="body">
+    <p lang="th">\(x = 1\) → ไออิ่มตัว หาแถวใน A-4 ที่ \(u_g = 2508\): อยู่ระหว่าง 100 °C (\(u_g = 2506.0\)) กับ 105 °C (\(u_g = 2511.9\))</p>
+    <p lang="en">\(x = 1\) → saturated vapor. Find \(u_g = 2508\) in A-4: it lies between 100 °C (\(u_g = 2506.0\)) and 105 °C (\(u_g = 2511.9\)).</p>
+    <div class="math">\[ \frac{2508 - 2506.0}{2511.9 - 2506.0} = 0.339 \;\Rightarrow\; T = 100 + 0.339(5) = 101.7\,{}^\circ\text{C},\quad P = 101.42 + 0.339(120.90 - 101.42) = 108.0\ \text{kPa} \]</div>
+  </div>
+</section>
+
+<section class="example">
+  <header><span class="label"><span lang="th">ตัวอย่าง 1.8</span><span lang="en">Example 1.8</span></span><span class="title">(g) \(T = 500\,{}^\circ\text{C},\ P = 1459\ \text{kPa}\)</span></header>
+  <div class="body">
+    <p lang="th">ที่ 1459 kPa อุณหภูมิอิ่มตัวประมาณ 197 °C ซึ่งต่ำกว่า 500 °C → <strong>ไอร้อนยิ่งยวด</strong> ใน A-6 ไม่มีตาราง 1.459 MPa จึงประมาณค่าระหว่าง 1.4 MPa กับ 1.6 MPa ที่ 500 °C:</p>
+    <p lang="en">At 1459 kPa the saturation temperature is about 197 °C, below 500 °C → <strong>superheated vapor</strong>. A-6 has no 1.459 MPa block, so interpolate between 1.4 and 1.6 MPa at 500 °C:</p>
+    <div class="math">\[ \frac{1.459 - 1.4}{1.6 - 1.4} = 0.295 \;\Rightarrow\; u = 3121.8 + 0.295(3120.1 - 3121.8) = 3121.3\ \text{kJ/kg} \]</div>
+    <p class="small" lang="th">หา \(v, h, s\) ด้วยวิธีเดียวกัน</p>
+    <p class="small" lang="en">Find \(v, h, s\) the same way.</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<h2 id="boiler"><span lang="th">9. ตัวอย่าง: หม้อไอน้ำ</span><span lang="en">9. Example: a boiler</span></h2>
+<section class="example">
+  <header><span class="label"><span lang="th">ตัวอย่าง 1.9</span><span lang="en">Example 1.9</span></span></header>
+  <div class="body">
+    <p lang="th">หม้อไอน้ำขนาด 1.8 m³ มีไอน้ำที่ 220 °C โดย 1 ใน 3 ของปริมาตรเป็นของเหลว จงหา (1) ความดัน (2) คุณภาพไอของของผสม</p>
+    <p lang="en">A 1.8 m³ boiler holds water at 220 °C, with one third of the volume liquid. Find (1) the pressure and (2) the quality of the mixture.</p>
+    <p lang="th"><strong>(1)</strong> ของเหลวและไออยู่ร่วมกัน → อิ่มตัว จาก A-4 ที่ 220 °C: \(P = P_{sat} = 2319.6\) kPa</p>
+    <p lang="en"><strong>(1)</strong> Liquid and vapor coexist → saturated. From A-4 at 220 °C: \(P = P_{sat} = 2319.6\) kPa.</p>
+    <p lang="th"><strong>(2)</strong> แยกปริมาตรแต่ละส่วน แล้วหารด้วยปริมาตรจำเพาะเพื่อได้มวล (\(v_f = 0.001190,\ v_g = 0.086094\) m³/kg):</p>
+    <p lang="en"><strong>(2)</strong> Split the volume and divide by the specific volumes to get the masses (\(v_f = 0.001190,\ v_g = 0.086094\) m³/kg):</p>
+    <div class="math">\[ m_f = \frac{0.6}{0.001190} = 504.2\ \text{kg},\qquad m_g = \frac{1.2}{0.086094} = 13.94\ \text{kg} \]</div>
+    <div class="math">\[ x = \frac{m_g}{m_f + m_g} = \frac{13.94}{518.1} = 0.0269 \]</div>
+    <div class="answer"><span class="label"><span lang="th">คำตอบ</span><span lang="en">Answer</span></span>\(P = 2319.6\ \text{kPa},\ x \approx 0.027\)</div>
+    <p class="small" lang="th">แม้ไอจะกินปริมาตรถึง 2 ใน 3 แต่มีมวลไม่ถึง 3% เพราะไอเบากว่าของเหลวมาก (\(v_g/v_f \approx 72\))</p>
+    <p class="small" lang="en">Vapor fills two thirds of the volume but is under 3% of the mass, because it is so much lighter (\(v_g/v_f \approx 72\)).</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<h2 id="exercises"><span lang="th">แบบฝึกหัด</span><span lang="en">Exercises</span></h2>
+<div class="exercises">
+  <div class="exercise"><div class="q"><span class="n">1.</span><div class="qbody">
+    <p lang="th"><strong>การบ้านจากชั้นเรียน:</strong> น้ำที่ \(T = 333\,{}^\circ\text{C},\ P = 1899\) kPa อยู่ในสถานะใด จงหา \(v, u, h, s\)</p>
+    <p lang="en"><strong>Class homework:</strong> water at \(T = 333\,{}^\circ\text{C},\ P = 1899\) kPa — what state is it in? Find \(v, u, h, s\).</p>
+    <details class="solution"><summary><span lang="th">ดูเฉลย</span><span lang="en">Show solution</span></summary><div class="sol-body">
+      <p lang="th">ที่ 1899 kPa, \(T_{sat} \approx 210\,{}^\circ\text{C} &lt; 333\,{}^\circ\text{C}\) → ไอร้อนยิ่งยวด ต้องประมาณค่า 2 ทาง (ความดัน 1.8/2.0 MPa และอุณหภูมิ 300/350 °C) ใน A-6</p>
+      <p lang="en">At 1899 kPa, \(T_{sat} \approx 210\,{}^\circ\text{C} &lt; 333\,{}^\circ\text{C}\) → superheated. Interpolate twice in A-6 (pressure 1.8/2.0 MPa, temperature 300/350 °C).</p>
+      <div class="math">\[ \text{temperature fraction } \tfrac{33}{50} = 0.66,\qquad \text{pressure fraction } \tfrac{0.099}{0.2} = 0.495 \]</div>
+      <div class="math">\[ \begin{aligned} @1.8\text{ MPa: } & v = 0.14972,\ u = 2834.3,\ h = 3103.8,\ s = 6.9483 \\ @2.0\text{ MPa: } & v = 0.13415,\ u = 2830.8,\ h = 3099.1,\ s = 6.8937 \end{aligned} \]</div>
+      <div class="math">\[ v \approx 0.1420\ \text{m}^3/\text{kg},\quad u \approx 2832.6,\quad h \approx 3101.5\ \text{kJ/kg},\quad s \approx 6.921\ \text{kJ/kg·K} \]</div>
+    </div></details>
+  </div></div></div>
+
+  <div class="exercise"><div class="q"><span class="n">2.</span><div class="qbody">
+    <p lang="th">น้ำ 2 kg ที่ 150 °C มีปริมาตร 0.5 m³ จงหาสถานะ ความดัน และคุณภาพไอ (A-4 ที่ 150 °C: \(P_{sat} = 476.16\) kPa, \(v_f = 0.001091\), \(v_g = 0.39248\) m³/kg)</p>
+    <p lang="en">2 kg of water at 150 °C occupies 0.5 m³. Find the state, pressure and quality (A-4 at 150 °C: \(P_{sat} = 476.16\) kPa, \(v_f = 0.001091\), \(v_g = 0.39248\) m³/kg).</p>
+    <details class="solution"><summary><span lang="th">ดูเฉลย</span><span lang="en">Show solution</span></summary><div class="sol-body">
+      <div class="math">\[ v = \frac{0.5}{2} = 0.25\ \text{m}^3/\text{kg},\quad v_f &lt; v &lt; v_g \Rightarrow \text{saturated mixture},\ P = 476.16\ \text{kPa} \]</div>
+      <div class="math">\[ x = \frac{0.25 - 0.001091}{0.39248 - 0.001091} = 0.636 \]</div>
+    </div></details>
+  </div></div></div>
+
+  <div class="exercise"><div class="q"><span class="n">3.</span><div class="qbody">
+    <p lang="th">บอกชนิดของระบบ: (ก) กาต้มน้ำปิดฝาที่กำลังร้อน (ข) เครื่องสูบน้ำ (ค) กระติกน้ำแข็งชั้นดีที่ปิดสนิท</p>
+    <p lang="en">Name the system type: (a) a closed kettle being heated, (b) a water pump, (c) a well-sealed, well-insulated cooler.</p>
+    <details class="solution"><summary><span lang="th">ดูเฉลย</span><span lang="en">Show solution</span></summary><div class="sol-body">
+      <p lang="th">(ก) ระบบปิด — ความร้อนเข้าได้ แต่มวลไม่ออก (ข) ระบบเปิด — น้ำไหลเข้า–ออก (ค) ประมาณได้ว่าเป็นระบบโดดเดี่ยว</p>
+      <p lang="en">(a) Closed — heat enters, mass stays. (b) Open — water flows in and out. (c) Approximately isolated.</p>
+    </div></details>
+  </div></div></div>
+</div>
+
+<nav class="pager" id="pager" aria-label="Chapter navigation"></nav>
+
+  </div></main>
+</div>
+</body>
+</html>

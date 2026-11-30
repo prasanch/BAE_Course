@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="th" data-course="thermo" data-part="ode" data-chapter="7">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7 · Cooling Load — Thermodynamics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&amp;family=IBM+Plex+Mono&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../../style.css">
+<script src="../../js/main.js"></script>
+<script src="../../js/analytics.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn nav-toggle" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="brand" href="../index.html"><span class="brand-mark">Δ</span><span class="brand-text"><span class="brand-title">Thermodynamics</span><span class="brand-sub"><span lang="th">อุณหพลศาสตร์และการปรับอากาศ</span><span lang="en">Course notes</span></span></span></a>
+  <div class="controls">
+    <div class="lang-switch" role="group" aria-label="Language"><button data-set-lang="th">ไทย</button><button data-set-lang="en">EN</button><button data-set-lang="both">TH+EN</button></div>
+    <button class="icon-btn theme-toggle" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Chapters"></nav>
+  <div class="scrim"></div>
+  <main class="content"><div class="inner">
+
+<header class="chapter-head">
+  <div class="kicker"><span><span lang="th">บทที่ 7</span><span lang="en">Chapter 7</span></span><span class="chip"><span lang="th">สัปดาห์ที่ 9</span><span lang="en">Week 9</span></span></div>
+  <h1><span lang="th">ภาระการทำความเย็น</span><span lang="en">Cooling Load</span></h1>
+  <p class="lead" lang="th">ก่อนเลือกเครื่องทำความเย็น ต้องรู้ว่าห้องเย็นได้รับความร้อนเท่าไร บทนี้แบ่งภาระเป็น 4 กลุ่ม — ผนัง อากาศรั่วไหล ผลิตภัณฑ์ และภาระอื่น ๆ — พร้อมตัวอย่างคำนวณห้องเย็นจริงทีละผนัง</p>
+  <p class="lead" lang="en">Before choosing refrigeration equipment you need to know how much heat a cold room picks up. This chapter splits the load into four groups — walls, air infiltration, product and miscellaneous — with a real cold room worked wall by wall.</p>
+  <a class="source-link" href="../../Rawdata/Thermodynamics/Thermodynamics_Wk9_CoolingLoad_Color.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span lang="th">เอกสารประกอบการสอนต้นฉบับ (PDF)</span><span lang="en">Original lecture notes (PDF)</span></a>
+</header>
+
+<nav class="toc" aria-label="On this page">
+  <span class="label"><span lang="th">ในบทนี้</span><span lang="en">In this chapter</span></span>
+  <ol>
+    <li><a href="#sources"><span lang="th">แหล่งความร้อนและ 4 กลุ่มภาระ</span><span lang="en">Heat sources &amp; the four load groups</span></a></li>
+    <li><a href="#wall"><span lang="th">ภาระผ่านผนัง และค่า U</span><span lang="en">Wall gain load &amp; the U-value</span></a></li>
+    <li><a href="#coldroom"><span lang="th">ตัวอย่าง: ห้องเย็นทีละผนัง</span><span lang="en">Example: a cold room wall by wall</span></a></li>
+    <li><a href="#air"><span lang="th">ภาระจากอากาศรั่วไหล</span><span lang="en">Air-change load</span></a></li>
+    <li><a href="#product"><span lang="th">ภาระจากผลิตภัณฑ์</span><span lang="en">Product load</span></a></li>
+    <li><a href="#misc"><span lang="th">ภาระอื่น ๆ และค่าความปลอดภัย</span><span lang="en">Miscellaneous load &amp; safety factor</span></a></li>
+    <li><a href="#exercises"><span lang="th">แบบฝึกหัด / การบ้าน</span><span lang="en">Exercises / homework</span></a></li>
+  </ol>
+</nav>
+
+<!-- ============================================================ -->
+<h2 id="sources"><span lang="th">1. แหล่งความร้อนและ 4 กลุ่มภาระ</span><span lang="en">1. Heat sources &amp; the four load groups</span></h2>
+<p lang="th"><strong>ภาระการทำความเย็น</strong> คือผลรวมความร้อนจากทุกแหล่งที่อุปกรณ์ต้องดึงออก: ความร้อนนำผ่านผนัง รังสีอาทิตย์ผ่านกระจก อากาศร้อนรั่วเข้าทางรอยแยกและการเปิดประตู ผลิตภัณฑ์ที่เก็บ และอุปกรณ์ภายในห้อง — แหล่งใดสำคัญขึ้นกับการใช้งาน</p>
+<p lang="en">The <strong>cooling load</strong> is the sum of heat from every source the equipment must remove: conduction through walls, sunlight through glazing, warm air leaking through gaps and door openings, stored product, and equipment inside the room. Which sources matter depends on the application.</p>
+<div class="box key">
+  <span class="label"><span lang="th">ภาระรวม</span><span lang="en">Total load</span></span>
+  <div class="math">\[ Q_{total} = Q_{wall} + Q_{air\ change} + Q_{product} + Q_{misc} \]</div>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="wall"><span lang="th">2. ภาระที่ผ่านผนัง และค่า U</span><span lang="en">2. Wall gain load &amp; the U-value</span></h2>
+<div class="box key">
+  <span class="label"><span lang="th">ภาระผ่านผนัง</span><span lang="en">Wall gain</span></span>
+  <div class="math">\[ Q = U\,A\,\Delta T \]</div>
+  <p lang="th">\(U\) สัมประสิทธิ์การถ่ายเทความร้อนรวม (W/m²·K) · \(A\) พื้นที่ผิว (m²) · \(\Delta T\) ผลต่างอุณหภูมิกระเปาะแห้งภายนอก–ภายใน (K)</p>
+  <p lang="en">\(U\) overall heat-transfer coefficient (W/m²·K); \(A\) surface area (m²); \(\Delta T\) dry-bulb temperature difference outside − inside (K).</p>
+</div>
+<div class="table-wrap">
+<table>
+  <thead><tr><th><span lang="th">ค่า</span><span lang="en">Quantity</span></th><th><span lang="th">ความหมาย</span><span lang="en">Meaning</span></th><th><span lang="th">หน่วย</span><span lang="en">Unit</span></th></tr></thead>
+  <tbody>
+    <tr><td>\(k\)</td><td><span lang="th">สภาพนำความร้อน — ต่อความหนา 1 m ใช้กับวัสดุเนื้อเดียว</span><span lang="en">thermal conductivity — per 1 m of thickness, homogeneous materials</span></td><td>W/m·K</td></tr>
+    <tr><td>\(C = k/x\)</td><td><span lang="th">ความนำความร้อน — ต่อความหนาที่กำหนด ใช้ได้ทั้งวัสดุเนื้อเดียวและไม่เนื้อเดียว</span><span lang="en">thermal conductance — for a given thickness; homogeneous or not</span></td><td>W/m²·K</td></tr>
+    <tr><td>\(f_i,\ f_o\)</td><td><span lang="th">สัมประสิทธิ์การพาความร้อนของฟิล์มอากาศด้านใน/ด้านนอก</span><span lang="en">inside / outside air-film coefficients</span></td><td>W/m²·K</td></tr>
+  </tbody>
+</table>
+</div>
+<p lang="th">ตัวอย่าง: โพลียูรีเทน หนา 125 mm (\(k = 0.025\)): \(C = 0.025/0.125 = 0.2\) W/m²·K</p>
+<p lang="en">Example: 125 mm polyurethane (\(k = 0.025\)): \(C = 0.025/0.125 = 0.2\) W/m²·K.</p>
+<div class="box key">
+  <span class="label"><span lang="th">ความต้านทานรวม (ต่อแบบอนุกรม)</span><span lang="en">Total resistance (layers in series)</span></span>
+  <div class="math">\[ R = \frac1U = \frac{1}{f_i} + \frac{x_1}{k_1} + \frac{x_2}{k_2} + \cdots + \frac{x_n}{k_n} + \frac{1}{f_o} \]</div>
+  <p lang="th">ชั้นที่ไม่เป็นเนื้อเดียวกัน (เช่น บล็อกคอนกรีต) ใช้ \(1/C\) แทน \(x/k\) — ในห้องเย็นขนาดเล็ก ฉนวนเป็นตัวกำหนด U เกือบทั้งหมด</p>
+  <p lang="en">For non-homogeneous layers (e.g. concrete block) use \(1/C\) instead of \(x/k\). In small cold rooms the insulation dominates U.</p>
+</div>
+
+<section class="example">
+  <header><span class="label"><span lang="th">ตัวอย่าง 7.1</span><span lang="en">Example 7.1</span></span><span class="title"><span lang="th">ค่า U ของผนังหลายชั้น</span><span lang="en">U-value of a layered wall</span></span></header>
+  <div class="body">
+    <p lang="th">ผนังบล็อกคอนกรีต (cinder aggregate) หนา 200 mm (\(C = 3.29\)) บุโพลียูรีเทนขยายตัวหนา 75 mm (\(k = 0.025\)) ด้านในฉาบปูนหนา 13 mm (\(k = 0.72\)) ลม 3.35 m/s: \(f_i = 22.7,\ f_o = 9.37\) W/m²·K</p>
+    <p lang="en">A 200 mm cinder-aggregate concrete block wall (\(C = 3.29\)) with 75 mm expanded polyurethane (\(k = 0.025\)) and 13 mm concrete plaster inside (\(k = 0.72\)); wind 3.35 m/s: \(f_i = 22.7,\ f_o = 9.37\) W/m²·K.</p>
+    <div class="math">\[ \frac1U = \frac{1}{22.7} + \frac{1}{3.29} + \frac{0.075}{0.025} + \frac{0.013}{0.72} + \frac{1}{9.37} = 0.044 + 0.304 + 3.000 + 0.018 + 0.107 = 3.473 \]</div>
+    <div class="answer"><span class="label"><span lang="th">คำตอบ</span><span lang="en">Answer</span></span>\(U = 1/3.473 = 0.288\ \text{W/m}^2\cdot\text{K}\)</div>
+    <p class="small" lang="th">สไลด์รวมได้ 3.37 → U = 0.297 ซึ่งบวกคลาดเล็กน้อย ผลรวมที่ถูกคือ 3.47 · สังเกตว่าฉนวน (3.000) คิดเป็น 86% ของความต้านทานทั้งหมด</p>
+    <p class="small" lang="en">The slide sums to 3.37 → U = 0.297, a small addition slip; the correct sum is 3.47. Note that the insulation (3.000) is 86% of the total resistance.</p>
+  </div>
+</section>
+
+<p lang="th"><strong>อุณหภูมิออกแบบ:</strong> ภายใน = อุณหภูมิที่ผลิตภัณฑ์ต้องการ · ภายนอก = อุณหภูมิอากาศภายนอก (ถ้าผนังสัมผัสภายนอก) หรืออุณหภูมิภายในอาคาร (ถ้าห้องเย็นอยู่ในอาคาร) · ผนังที่โดนแดดให้บวกค่าชดเชยรังสีอาทิตย์ (ตาราง 7.5) · พื้นบนดินใช้อุณหภูมิดินจากตาราง 7.4 (เมื่ออากาศเหนือ 0 °C ดินคงที่ที่ 27 °C)</p>
+<p lang="en"><strong>Design temperatures:</strong> inside = what the product requires; outside = outdoor air (for walls exposed outside) or the building’s inside temperature (for a room within a building). Sunlit walls get a solar correction added (Table 7.5). Slab floors use the ground temperature from Table 7.4 (above 0 °C outdoors the ground stays at 27 °C).</p>
+
+<!-- ============================================================ -->
+<h2 id="coldroom"><span lang="th">3. ตัวอย่าง: ห้องเย็นทีละผนัง</span><span lang="en">3. Example: a cold room wall by wall</span></h2>
+<section class="example">
+  <header><span class="label"><span lang="th">ตัวอย่าง 7.2</span><span lang="en">Example 7.2</span></span></header>
+  <div class="body">
+    <p lang="th">ห้องเย็น 5 × 7 × 3 m (W×L×H) ตั้งที่มุมตะวันออกเฉียงใต้ของโรงเก็บที่ผนังทำจาก clay tile หนา 150 mm (\(C = 3.75\)) ภายนอก 35 °C (ร้อน) / −5 °C (หนาว) ผนังทิศเหนือและตะวันตกอยู่ในโรงเก็บที่ 26 °C ภายในห้องเย็น 2 °C ผนังเหนือ ตะวันตก พื้น และเพดาน บุโพลีสไตรีนเซลล์ปิด (ผิวเรียบ, \(k = 0.029\)) หนา 75 mm ผนังใต้และตะวันออกหนา 100 mm จงหาภาระผ่านผนัง</p>
+    <p lang="en">A 5 × 7 × 3 m (W×L×H) cold room sits in the south-east corner of a store whose outer walls are 150 mm clay tile (\(C = 3.75\)). Outdoors is 35 °C (summer) / −5 °C (winter). The north and west walls face the store at 26 °C; the room is kept at 2 °C. North, west, floor and ceiling have 75 mm closed-cell polystyrene (smooth, \(k = 0.029\)); south and east have 100 mm. Find the wall gain load.</p>
+    <div class="math">\[ \text{75 mm, indoors: } \frac1U = \frac{1}{9.37} + \frac{0.075}{0.029} + \frac{1}{9.37} = 2.799 \Rightarrow U = 0.357 \]</div>
+    <div class="math">\[ \text{100 mm + clay tile: } \frac1U = \frac{1}{9.37} + \frac{1}{3.75} + \frac{0.100}{0.029} + \frac{1}{9.37} = 3.929 \Rightarrow U = 0.255 \]</div>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th><span lang="th">ผิว</span><span lang="en">Surface</span></th><th>U</th><th>A (m²)</th><th>\(T_{out}\) (°C)</th><th>\(\Delta T\)</th><th class="num">Q (W)</th></tr></thead>
+      <tbody>
+        <tr><td><span lang="th">เหนือ (ในโรงเก็บ)</span><span lang="en">North (in store)</span></td><td>0.357</td><td>5×3</td><td>26</td><td>24</td><td class="num">128.5</td></tr>
+        <tr><td><span lang="th">ตะวันตก (ในโรงเก็บ)</span><span lang="en">West (in store)</span></td><td>0.357</td><td>7×3</td><td>26</td><td>24</td><td class="num">179.9</td></tr>
+        <tr><td><span lang="th">ใต้ (ภายนอก +2 °C รังสี)</span><span lang="en">South (outdoor +2 °C solar)</span></td><td>0.255</td><td>5×3</td><td>35 + 2</td><td>35</td><td class="num">133.9</td></tr>
+        <tr><td><span lang="th">ตะวันออก (ภายนอก +3 °C รังสี)</span><span lang="en">East (outdoor +3 °C solar)</span></td><td>0.255</td><td>7×3</td><td>35 + 3</td><td>36</td><td class="num">192.8</td></tr>
+        <tr><td><span lang="th">เพดาน (ในโรงเก็บ)</span><span lang="en">Ceiling (in store)</span></td><td>0.357</td><td>7×5</td><td>26</td><td>24</td><td class="num">299.9</td></tr>
+        <tr><td><span lang="th">พื้น (ดิน, ตาราง 7.4)</span><span lang="en">Floor (ground, Table 7.4)</span></td><td>0.357</td><td>7×5</td><td>25</td><td>23</td><td class="num">287.4</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="5"><span lang="th">รวม</span><span lang="en">Total</span></td><td class="num">1222.4</td></tr></tfoot>
+    </table>
+    </div>
+    <div class="answer"><span class="label"><span lang="th">คำตอบ</span><span lang="en">Answer</span></span>\(Q_{wall} \approx 1222\ \text{W} = 1.22\ \text{kW}\)</div>
+    <p class="small" lang="th">สไลด์รวมได้ 1227.65 W เพราะพิมพ์ค่าผนังใต้เป็น 138.88 (ที่ถูกคือ 133.88) และผนังตะวันตก 179.98 (ที่ถูกคือ 179.93) — พื้นใช้ฉนวน 75 mm (U = 0.357) ตามโจทย์ แม้สไลด์จะเขียนว่า 100 mm</p>
+    <p class="small" lang="en">The slide totals 1227.65 W because the south wall is mistyped as 138.88 (should be 133.88) and the west as 179.98 (179.93). The floor uses the 75 mm insulation (U = 0.357) as the problem states, although the slide label says 100 mm.</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<h2 id="air"><span lang="th">4. ภาระจากอากาศรั่วไหล</span><span lang="en">4. Air-change load</span></h2>
+<p lang="th">อากาศภายนอกรั่วเข้าห้องเย็นส่วนใหญ่จากการ<strong>แทรกซึม</strong>ขณะเปิดประตู ปริมาณขึ้นกับปริมาตรภายในห้องและประเภทการใช้งาน</p>
+<p lang="en">Outside air enters a cold room mostly by <strong>infiltration</strong> when the door opens; the amount depends on the room’s inside volume and how it is used.</p>
+<div class="box key">
+  <span class="label"><span lang="th">ภาระอากาศรั่วไหล</span><span lang="en">Air-change load</span></span>
+  <div class="math">\[ Q = \dot m\,(h_o - h_i) \qquad\text{or}\qquad Q = (\text{infiltration, L/s}) \times (\Delta h\ \text{factor, kJ/L}) \]</div>
+  <p lang="th">อัตราแทรกซึม (L/s) จากตาราง 7.7 และตัวประกอบเอนทาลปี (kJ/L) จากตาราง 7.6A (เหนือ 0 °C) หรือ 7.6B (ต่ำกว่า 0 °C)</p>
+  <p lang="en">Infiltration rate (L/s) from Table 7.7, enthalpy factor (kJ/L) from Table 7.6A (above 0 °C) or 7.6B (below 0 °C).</p>
+</div>
+<section class="example">
+  <header><span class="label"><span lang="th">ตัวอย่าง 7.3</span><span lang="en">Example 7.3</span></span></header>
+  <div class="body">
+    <p lang="th">อากาศรั่วเข้า 8 L/s ห้องเย็น 2 °C ภายนอก 30 °C, 50 %RH ประมาณค่าในช่วงระหว่าง 0 °C กับ 5 °C ในตาราง ได้ตัวประกอบ 0.0598 kJ/L</p>
+    <p lang="en">Air infiltrates at 8 L/s into a 2 °C room; outside is 30 °C, 50 %RH. Interpolating between 0 °C and 5 °C in the table gives a factor of 0.0598 kJ/L.</p>
+    <div class="math">\[ Q = 8(0.0598) = 0.478\ \text{kW} \]</div>
+  </div>
+</section>
+<section class="example">
+  <header><span class="label"><span lang="th">ตัวอย่าง 7.4</span><span lang="en">Example 7.4</span></span></header>
+  <div class="body">
+    <p lang="th">ห้องเย็นขนาดภายนอก 4 × 5 × 3 m ผนังหนา 150 mm ภายนอก 25 °C, 50 %RH ภายใน 2 °C</p>
+    <p lang="en">A cold room 4 × 5 × 3 m outside, walls 150 mm thick; outside 25 °C, 50 %RH; inside 2 °C.</p>
+    <div class="math">\[ V_{inside} = 3.7 \times 4.7 \times 2.7 = 47\ \text{m}^3 \;\xrightarrow{\text{Table 7.7}}\; 7.3\ \text{L/s},\qquad Q = 7.3(0.0451) = 0.329\ \text{kW} \]</div>
+    <p class="small" lang="th">ขนาดภายในลด 0.3 m ทุกด้าน (ผนัง 0.15 m สองข้าง)</p>
+    <p class="small" lang="en">Each inside dimension is 0.3 m smaller (0.15 m wall on each side).</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<h2 id="product"><span lang="th">5. ภาระจากผลิตภัณฑ์</span><span lang="en">5. Product load</span></h2>
+<p lang="th">ความร้อนที่ต้องดึงออกจาก “ผลิตภัณฑ์” (อาหาร อุปกรณ์ พลาสติก ฯลฯ) จนเย็นถึงอุณหภูมิห้อง — รวมถึงกล่องบรรจุด้วย</p>
+<p lang="en">The heat to remove from the “product” (food, equipment, plastics…) until it reaches room temperature — packaging included.</p>
+<div class="box key">
+  <span class="label"><span lang="th">สูตร</span><span lang="en">Formulas</span></span>
+  <div class="math">\[ \text{above freezing: } Q = m\,c_a\,\Delta T_a \qquad\qquad \text{below freezing: } Q = m\,c_a\,\Delta T_a + m\,L + m\,c_b\,\Delta T_b \]</div>
+  <div class="math">\[ \dot Q\ (\text{kW}) = \frac{Q\ (\text{kJ})}{\text{cooling time (s)}} \qquad\qquad \dot Q_{design} = \frac{\dot Q}{\text{chilling rate factor}} \]</div>
+  <p lang="th">\(c_a, c_b\) ความร้อนจำเพาะเหนือ/ใต้จุดเยือกแข็ง · \(L\) ความร้อนแฝงของการหลอมเหลว · ตัวประกอบอัตราทำความเย็น (chilling rate factor) ใช้เมื่อผลิตภัณฑ์ร้อนกว่าห้องมาก (ราว 20 °C ขึ้นไป)</p>
+  <p lang="en">\(c_a, c_b\): specific heat above/below freezing; \(L\): latent heat of fusion. The chilling-rate factor is used when the product is much warmer than the room (about 20 °C or more).</p>
+</div>
+
+<section class="example">
+  <header><span class="label"><span lang="th">ตัวอย่าง 7.5</span><span lang="en">Example 7.5</span></span><span class="title"><span lang="th">แช่เย็นเหนือจุดเยือกแข็ง</span><span lang="en">Chilling above freezing</span></span></header>
+  <div class="body">
+    <p lang="th">เนื้อสด 3500 kg ที่ 39 °C เก็บในห้อง 7 °C (\(c = 3.14\) kJ/kg·K) ทำให้เย็นภายใน 20 ชั่วโมง</p>
+    <p lang="en">3500 kg of fresh meat at 39 °C into a 7 °C room (\(c = 3.14\) kJ/kg·K), chilled within 20 hours.</p>
+    <div class="math">\[ Q = 3500(3.14)(39 - 7) = 351{,}680\ \text{kJ},\qquad \dot Q = \frac{351{,}680}{20 \times 3600} = 4.88\ \text{kW} \]</div>
+  </div>
+</section>
+
+<section class="example">
+  <header><span class="label"><span lang="th">ตัวอย่าง 7.6</span><span lang="en">Example 7.6</span></span><span class="title"><span lang="th">แช่แข็ง</span><span lang="en">Freezing</span></span></header>
+  <div class="body">
+    <p lang="th">เนื้อสด 3500 kg ที่ 39 °C แช่ในห้อง −15 °C ภายใน 12 ชั่วโมง (ตาราง 7.8: \(c_a = 3.14,\ c_b = 1.67\) kJ/kg·K, \(L = 228\) kJ/kg, จุดเยือกแข็ง −0.5 °C, ตัวประกอบอัตราทำความเย็น 0.67)</p>
+    <p lang="en">3500 kg of fresh meat at 39 °C is frozen in a −15 °C room within 12 hours (Table 7.8: \(c_a = 3.14,\ c_b = 1.67\) kJ/kg·K, \(L = 228\) kJ/kg, freezing point −0.5 °C, chilling-rate factor 0.67).</p>
+    <div class="math">\[ \begin{aligned} Q_1 &= 3500(3.14)(39 + 0.5) = 434{,}105\ \text{kJ} &&\text{(cool to freezing)} \\ Q_2 &= 3500(228) = 798{,}000\ \text{kJ} &&\text{(freeze)} \\ Q_3 &= 3500(1.67)(-0.5 + 15) = 84{,}752.5\ \text{kJ} &&\text{(cool below freezing)} \end{aligned} \]</div>
+    <div class="math">\[ \dot Q = \frac{1{,}316{,}858}{12 \times 3600} = 30.48\ \text{kW},\qquad \dot Q_{design} = \frac{30.48}{0.67} = 45.5\ \text{kW} \]</div>
+    <div class="box warn" style="margin:12px 0 0">
+      <span class="label"><span lang="th">แก้ไขจากสไลด์</span><span lang="en">Correction to the slides</span></span>
+      <p lang="th">สไลด์คำนวณ \(Q_1 = 423{,}115\) kJ แต่ \(3500 \times 3.14 \times 39.5 = 434{,}105\) kJ ผลลัพธ์จึงเป็น 30.48 kW (ไม่ใช่ 30.23) และ 45.5 kW (ไม่ใช่ 45.12)</p>
+      <p lang="en">The slide has \(Q_1 = 423{,}115\) kJ, but \(3500 \times 3.14 \times 39.5 = 434{,}105\) kJ, so the results are 30.48 kW (not 30.23) and 45.5 kW (not 45.12).</p>
+    </div>
+  </div>
+</section>
+
+<p lang="th"><strong>ความร้อนจากการหายใจ:</strong> ผักและผลไม้ยังมีชีวิตหลังเก็บเกี่ยวและหายใจตลอด ต้องบวกภาระนี้เมื่อเก็บที่อุณหภูมิเหนือจุดเยือกแข็ง: \(Q = m \times \text{respiration heat (W/kg)}\) (ตาราง 7.12)</p>
+<p lang="en"><strong>Respiration heat:</strong> fruit and vegetables are still alive after harvest and keep respiring, so add this load when storing above freezing: \(Q = m \times \text{respiration heat (W/kg)}\) (Table 7.12).</p>
+
+<!-- ============================================================ -->
+<h2 id="misc"><span lang="th">6. ภาระอื่น ๆ และค่าความปลอดภัย</span><span lang="en">6. Miscellaneous load &amp; safety factor</span></h2>
+<div class="math">\[ Q_{light} = \frac{\text{W} \times \text{hours used}}{24},\qquad Q_{motor} = \frac{\text{kW} \times \text{hours} \times \text{factor}}{24},\qquad Q_{person} = \frac{\text{people} \times \text{hours} \times \text{kW/person}}{24} \]</div>
+<p lang="th">ตัวประกอบมอเตอร์ (ตาราง 7.13) ขึ้นกับว่ามอเตอร์และอุปกรณ์ขับอยู่ในหรือนอกห้อง ความร้อนจากคนจากตาราง 7.14 — สุดท้ายบวก<strong>ค่าความปลอดภัย 5–10%</strong> (ส่วนใหญ่ใช้ 10%)</p>
+<p lang="en">The motor factor (Table 7.13) depends on whether the motor and driven equipment are inside or outside the room; heat per person comes from Table 7.14. Finally add a <strong>5–10% safety factor</strong> (usually 10%).</p>
+<div class="box tip">
+  <span class="label"><span lang="th">แปลงหน่วย</span><span lang="en">Unit conversions</span></span>
+  <div class="math">\[ 1\ \text{kW} = 1\ \text{kJ/s} = 3412.142\ \text{BTU/hr} \qquad 1\ \text{TR} = 12{,}000\ \text{BTU/hr} = 200\ \text{BTU/min} = 3.517\ \text{kW} \]</div>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="exercises"><span lang="th">แบบฝึกหัด / การบ้าน</span><span lang="en">Exercises / homework</span></h2>
+<div class="exercises">
+  <div class="exercise"><div class="q"><span class="n">1.</span><div class="qbody">
+    <p lang="th">ผนังบุแผ่นไม้ก๊อก (corkboard, \(k = 0.043\)) หนา 150 mm จงหา U โดยคิดเฉพาะฉนวน แล้วเทียบกับตาราง 7.2 (U = 0.267)</p>
+    <p lang="en">A wall lined with 150 mm corkboard (\(k = 0.043\)). Find U from the insulation alone and compare with Table 7.2 (U = 0.267).</p>
+    <details class="solution"><summary><span lang="th">ดูเฉลย</span><span lang="en">Show solution</span></summary><div class="sol-body">
+      <div class="math">\[ U \approx \frac{k}{x} = \frac{0.043}{0.150} = 0.287\ \text{W/m}^2\cdot\text{K} \]</div>
+      <p lang="th">ตารางให้ 0.267 ซึ่งต่ำกว่าเล็กน้อยเพราะรวมฟิล์มอากาศและวัสดุผนังแล้ว</p>
+      <p lang="en">The table’s 0.267 is a little lower because it includes the air films and wall materials.</p>
+    </div></details>
+  </div></div></div>
+
+  <div class="exercise"><div class="q"><span class="n">2.</span><div class="qbody">
+    <p lang="th">ภาระรวมของห้องเย็นคำนวณได้ 8 kW เมื่อบวกค่าความปลอดภัย 10% ต้องใช้เครื่องขนาดกี่ตันความเย็น (TR) และกี่ BTU/hr</p>
+    <p lang="en">A cold room’s total load is 8 kW. With a 10% safety factor, how many tons of refrigeration (TR) and BTU/hr are needed?</p>
+    <details class="solution"><summary><span lang="th">ดูเฉลย</span><span lang="en">Show solution</span></summary><div class="sol-body">
+      <div class="math">\[ 8(1.1) = 8.8\ \text{kW} = \frac{8.8}{3.517} = 2.5\ \text{TR} = 30{,}027\ \text{BTU/hr} \]</div>
+    </div></details>
+  </div></div></div>
+
+  <div class="exercise"><div class="q"><span class="n">3.</span><div class="qbody">
+    <p lang="th"><strong>การบ้านจากชั้นเรียน:</strong> ห้องเย็นขนาด 6 × 4 × 3.4 m บุ glass fiberboard หนา 100 mm ผนังหนา 200 mm อยู่ภายในอาคาร (ภายนอก 30 °C) ใช้งานปานกลาง แต่ละวันทำเย็นผัก 1250 kg (เลือกชนิดเอง) จาก 25 °C เป็น 5 °C ภายใน 1 ชั่วโมง จงคำนวณขนาดเครื่องในหน่วย BTU/hr</p>
+    <p lang="en"><strong>Class homework:</strong> a 6 × 4 × 3.4 m cold room lined with 100 mm glass fiberboard, 200 mm walls, inside a building (30 °C). Moderate use; each day 1250 kg of vegetables (your choice) are cooled from 25 °C to 5 °C within 1 hour. Size the unit in BTU/hr.</p>
+    <details class="solution"><summary><span lang="th">แนวทาง</span><span lang="en">Approach</span></summary><div class="sol-body">
+      <ol>
+        <li><span lang="th">ผนัง/พื้น/เพดาน: หา U จาก k ของ glass fiberboard แล้ว \(Q = UA\Delta T\) ทั้ง 6 ผิว</span><span lang="en">Walls, floor, ceiling: U from the glass-fiberboard k, then \(Q = UA\Delta T\) for all six surfaces.</span></li>
+        <li><span lang="th">อากาศรั่ว: ปริมาตรภายใน (ลด 0.4 m ทุกด้าน) → ตาราง 7.7 และ 7.6A</span><span lang="en">Air change: inside volume (0.4 m smaller each way) → Tables 7.7 and 7.6A.</span></li>
+        <li><span lang="th">ผลิตภัณฑ์: \(m\,c\,\Delta T / 3600\) + ความร้อนจากการหายใจ (ตาราง 7.9, 7.12)</span><span lang="en">Product: \(m\,c\,\Delta T / 3600\) plus respiration heat (Tables 7.9, 7.12).</span></li>
+        <li><span lang="th">รวม บวก 10% แล้วคูณ 3412.142 เป็น BTU/hr</span><span lang="en">Sum, add 10%, multiply by 3412.142 for BTU/hr.</span></li>
+      </ol>
+    </div></details>
+  </div></div></div>
+</div>
+
+<nav class="pager" id="pager" aria-label="Chapter navigation"></nav>
+
+  </div></main>
+</div>
+</body>
+</html>

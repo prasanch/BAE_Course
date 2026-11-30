@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="th" data-course="thermo" data-part="fa" data-chapter="3">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3 · Open Systems — Thermodynamics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&amp;family=IBM+Plex+Mono&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../../style.css">
+<script src="../../js/main.js"></script>
+<script src="../../js/analytics.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn nav-toggle" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="brand" href="../index.html"><span class="brand-mark">Δ</span><span class="brand-text"><span class="brand-title">Thermodynamics</span><span class="brand-sub"><span lang="th">อุณหพลศาสตร์และการปรับอากาศ</span><span lang="en">Course notes</span></span></span></a>
+  <div class="controls">
+    <div class="lang-switch" role="group" aria-label="Language"><button data-set-lang="th">ไทย</button><button data-set-lang="en">EN</button><button data-set-lang="both">TH+EN</button></div>
+    <button class="icon-btn theme-toggle" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Chapters"></nav>
+  <div class="scrim"></div>
+  <main class="content"><div class="inner">
+
+<header class="chapter-head">
+  <div class="kicker"><span><span lang="th">บทที่ 3</span><span lang="en">Chapter 3</span></span><span class="chip"><span lang="th">สัปดาห์ที่ 3</span><span lang="en">Week 3</span></span></div>
+  <h1><span lang="th">ระบบเปิด</span><span lang="en">Open Systems</span></h1>
+  <p class="lead" lang="th">ระบบที่มีสารไหลเข้า–ออก (control volume) เช่น หัวฉีด เครื่องอัด กังหัน บทนี้สร้างสมการสมดุลมวลและสมดุลพลังงานแบบไหลคงที่ แล้วนำไปแก้โจทย์อุปกรณ์จริง</p>
+  <p class="lead" lang="en">Systems with mass flowing in and out (control volumes) such as nozzles, compressors and turbines. This chapter builds the steady-flow mass and energy balances and applies them to real devices.</p>
+  <a class="source-link" href="../../Rawdata/Thermodynamics/Thermodynamics_WK3_OpenSystem_Colour.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span lang="th">เอกสารประกอบการสอนต้นฉบับ (PDF)</span><span lang="en">Original lecture notes (PDF)</span></a>
+</header>
+
+<nav class="toc" aria-label="On this page">
+  <span class="label"><span lang="th">ในบทนี้</span><span lang="en">In this chapter</span></span>
+  <ol>
+    <li><a href="#flow"><span lang="th">อัตราการไหล</span><span lang="en">Flow rates</span></a></li>
+    <li><a href="#mass"><span lang="th">สมดุลมวล</span><span lang="en">Mass balance</span></a></li>
+    <li><a href="#flow-energy"><span lang="th">พลังงานของสารที่ไหล</span><span lang="en">Energy of a flowing fluid</span></a></li>
+    <li><a href="#energy"><span lang="th">สมดุลพลังงานแบบไหลคงที่</span><span lang="en">Steady-flow energy balance</span></a></li>
+    <li><a href="#cooker"><span lang="th">ตัวอย่าง: หม้อแรงดัน</span><span lang="en">Example: pressure cooker</span></a></li>
+    <li><a href="#nozzle"><span lang="th">ตัวอย่าง: หัวฉีด</span><span lang="en">Example: nozzle</span></a></li>
+    <li><a href="#compressor"><span lang="th">ตัวอย่าง: เครื่องอัดอากาศ</span><span lang="en">Example: compressor</span></a></li>
+    <li><a href="#turbine"><span lang="th">ตัวอย่าง: กังหันไอน้ำ</span><span lang="en">Example: steam turbine</span></a></li>
+    <li><a href="#exercises"><span lang="th">แบบฝึกหัด</span><span lang="en">Exercises</span></a></li>
+  </ol>
+</nav>
+
+<!-- ============================================================ -->
+<h2 id="flow"><span lang="th">1. อัตราการไหล</span><span lang="en">1. Flow rates</span></h2>
+<p lang="th">สารที่ไหลผ่านท่อพื้นที่หน้าตัด \(A_c\) ด้วยความเร็ว \(V\) มีอัตราการไหล 2 แบบ:</p>
+<p lang="en">A fluid moving at velocity \(V\) through a pipe of cross-section \(A_c\) has two flow rates:</p>
+<div class="box key">
+  <span class="label"><span lang="th">อัตราการไหล</span><span lang="en">Flow rates</span></span>
+  <div class="math">\[ \dot{V} = V A_c \ \ (\text{m}^3/\text{s}) \qquad\qquad \dot m = \rho V A_c = \rho\dot V = \frac{\dot V}{v} = \frac{VA_c}{v} \ \ (\text{kg/s}) \]</div>
+  <p lang="th">\(\dot V\) อัตราการไหลเชิงปริมาตร, \(\dot m\) อัตราการไหลเชิงมวล, \(\rho\) ความหนาแน่น, \(v = 1/\rho\) ปริมาตรจำเพาะ (m³/kg)</p>
+  <p lang="en">\(\dot V\) volume flow rate, \(\dot m\) mass flow rate, \(\rho\) density, \(v = 1/\rho\) specific volume (m³/kg).</p>
+</div>
+
+<div class="box tip">
+  <span class="label"><span lang="th">ระวังสัญลักษณ์</span><span lang="en">Watch the symbols</span></span>
+  <p lang="th">\(V\) (ความเร็ว, m/s) กับ \(v\) (ปริมาตรจำเพาะ, m³/kg) เป็นคนละตัว และค่าที่มีจุดด้านบน (\(\dot m, \dot Q, \dot W\)) คือ “อัตราต่อวินาที” — \(h\) [kJ/kg] × \(\dot m\) [kg/s] = \(\dot H\) [kJ/s = kW]</p>
+  <p lang="en">\(V\) (velocity, m/s) and \(v\) (specific volume, m³/kg) are different. A dot (\(\dot m, \dot Q, \dot W\)) means “per second”: \(h\) [kJ/kg] × \(\dot m\) [kg/s] = \(\dot H\) [kJ/s = kW].</p>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="mass"><span lang="th">2. สมดุลมวล</span><span lang="en">2. Mass balance</span></h2>
+<p lang="th">ในการไหลคงที่ (steady flow) มวลใน control volume (CV) ไม่เปลี่ยน ดังนั้นมวลที่ไหลเข้าต้องเท่ากับที่ไหลออก:</p>
+<p lang="en">In steady flow the mass inside the control volume (CV) does not change, so what flows in must flow out:</p>
+<div class="math">\[ \sum \dot m_{in} = \sum \dot m_{out} \]</div>
+<div class="table-wrap">
+<table>
+  <thead><tr><th><span lang="th">อุปกรณ์</span><span lang="en">Device</span></th><th><span lang="th">สมดุลมวล</span><span lang="en">Mass balance</span></th><th><span lang="th">สมดุลพลังงาน (ไม่มี Q, W)</span><span lang="en">Energy balance (no Q, W)</span></th></tr></thead>
+  <tbody>
+    <tr><td><span lang="th">ผสม 2 สาย → 1</span><span lang="en">Mixing, 2 in → 1 out</span></td><td>\(\dot m_1 + \dot m_2 = \dot m_3\)</td><td>\(\dot m_1h_1 + \dot m_2h_2 = \dot m_3h_3\)</td></tr>
+    <tr><td><span lang="th">แยก 1 → 2</span><span lang="en">Splitting, 1 in → 2 out</span></td><td>\(\dot m_1 = \dot m_2 + \dot m_3\)</td><td>\(\dot m_1h_1 = \dot m_2h_2 + \dot m_3h_3\)</td></tr>
+    <tr><td><span lang="th">เข้า 1 ออก 1 (กังหัน หัวฉีด)</span><span lang="en">1 in, 1 out (turbine, nozzle)</span></td><td>\(\dot m_1 = \dot m_2\)</td><td>—</td></tr>
+  </tbody>
+</table>
+</div>
+<p lang="th">สำหรับอุปกรณ์เข้า 1 ออก 1 ถ้าความหนาแน่นคงที่ (\(\rho_1 = \rho_2\)) จะได้ \(V_1A_1 = V_2A_2\) — ท่อแคบลง ความเร็วต้องเพิ่มขึ้น</p>
+<p lang="en">For one inlet and one outlet with constant density (\(\rho_1 = \rho_2\)), \(V_1A_1 = V_2A_2\): a narrower pipe means a higher velocity.</p>
+
+<!-- ============================================================ -->
+<h2 id="flow-energy"><span lang="th">3. พลังงานของสารที่ไหล</span><span lang="en">3. Energy of a flowing fluid</span></h2>
+<p lang="th">การดันสารก้อนหนึ่ง (ปริมาตร \(V\), ความดัน \(P\)) เข้าไปใน CV ต้องใช้งาน \(W = F\cdot L = PA\cdot L = PV\) งานนี้เรียกว่า <strong>พลังงานการไหล (flow energy)</strong> คิดต่อหน่วยมวลได้ \(Pv\)</p>
+<p lang="en">Pushing a slug of fluid (volume \(V\), pressure \(P\)) into the CV takes work \(W = F\cdot L = PA\cdot L = PV\). This is the <strong>flow energy</strong>; per unit mass it is \(Pv\).</p>
+<div class="box key">
+  <span class="label"><span lang="th">พลังงานรวมของสารที่ไหล ต่อหน่วยมวล</span><span lang="en">Total energy of a flowing fluid, per unit mass</span></span>
+  <div class="math">\[ \theta = Pv + e = Pv + u + \tfrac12V^2 + gz = h + \tfrac12V^2 + gz \quad (\text{kJ/kg}) \]</div>
+  <p lang="th">\(e = u + ke + pe\) คือพลังงานของสารที่ไม่ไหล (non-flow energy) — การรวม \(Pv + u\) เป็น \(h\) คือเหตุผลที่ระบบเปิดใช้เอนทาลปีเป็นหลัก พลังงานที่มวลพาไปคือ \(E_{mass} = m\theta\) (kJ) หรือ \(\dot E_{mass} = \dot m\theta\) (kW)</p>
+  <p lang="en">\(e = u + ke + pe\) is the non-flow energy. Combining \(Pv + u\) into \(h\) is why open systems work with enthalpy. The energy carried by mass is \(E_{mass} = m\theta\) (kJ), or \(\dot E_{mass} = \dot m\theta\) (kW).</p>
+</div>
+<div class="box warn">
+  <span class="label"><span lang="th">หน่วย</span><span lang="en">Units</span></span>
+  <p lang="th">\(\tfrac12V^2\) และ \(gz\) ได้หน่วย J/kg ต้อง<strong>หารด้วย 1000</strong> ก่อนบวกกับ \(h\) ที่เป็น kJ/kg</p>
+  <p lang="en">\(\tfrac12V^2\) and \(gz\) come out in J/kg — <strong>divide by 1000</strong> before adding them to \(h\) in kJ/kg.</p>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="energy"><span lang="th">4. สมดุลพลังงานแบบไหลคงที่</span><span lang="en">4. The steady-flow energy balance</span></h2>
+<p lang="th">พลังงานที่เข้า = พลังงานที่ออก (\(\dot E_{in} = \dot E_{out}\)):</p>
+<p lang="en">Energy in = energy out (\(\dot E_{in} = \dot E_{out}\)):</p>
+<div class="math">\[ \dot Q_{in} + \dot W_{in} + \sum_{in}\dot m\big(h + \tfrac12V^2 + gz\big) = \dot Q_{out} + \dot W_{out} + \sum_{out}\dot m\big(h + \tfrac12V^2 + gz\big) \]</div>
+<p lang="th">ใช้เครื่องหมาย \(Q_{in} +,\ Q_{out} -,\ W_{in} -,\ W_{out} +\) สำหรับอุปกรณ์เข้า 1 ออก 1 จะได้</p>
+<p lang="en">With signs \(Q_{in} +,\ Q_{out} -,\ W_{in} -,\ W_{out} +\), a one-inlet, one-outlet device gives</p>
+<div class="box key">
+  <span class="label"><span lang="th">กฎข้อที่หนึ่งสำหรับการไหลคงที่</span><span lang="en">First law for steady flow</span></span>
+  <div class="math">\[ \dot Q - \dot W = \dot m\Big[(h_2 - h_1) + \frac{V_2^2 - V_1^2}{2} + g(z_2 - z_1)\Big] \]</div>
+  <div class="math">\[ q - w = \Delta h + \Delta ke + \Delta pe \qquad (\text{per kg, } q = \dot Q/\dot m,\ w = \dot W/\dot m) \]</div>
+</div>
+<div class="table-wrap">
+<table>
+  <thead><tr><th><span lang="th">อุปกรณ์</span><span lang="en">Device</span></th><th><span lang="th">สิ่งที่มักตัดทิ้ง</span><span lang="en">Usually negligible</span></th><th><span lang="th">สมการที่เหลือ</span><span lang="en">Remaining equation</span></th></tr></thead>
+  <tbody>
+    <tr><td><span lang="th">หัวฉีด / ดิฟฟิวเซอร์</span><span lang="en">Nozzle / diffuser</span></td><td>\(w,\ \Delta pe\)</td><td>\(q = \Delta h + \Delta ke\)</td></tr>
+    <tr><td><span lang="th">กังหัน / เครื่องอัด</span><span lang="en">Turbine / compressor</span></td><td>\(\Delta ke,\ \Delta pe\) <span lang="th">(มักเล็ก)</span><span lang="en">(often small)</span></td><td>\(q - w = \Delta h\)</td></tr>
+    <tr><td><span lang="th">วาล์วลดความดัน</span><span lang="en">Throttling valve</span></td><td>\(q,\ w,\ \Delta ke,\ \Delta pe\)</td><td>\(h_1 = h_2\)</td></tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="cooker"><span lang="th">5. ตัวอย่าง: หม้อแรงดัน</span><span lang="en">5. Example: a pressure cooker</span></h2>
+<section class="example">
+  <header><span class="label"><span lang="th">ตัวอย่าง 3.1</span><span lang="en">Example 3.1</span></span></header>
+  <div class="body">
+    <p lang="th">ไอน้ำระเหยออกจากหม้อแรงดันขนาด 4 L ที่ 150 kPa พบว่าน้ำที่เป็นของเหลวลดลง 0.6 L ภายใน 40 นาที ช่องทางออกมีพื้นที่ 8 mm² จงหา (ก) อัตราการไหลเชิงมวลและความเร็วที่ทางออก (ข) พลังงานรวมและพลังงานการไหลต่อหน่วยมวลของไอน้ำ (ค) อัตราการพาพลังงานออก (ให้อัตราการไหลคงที่)</p>
+    <p lang="en">Steam escapes from a 4 L pressure cooker at 150 kPa. The liquid water level drops by 0.6 L in 40 minutes, and the exit has an area of 8 mm². Find (a) the mass flow rate and exit velocity, (b) the total and flow energy of the steam per unit mass, (c) the rate at which energy leaves (steady flow assumed).</p>
+    <p lang="th">ภายในหม้อเป็นของผสมอิ่มตัว ไอน้ำที่ออกจึงเป็น<strong>ไออิ่มตัว</strong>ที่ 150 kPa (A-5): \(v_f = 0.001053,\ v_g = 1.1594\) m³/kg, \(u_g = 2519.2,\ h_g = 2693.1\) kJ/kg</p>
+    <p lang="en">The cooker holds a saturated mixture, so the escaping steam is <strong>saturated vapor</strong> at 150 kPa (A-5): \(v_f = 0.001053,\ v_g = 1.1594\) m³/kg, \(u_g = 2519.2,\ h_g = 2693.1\) kJ/kg.</p>
+
+    <h4><span lang="th">(ก) อัตราการไหลและความเร็ว</span><span lang="en">(a) Mass flow and velocity</span></h4>
+    <div class="math">\[ m = \frac{0.6\times10^{-3}\ \text{m}^3}{0.001053\ \text{m}^3/\text{kg}} = 0.570\ \text{kg},\qquad \dot m = \frac{0.570}{40\times60} = 2.37\times10^{-4}\ \text{kg/s} \]</div>
+    <div class="math">\[ V = \frac{\dot m\,v_g}{A} = \frac{(2.37\times10^{-4})(1.1594)}{8\times10^{-6}} = 34.3\ \text{m/s} \]</div>
+    <p class="small" lang="th">ใช้ \(v_f\) หามวล เพราะสิ่งที่ลดลง 0.6 L คือ<strong>ของเหลว</strong> แต่ใช้ \(v_g\) หาความเร็ว เพราะสิ่งที่พุ่งออกคือ<strong>ไอ</strong></p>
+    <p class="small" lang="en">Use \(v_f\) for the mass because the 0.6 L lost is <strong>liquid</strong>, but \(v_g\) for the velocity because what leaves is <strong>vapor</strong>.</p>
+
+    <h4><span lang="th">(ข) พลังงานรวมและพลังงานการไหล</span><span lang="en">(b) Total and flow energy</span></h4>
+    <div class="math">\[ Pv = Pv_g = 150(1.1594) = 173.9\ \text{kJ/kg} \quad\big(= h_g - u_g = 2693.1 - 2519.2\big) \]</div>
+    <div class="math">\[ \theta = h + ke = 2693.1 + \frac{34.3^2}{2(1000)} = 2693.1 + 0.6 \approx 2693.7\ \text{kJ/kg} \]</div>
+    <p class="small" lang="th">พลังงานจลน์ (0.6 kJ/kg) เล็กมากเมื่อเทียบกับเอนทาลปี จึงประมาณ \(\theta \approx h_g\) ได้ (สไลด์หน้า 8 นำ ke ไปลบออกจาก \(Pv\) ได้ 173.3 — ไม่ถูก พลังงานการไหลคือ \(Pv\) เสมอ)</p>
+    <p class="small" lang="en">Kinetic energy (0.6 kJ/kg) is tiny next to enthalpy, so \(\theta \approx h_g\). (Slide 8 subtracts ke from \(Pv\) to get 173.3 — not right; flow energy is always \(Pv\).)</p>
+
+    <h4><span lang="th">(ค) อัตราการพาพลังงานออก</span><span lang="en">(c) Rate of energy leaving</span></h4>
+    <div class="math">\[ \dot E_{mass} = \dot m\,\theta = (2.37\times10^{-4})(2693.1) = 0.638\ \text{kW} \]</div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<h2 id="nozzle"><span lang="th">6. ตัวอย่าง: หัวฉีด</span><span lang="en">6. Example: a nozzle</span></h2>
+<section class="example">
+  <header><span class="label"><span lang="th">ตัวอย่าง 3.2</span><span lang="en">Example 3.2</span></span></header>
+  <div class="body">
+    <p lang="th">ไอน้ำที่ 1.8 MPa, 400 °C เข้าหัวฉีดพื้นที่หน้าตัด 0.02 m² ด้วยอัตรา 5 kg/s และออกที่ 1.4 MPa ด้วยความเร็ว 275 m/s มีความร้อนสูญเสีย 2.8 kJ/kg จงหา (ก) ความเร็วทางเข้า (ข) อุณหภูมิทางออก</p>
+    <p lang="en">Steam at 1.8 MPa and 400 °C enters a nozzle of inlet area 0.02 m² at 5 kg/s and leaves at 1.4 MPa and 275 m/s, losing 2.8 kJ/kg of heat. Find (a) the inlet velocity, (b) the exit temperature.</p>
+    <h4><span lang="th">(ก) ความเร็วทางเข้า</span><span lang="en">(a) Inlet velocity</span></h4>
+    <p lang="th">A-6 ที่ 1.8 MPa, 400 °C: \(v_1 = 0.16849\) m³/kg, \(h_1 = 3251.6\) kJ/kg</p>
+    <p lang="en">A-6 at 1.8 MPa, 400 °C: \(v_1 = 0.16849\) m³/kg, \(h_1 = 3251.6\) kJ/kg.</p>
+    <div class="math">\[ \dot m = \frac{V_1A_1}{v_1} \;\Rightarrow\; V_1 = \frac{\dot m\,v_1}{A_1} = \frac{5(0.16849)}{0.02} = 42.1\ \text{m/s} \]</div>
+    <h4><span lang="th">(ข) อุณหภูมิทางออก</span><span lang="en">(b) Exit temperature</span></h4>
+    <p lang="th">หัวฉีด: \(w = 0\), \(\Delta pe \approx 0\) → \(q = (h_2 - h_1) + \tfrac12(V_2^2 - V_1^2)\)</p>
+    <p lang="en">Nozzle: \(w = 0\), \(\Delta pe \approx 0\) → \(q = (h_2 - h_1) + \tfrac12(V_2^2 - V_1^2)\).</p>
+    <div class="math">\[ -2.8 = (h_2 - 3251.6) + \frac{275^2 - 42.1^2}{2(1000)} \;\Rightarrow\; h_2 = 3251.6 - 2.8 - 36.9 = 3211.9\ \text{kJ/kg} \]</div>
+    <p lang="th">A-6 ที่ 1.4 MPa: \(h = 3150.1\) ที่ 350 °C และ \(3258.1\) ที่ 400 °C</p>
+    <p lang="en">A-6 at 1.4 MPa: \(h = 3150.1\) at 350 °C and \(3258.1\) at 400 °C.</p>
+    <div class="math">\[ T_2 = 350 + 50\,\frac{3211.9 - 3150.1}{3258.1 - 3150.1} = 378.6\,{}^\circ\text{C} \]</div>
+    <div class="answer"><span class="label"><span lang="th">คำตอบ</span><span lang="en">Answer</span></span>\(V_1 = 42.1\ \text{m/s},\ T_2 \approx 378.6\,{}^\circ\text{C}\)</div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<h2 id="compressor"><span lang="th">7. ตัวอย่าง: เครื่องอัดอากาศ</span><span lang="en">7. Example: an air compressor</span></h2>
+<section class="example">
+  <header><span class="label"><span lang="th">ตัวอย่าง 3.3</span><span lang="en">Example 3.3</span></span></header>
+  <div class="body">
+    <p lang="th">อากาศที่ 100 kPa, 280 K ถูกอัดจนเป็น 600 kPa, 400 K ด้วยอัตรา 0.02 kg/s มีความร้อนสูญเสีย 16 kJ/kg จงหากำลังที่ต้องป้อนให้เครื่องอัด (ไม่คิดพลังงานจลน์และศักย์)</p>
+    <p lang="en">Air at 100 kPa, 280 K is compressed to 600 kPa, 400 K at 0.02 kg/s, losing 16 kJ/kg of heat. Find the power input (ignore kinetic and potential energy).</p>
+    <div class="math">\[ \dot Q - \dot W = \dot m(h_2 - h_1) \;\Rightarrow\; -\dot W = \dot m\big[(h_2 - h_1) - q\big] \]</div>
+    <p lang="th">อากาศเป็นแก๊สอุดมคติ: \(\Delta h \approx c_p\Delta T = 1.005(400 - 280) = 120.6\) kJ/kg, และ \(q = -16\) kJ/kg (ความร้อนออก)</p>
+    <p lang="en">Air is an ideal gas: \(\Delta h \approx c_p\Delta T = 1.005(400 - 280) = 120.6\) kJ/kg, and \(q = -16\) kJ/kg (heat out).</p>
+    <div class="math">\[ -\dot W = 0.02\big[120.6 - (-16)\big] = 2.73\ \text{kW} \;\Rightarrow\; \dot W = -2.73\ \text{kW} \]</div>
+    <div class="answer"><span class="label"><span lang="th">คำตอบ</span><span lang="en">Answer</span></span><span lang="th">ต้องป้อนกำลัง 2.73 kW (เครื่องหมายลบ = งานเข้า)</span><span lang="en">2.73 kW must be supplied (the minus sign means work in)</span></div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<h2 id="turbine"><span lang="th">8. ตัวอย่าง: กังหันไอน้ำ</span><span lang="en">8. Example: a steam turbine</span></h2>
+<section class="example">
+  <header><span class="label"><span lang="th">ตัวอย่าง 3.4</span><span lang="en">Example 3.4</span></span></header>
+  <div class="body">
+    <p lang="th">กังหันไอน้ำหุ้มฉนวน ผลิตกำลัง 5 MW ทางเข้า: 2 MPa, 400 °C, 50 m/s, สูง 10 m ทางออก: 15 kPa, \(x = 0.90\), 180 m/s, สูง 6 m จงหา (ก) เปรียบเทียบ \(\Delta h,\ \Delta ke,\ \Delta pe\) (ข) งานต่อหน่วยมวล (ค) อัตราการไหลเชิงมวล</p>
+    <p lang="en">An insulated steam turbine produces 5 MW. Inlet: 2 MPa, 400 °C, 50 m/s, 10 m high. Exit: 15 kPa, \(x = 0.90\), 180 m/s, 6 m high. Find (a) the sizes of \(\Delta h,\ \Delta ke,\ \Delta pe\), (b) the work per unit mass, (c) the mass flow rate.</p>
+    <p class="small muted" lang="th">(โจทย์จากสไลด์หน้า 15–16 ซึ่งยังไม่มีเฉลย)</p>
+    <p class="small muted" lang="en">(Problem from slides 15–16, which leave it unsolved.)</p>
+    <p lang="th">A-6 ที่ 2 MPa, 400 °C: \(h_1 = 3248.4\) kJ/kg · A-5 ที่ 15 kPa: \(h_f = 225.94,\ h_{fg} = 2372.3\) kJ/kg</p>
+    <p lang="en">A-6 at 2 MPa, 400 °C: \(h_1 = 3248.4\) kJ/kg. A-5 at 15 kPa: \(h_f = 225.94,\ h_{fg} = 2372.3\) kJ/kg.</p>
+    <div class="math">\[ h_2 = h_f + x_2h_{fg} = 225.94 + 0.9(2372.3) = 2361.0\ \text{kJ/kg} \]</div>
+    <h4><span lang="th">(ก) เปรียบเทียบขนาด</span><span lang="en">(a) Compare the terms</span></h4>
+    <div class="math">\[ \Delta h = 2361.0 - 3248.4 = -887.4,\quad \Delta ke = \frac{180^2 - 50^2}{2000} = 14.95,\quad \Delta pe = \frac{9.81(6 - 10)}{1000} = -0.04\ \ \text{kJ/kg} \]</div>
+    <p lang="th">\(\Delta h\) ใหญ่กว่าตัวอื่นมาก — \(\Delta ke\) ราว 2% และ \(\Delta pe\) แทบเป็นศูนย์ จึงมักตัดทิ้งได้ในกังหัน</p>
+    <p lang="en">\(\Delta h\) dominates: \(\Delta ke\) is about 2% of it and \(\Delta pe\) is negligible — which is why they are often dropped for turbines.</p>
+    <h4><span lang="th">(ข) งานต่อหน่วยมวล</span><span lang="en">(b) Work per unit mass</span></h4>
+    <p lang="th">หุ้มฉนวน → \(q = 0\):</p><p lang="en">Insulated → \(q = 0\):</p>
+    <div class="math">\[ w = -(\Delta h + \Delta ke + \Delta pe) = -(-887.4 + 14.95 - 0.04) = 872.5\ \text{kJ/kg} \]</div>
+    <h4><span lang="th">(ค) อัตราการไหลเชิงมวล</span><span lang="en">(c) Mass flow rate</span></h4>
+    <div class="math">\[ \dot m = \frac{\dot W}{w} = \frac{5000\ \text{kW}}{872.5\ \text{kJ/kg}} = 5.73\ \text{kg/s} \]</div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<h2 id="exercises"><span lang="th">แบบฝึกหัด</span><span lang="en">Exercises</span></h2>
+<div class="exercises">
+  <div class="exercise"><div class="q"><span class="n">1.</span><div class="qbody">
+    <p lang="th">น้ำ (ρ = 1000 kg/m³) ไหลในท่อเส้นผ่านศูนย์กลาง 5 cm ด้วยความเร็ว 2 m/s จงหาอัตราการไหลเชิงปริมาตรและเชิงมวล</p>
+    <p lang="en">Water (ρ = 1000 kg/m³) flows at 2 m/s in a 5 cm diameter pipe. Find the volume and mass flow rates.</p>
+    <details class="solution"><summary><span lang="th">ดูเฉลย</span><span lang="en">Show solution</span></summary><div class="sol-body">
+      <div class="math">\[ A = \tfrac{\pi}{4}(0.05)^2 = 1.963\times10^{-3}\ \text{m}^2,\quad \dot V = 2(1.963\times10^{-3}) = 3.93\times10^{-3}\ \text{m}^3/\text{s},\quad \dot m = 3.93\ \text{kg/s} \]</div>
+    </div></details>
+  </div></div></div>
+
+  <div class="exercise"><div class="q"><span class="n">2.</span><div class="qbody">
+    <p lang="th">น้ำร้อน 80 °C (\(h = 335.02\)) 2 kg/s ผสมกับน้ำเย็น 20 °C (\(h = 83.915\)) 3 kg/s ในถังผสมหุ้มฉนวน จงหาเอนทาลปีและอุณหภูมิโดยประมาณของน้ำที่ออก</p>
+    <p lang="en">2 kg/s of hot water at 80 °C (\(h = 335.02\)) mixes with 3 kg/s of cold water at 20 °C (\(h = 83.915\)) in an insulated mixing chamber. Find the exit enthalpy and approximate temperature.</p>
+    <details class="solution"><summary><span lang="th">ดูเฉลย</span><span lang="en">Show solution</span></summary><div class="sol-body">
+      <div class="math">\[ h_3 = \frac{2(335.02) + 3(83.915)}{5} = 184.4\ \text{kJ/kg} \;\Rightarrow\; T_3 \approx 44\,{}^\circ\text{C} \]</div>
+      <p lang="th">(ของเหลว: \(h \approx 4.18\,T\) จึงได้ประมาณ \(184.4/4.18 \approx 44\,{}^\circ\text{C}\))</p>
+      <p lang="en">(For liquid water \(h \approx 4.18\,T\), giving about \(184.4/4.18 \approx 44\,{}^\circ\text{C}\).)</p>
+    </div></details>
+  </div></div></div>
+
+  <div class="exercise"><div class="q"><span class="n">3.</span><div class="qbody">
+    <p lang="th">สารทำความเย็นผ่านวาล์วลดความดัน เข้าที่ \(h_1 = 95.47\) kJ/kg ถ้าที่ความดันทางออก \(h_f = 25.49,\ h_g = 244.51\) kJ/kg จงหาคุณภาพไอที่ทางออก</p>
+    <p lang="en">Refrigerant enters a throttling valve with \(h_1 = 95.47\) kJ/kg. At the exit pressure \(h_f = 25.49,\ h_g = 244.51\) kJ/kg. Find the exit quality.</p>
+    <details class="solution"><summary><span lang="th">ดูเฉลย</span><span lang="en">Show solution</span></summary><div class="sol-body">
+      <div class="math">\[ h_2 = h_1 = 95.47 \;\Rightarrow\; x_2 = \frac{95.47 - 25.49}{244.51 - 25.49} = 0.320 \]</div>
+      <p lang="th">วาล์วลดความดันคือหัวใจของวัฏจักรทำความเย็น (บทที่ 6)</p>
+      <p lang="en">The throttling valve is a key part of the refrigeration cycle (Chapter 6).</p>
+    </div></details>
+  </div></div></div>
+</div>
+
+<nav class="pager" id="pager" aria-label="Chapter navigation"></nav>
+
+  </div></main>
+</div>
+</body>
+</html>

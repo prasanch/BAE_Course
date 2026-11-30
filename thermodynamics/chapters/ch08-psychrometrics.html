@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="th" data-course="thermo" data-part="ode" data-chapter="8">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8 · The Psychrometric Chart — Thermodynamics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&amp;family=IBM+Plex+Mono&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../../style.css">
+<script src="../../js/main.js"></script>
+<script src="../../js/analytics.js"></script>
+<script defer src="../../js/widgets.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn nav-toggle" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="brand" href="../index.html"><span class="brand-mark">Δ</span><span class="brand-text"><span class="brand-title">Thermodynamics</span><span class="brand-sub"><span lang="th">อุณหพลศาสตร์และการปรับอากาศ</span><span lang="en">Course notes</span></span></span></a>
+  <div class="controls">
+    <div class="lang-switch" role="group" aria-label="Language"><button data-set-lang="th">ไทย</button><button data-set-lang="en">EN</button><button data-set-lang="both">TH+EN</button></div>
+    <button class="icon-btn theme-toggle" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Chapters"></nav>
+  <div class="scrim"></div>
+  <main class="content"><div class="inner">
+
+<header class="chapter-head">
+  <div class="kicker"><span><span lang="th">บทที่ 8</span><span lang="en">Chapter 8</span></span><span class="chip"><span lang="th">สัปดาห์ที่ 10</span><span lang="en">Week 10</span></span></div>
+  <h1><span lang="th">แผนภูมิไซโครเมตริก (อากาศชื้น)</span><span lang="en">The Psychrometric Chart (Moist Air)</span></h1>
+  <p class="lead" lang="th">อากาศรอบตัวคืออากาศแห้งผสมไอน้ำ แผนภูมิไซโครเมตริกรวมคุณสมบัติทั้งหมดของอากาศชื้นไว้ในรูปเดียว อ่านค่าได้จากสองค่าใดก็ได้ และใช้ออกแบบกระบวนการทำเย็น ทำร้อน เพิ่ม/ลดความชื้น และผสมอากาศ</p>
+  <p class="lead" lang="en">The air around us is dry air mixed with water vapor. The psychrometric chart puts every property of moist air on one figure: fix any two and read the rest. It is used to design cooling, heating, humidifying, dehumidifying and mixing processes.</p>
+  <a class="source-link" href="../../Rawdata/Thermodynamics/Thermodynamics_WK10_Psychrometric%20Chart_BeforeClass_Color.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span lang="th">เอกสารประกอบการสอนต้นฉบับ (PDF)</span><span lang="en">Original lecture notes (PDF)</span></a>
+</header>
+
+<nav class="toc" aria-label="On this page">
+  <span class="label"><span lang="th">ในบทนี้</span><span lang="en">In this chapter</span></span>
+  <ol>
+    <li><a href="#terms"><span lang="th">ศัพท์ไซโครเมตริก</span><span lang="en">Psychrometric terms</span></a></li>
+    <li><a href="#read"><span lang="th">การอ่านแผนภูมิ</span><span lang="en">Reading the chart</span></a></li>
+    <li><a href="#room"><span lang="th">ตัวอย่าง: อากาศและน้ำในห้อง</span><span lang="en">Example: air and water in a room</span></a></li>
+    <li><a href="#processes"><span lang="th">กระบวนการบนแผนภูมิ และเครื่องมือวิเคราะห์</span><span lang="en">Processes on the chart &amp; analyser</span></a></li>
+    <li><a href="#evap"><span lang="th">ตัวอย่าง: พัดลมไอน้ำ</span><span lang="en">Example: evaporative fan</span></a></li>
+    <li><a href="#heat-humid"><span lang="th">ตัวอย่าง: ทำร้อนและเพิ่มความชื้น</span><span lang="en">Example: heating &amp; humidifying</span></a></li>
+    <li><a href="#shr"><span lang="th">SHR และจุดน้ำค้างอุปกรณ์</span><span lang="en">SHR &amp; apparatus dew point</span></a></li>
+    <li><a href="#winter"><span lang="th">ตัวอย่าง: ทำร้อนในฤดูหนาว</span><span lang="en">Example: winter heating</span></a></li>
+    <li><a href="#summer"><span lang="th">ตัวอย่าง: ทำเย็นในฤดูร้อน</span><span lang="en">Example: summer cooling</span></a></li>
+    <li><a href="#cooler"><span lang="th">ตัวอย่าง: evaporative cooler</span><span lang="en">Example: evaporative cooler</span></a></li>
+    <li><a href="#exercises"><span lang="th">แบบฝึกหัด</span><span lang="en">Exercises</span></a></li>
+  </ol>
+</nav>
+
+<!-- ============================================================ -->
+<h2 id="terms"><span lang="th">1. ศัพท์ไซโครเมตริก</span><span lang="en">1. Psychrometric terms</span></h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th><span lang="th">คุณสมบัติ</span><span lang="en">Property</span></th><th><span lang="th">สัญลักษณ์</span><span lang="en">Symbol</span></th><th><span lang="th">ความหมาย</span><span lang="en">Meaning</span></th></tr></thead>
+  <tbody>
+    <tr><td><span lang="th">ความดันไอ</span><span lang="en">Vapor pressure</span></td><td>\(P_v\)</td><td><span lang="th">ความดันย่อยของไอน้ำในอากาศ — ถ้าอากาศอิ่มตัวเรียก \(P_{vs}\) ซึ่งขึ้นกับอุณหภูมิ</span><span lang="en">partial pressure of the water vapor; in saturated air it is \(P_{vs}\), which depends on temperature</span></td></tr>
+    <tr><td><span lang="th">ความชื้นสัมพัทธ์</span><span lang="en">Relative humidity</span></td><td>\(\phi = P_v/P_{vs}\)</td><td><span lang="th">ไอน้ำที่มีเทียบกับไอน้ำสูงสุดที่อากาศรับได้ที่อุณหภูมิเดียวกัน (0–1 หรือ 0–100%)</span><span lang="en">vapor present relative to the most the air could hold at that temperature (0–1, or 0–100%)</span></td></tr>
+    <tr><td><span lang="th">อัตราส่วนความชื้น</span><span lang="en">Humidity ratio</span></td><td>\(W\)</td><td><span lang="th">มวลไอน้ำต่อมวลอากาศแห้ง 1 kg (kg/kg<sub>da</sub>)</span><span lang="en">mass of water vapor per kg of dry air (kg/kg<sub>da</sub>)</span></td></tr>
+    <tr><td><span lang="th">อุณหภูมิกระเปาะแห้ง</span><span lang="en">Dry-bulb temperature</span></td><td>\(T_{db}\)</td><td><span lang="th">อุณหภูมิที่วัดด้วยเทอร์โมมิเตอร์ทั่วไป</span><span lang="en">what an ordinary thermometer reads</span></td></tr>
+    <tr><td><span lang="th">อุณหภูมิกระเปาะเปียก</span><span lang="en">Wet-bulb temperature</span></td><td>\(T_{wb}\)</td><td><span lang="th">เทอร์โมมิเตอร์หุ้มผ้าเปียก ลมเป่าอย่างน้อย 4.6 m/s — ใกล้เคียงกับ \(T^*_{wb}\) จากการทำให้อิ่มตัวแบบแอเดียแบติก</span><span lang="en">thermometer in a wet wick with at least 4.6 m/s airflow; nearly equal to \(T^*_{wb}\) from adiabatic saturation</span></td></tr>
+    <tr><td><span lang="th">อุณหภูมิจุดน้ำค้าง</span><span lang="en">Dew-point temperature</span></td><td>\(T_{dp}\)</td><td><span lang="th">อุณหภูมิที่อากาศเริ่มควบแน่นเมื่อทำให้เย็นลงโดย \(W\) คงที่</span><span lang="en">the temperature at which condensation starts when air is cooled at constant \(W\)</span></td></tr>
+    <tr><td><span lang="th">เอนทาลปี</span><span lang="en">Enthalpy</span></td><td>\(h\)</td><td><span lang="th">kJ/kg<sub>da</sub> — อ่านจากเส้นอิ่มตัว \(h_{sat}\) แล้วปรับด้วยค่าแก้ \(h_D\)</span><span lang="en">kJ/kg<sub>da</sub> — read \(h_{sat}\) on the saturation scale, then apply the deviation \(h_D\)</span></td></tr>
+    <tr><td><span lang="th">ปริมาตรจำเพาะ</span><span lang="en">Specific volume</span></td><td>\(v\)</td><td><span lang="th">m³ ต่ออากาศแห้ง 1 kg</span><span lang="en">m³ per kg of dry air</span></td></tr>
+  </tbody>
+</table>
+</div>
+<div class="box def">
+  <span class="label"><span lang="th">การทำให้อิ่มตัวแบบแอเดียแบติก</span><span lang="en">Adiabatic saturation</span></span>
+  <p lang="th">อากาศที่ยังไม่อิ่มตัวไหลผ่านน้ำจนอิ่มตัว โดยไม่มีความร้อนเข้าหรือออก ความร้อนที่ใช้ระเหยน้ำมาจากอากาศเอง อุณหภูมิจึงลดลงตามเส้น<strong>กระเปาะเปียกคงที่</strong> — หลักการของเครื่องอบแห้งและพัดลมไอน้ำ เช่น อากาศเข้า \(T_{db} = 80\,{}^\circ\text{C},\ T_{wb} = 30\,{}^\circ\text{C}\) ออกที่ 40 °C โดย \(T_{wb}\) ยังเป็น 30 °C</p>
+  <p lang="en">Unsaturated air passes over water until it is saturated, with no heat in or out. The heat to evaporate the water comes from the air itself, so its temperature falls along a <strong>constant wet-bulb</strong> line — the principle behind dryers and evaporative fans. For example, air enters at \(T_{db} = 80\,{}^\circ\text{C},\ T_{wb} = 30\,{}^\circ\text{C}\) and leaves at 40 °C, still with \(T_{wb} = 30\,{}^\circ\text{C}\).</p>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="read"><span lang="th">2. การอ่านแผนภูมิ</span><span lang="en">2. Reading the chart</span></h2>
+<p lang="th">รู้สองค่าใดก็ได้ จุดตัดคือสภาวะของอากาศ แล้วอ่านค่าอื่นทั้งหมดได้ ลองใช้แผนภูมิด้านล่าง: คลิก (หรือลาก) บนแผนภูมิ หรือเลื่อนแถบ \(T_{db}\) และ %RH แล้วแผนภูมิจะลากเส้นอ่านค่าทุกตัว สีของเส้นตรงกับสีในสไลด์ ปุ่มกระบวนการ (ทำร้อน พัดลมไอน้ำ ฯลฯ) ให้กำหนด<strong>จุดเริ่มต้นและจุดสิ้นสุด</strong>เองได้ ทั้งพิมพ์ค่าและลากจุดบนแผนภูมิ</p>
+<p lang="en">Fix any two properties; their intersection is the air state, and every other property can be read. Try the chart below: click (or drag) on it, or move the \(T_{db}\) and %RH sliders, and it draws the reading line for every property, in the same colors as the slides. The process buttons (heating, evaporative fan, etc.) let you set the <strong>start and end points</strong> yourself, by typing values or dragging the points on the chart.</p>
+
+<section class="widget" data-widget="psychro">
+  <header><span class="label"><span lang="th">แผนภูมิ</span><span lang="en">Chart</span></span><span class="title"><span lang="th">แผนภูมิไซโครเมตริก (ความดันบรรยากาศ 101.325 kPa)</span><span lang="en">Psychrometric chart (sea level, 101.325 kPa)</span></span></header>
+  <div class="w-body">
+    <div class="w-controls" data-single>
+      <label>T<sub>db</sub> <input type="range" min="-5" max="50" step="0.1" value="38.7" data-k="T"> <b data-tval></b></label>
+      <label>φ <input type="range" min="5" max="100" step="1" value="45" data-k="rh"> <b data-rhval></b></label>
+    </div>
+    <div class="w-controls">
+      <button class="btn" data-proc="read"><span lang="th">อ่านค่า 1 จุด</span><span lang="en">Read one point</span></button>
+      <button class="btn" data-proc="heat"><span lang="th">ทำร้อน</span><span lang="en">Heating</span></button>
+      <button class="btn" data-proc="evap"><span lang="th">พัดลมไอน้ำ</span><span lang="en">Evaporative fan</span></button>
+      <button class="btn" data-proc="humid"><span lang="th">ทำร้อน+เพิ่มความชื้น</span><span lang="en">Heat + humidify</span></button>
+      <button class="btn" data-proc="dehum"><span lang="th">ทำเย็น+ลดความชื้น</span><span lang="en">Cool + dehumidify</span></button>
+      <button class="btn" data-proc="cooler"><span lang="th">Evaporative cooler</span><span lang="en">Evaporative cooler</span></button>
+      <button class="btn" data-proc="mix"><span lang="th">ผสมอากาศ</span><span lang="en">Mixing</span></button>
+    </div>
+    <div class="psy-pctl" data-pctl hidden></div>
+    <div data-chart style="overflow-x:auto"></div>
+    <p class="psy-cap" data-caption></p>
+    <div class="psy-readout" data-out style="margin-top:10px"></div>
+    <p class="small muted" style="margin:10px 0 0" lang="th">ค่าคำนวณจากสมการอากาศชื้นที่ระดับน้ำทะเล จึงอาจต่างจากค่าที่อ่านด้วยตาบนแผนภูมิกระดาษเล็กน้อย (ประมาณ ±1%) — เส้นทึบบาง = กระเปาะเปียก, เส้นโค้ง = %RH, เส้นประ = ปริมาตรจำเพาะ</p>
+    <p class="small muted" style="margin:10px 0 0" lang="en">Values are computed from the moist-air equations at sea level, so they can differ slightly (about ±1%) from what you read by eye on a printed chart. Thin solid lines = wet bulb; curves = %RH; dashed lines = specific volume.</p>
+  </div>
+</section>
+
+<h3><span lang="th">ขั้นตอนการอ่านค่าทีละตัว</span><span lang="en">Reading each property, step by step</span></h3>
+<p lang="th">เริ่มจากหาจุดสภาวะ: ลากเส้นแนวตั้งจาก \(T_{db}\) บนแกนล่าง ขึ้นไปจนตัดเส้นโค้ง %RH ที่กำหนด จุดตัดคือสภาวะอากาศ (จุดแดง) แล้วอ่านค่าดังนี้:</p>
+<p lang="en">First locate the state: go straight up from \(T_{db}\) on the bottom axis until you meet the given %RH curve. That intersection (the red dot) is the air state. Then read:</p>
+<ol class="steps read-steps">
+  <li><span lang="th"><span class="swatch" style="background:#2f6fd6"></span><strong>อัตราส่วนความชื้น \(W\)</strong> — ลากเส้นแนวนอนไปทางขวาถึงแกน \(W\)</span><span lang="en"><span class="swatch" style="background:#2f6fd6"></span><strong>Humidity ratio \(W\)</strong> — go horizontally right to the \(W\) axis.</span></li>
+  <li><span lang="th"><span class="swatch" style="background:#1f9d55"></span><strong>จุดน้ำค้าง \(T_{dp}\)</strong> — ลากเส้นแนวนอนไปทางซ้าย (\(W\) คงที่) จนชนเส้นอิ่มตัว อ่านอุณหภูมิที่จุดนั้น</span><span lang="en"><span class="swatch" style="background:#1f9d55"></span><strong>Dew point \(T_{dp}\)</strong> — go horizontally left (constant \(W\)) to the saturation curve and read the temperature there.</span></li>
+  <li><span lang="th"><span class="swatch" style="background:var(--ink)"></span><strong>กระเปาะเปียก \(T_{wb}\)</strong> — เดินตามเส้นเฉียง (ขนานกับเส้นกระเปาะเปียกที่ใกล้ที่สุด) ขึ้นไปทางซ้ายจนชนเส้นอิ่มตัว</span><span lang="en"><span class="swatch" style="background:var(--ink)"></span><strong>Wet bulb \(T_{wb}\)</strong> — follow the sloping line (parallel to the nearest wet-bulb line) up-left to the saturation curve.</span></li>
+  <li><span lang="th"><span class="swatch" style="background:#c39a00"></span><strong>เอนทาลปี \(h\)</strong> — เดินตามเส้นเอนทาลปีคงที่ (เกือบขนานกับเส้นกระเปาะเปียก) ออกไปถึงสเกลเอนทาลปีด้านซ้ายบนได้ \(h_{sat}\) แล้วบวกค่าแก้ \(h_D\) (มักติดลบ) : \(h = h_{sat} + h_D\)</span><span lang="en"><span class="swatch" style="background:#c39a00"></span><strong>Enthalpy \(h\)</strong> — follow the constant-enthalpy line (almost parallel to the wet-bulb lines) out to the enthalpy scale at the upper left to get \(h_{sat}\), then add the deviation \(h_D\) (usually negative): \(h = h_{sat} + h_D\).</span></li>
+  <li><span lang="th"><span class="swatch" style="background:#b03fb0"></span><strong>ปริมาตรจำเพาะ \(v\)</strong> — ประมาณค่าระหว่างเส้นประ \(v\) สองเส้นที่ขนาบจุด</span><span lang="en"><span class="swatch" style="background:#b03fb0"></span><strong>Specific volume \(v\)</strong> — interpolate between the two dashed \(v\) lines on either side of the point.</span></li>
+  <li><span lang="th"><span class="swatch" style="background:#e07b16"></span><strong>ความชื้นสัมพัทธ์ \(\phi\)</strong> — ถ้ารู้จุดจากค่าอื่น ให้ประมาณระหว่างเส้นโค้ง %RH สองเส้น</span><span lang="en"><span class="swatch" style="background:#e07b16"></span><strong>Relative humidity \(\phi\)</strong> — if the point came from other values, interpolate between the two %RH curves.</span></li>
+</ol>
+
+<p lang="th">ตัวอย่างในสไลด์: \(T_{db} = 38.7\,{}^\circ\text{C},\ \phi = 45\%\) อ่านได้</p>
+<p lang="en">The slide example: \(T_{db} = 38.7\,{}^\circ\text{C},\ \phi = 45\%\) gives</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>\(T_{wb}\)</th><th>\(T_{dp}\)</th><th>\(W\)</th><th>\(v\)</th><th>\(h_{sat}\)</th><th>\(h_D\)</th><th>\(h = h_{sat} + h_D\)</th></tr></thead>
+  <tbody><tr><td>27.9 °C</td><td>24.2 °C</td><td>0.019 kg/kg<sub>da</sub></td><td>0.91 m³/kg<sub>da</sub></td><td>89 kJ/kg<sub>da</sub></td><td>−0.53</td><td>88.47 kJ/kg<sub>da</sub></td></tr></tbody>
+</table>
+</div>
+<div class="box tip">
+  <span class="label"><span lang="th">ทิศของเส้นบนแผนภูมิ</span><span lang="en">Line directions on the chart</span></span>
+  <p lang="th">\(T_{db}\) เส้นแนวตั้ง · \(W\) และ \(T_{dp}\) เส้นแนวนอน · \(T_{wb}\) และ \(h\) เส้นเฉียงลงขวา · \(\phi\) เส้นโค้ง (100% คือเส้นอิ่มตัวด้านซ้ายบน) · \(v\) เส้นเฉียงชัน</p>
+  <p lang="en">\(T_{db}\): vertical lines. \(W\) and \(T_{dp}\): horizontal lines. \(T_{wb}\) and \(h\): lines sloping down to the right. \(\phi\): curves (100% is the saturation curve at the upper left). \(v\): steep sloping lines.</p>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="room"><span lang="th">3. ตัวอย่าง: อากาศและน้ำในห้อง</span><span lang="en">3. Example: air and water in a room</span></h2>
+<section class="example">
+  <header><span class="label"><span lang="th">ตัวอย่าง 8.1</span><span lang="en">Example 8.1</span></span></header>
+  <div class="body">
+    <p lang="th">ห้อง 10 × 10 × 3 m มีอากาศ 38.7 °C, 45 %RH มีอากาศแห้งและน้ำกี่กิโลกรัม</p>
+    <p lang="en">A 10 × 10 × 3 m room holds air at 38.7 °C, 45 %RH. How many kilograms of dry air and of water does it contain?</p>
+    <div class="math">\[ m_{da} = \frac{V}{v} = \frac{300}{0.91} = 329.67\ \text{kg}_{da},\qquad m_w = m_{da}W = 329.67(0.019) = 6.26\ \text{kg} \]</div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<h2 id="processes"><span lang="th">4. กระบวนการบนแผนภูมิ</span><span lang="en">4. Processes on the chart</span></h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th><span lang="th">กระบวนการ</span><span lang="en">Process</span></th><th><span lang="th">ทิศบนแผนภูมิ</span><span lang="en">Direction on the chart</span></th><th><span lang="th">อุปกรณ์</span><span lang="en">Equipment</span></th></tr></thead>
+  <tbody>
+    <tr><td><span lang="th">ทำร้อน</span><span lang="en">Heating</span></td><td><span lang="th">ไปทางขวา (\(W\) คงที่)</span><span lang="en">right (constant \(W\))</span></td><td><span lang="th">ขดลวดความร้อน</span><span lang="en">heating coil</span></td></tr>
+    <tr><td><span lang="th">ทำเย็น</span><span lang="en">Cooling</span></td><td><span lang="th">ไปทางซ้าย (\(W\) คงที่) จนถึงจุดน้ำค้าง</span><span lang="en">left (constant \(W\)) down to the dew point</span></td><td><span lang="th">ขดลวดเย็นที่อุณหภูมิสูงกว่าจุดน้ำค้าง</span><span lang="en">cooling coil above the dew point</span></td></tr>
+    <tr><td><span lang="th">ทำเย็นและลดความชื้น</span><span lang="en">Cooling &amp; dehumidifying</span></td><td><span lang="th">ไปทางซ้ายลง</span><span lang="en">down and to the left</span></td><td><span lang="th">อีวาพอเรเตอร์ที่เย็นกว่าจุดน้ำค้าง (น้ำควบแน่นออก)</span><span lang="en">evaporator below the dew point (water condenses out)</span></td></tr>
+    <tr><td><span lang="th">ทำร้อนและเพิ่มความชื้น</span><span lang="en">Heating &amp; humidifying</span></td><td><span lang="th">ไปทางขวาขึ้น</span><span lang="en">up and to the right</span></td><td><span lang="th">ขดลวดร้อน + พ่นไอน้ำ</span><span lang="en">heater + steam spray</span></td></tr>
+    <tr><td><span lang="th">ทำเย็นแบบระเหย / อบแห้ง</span><span lang="en">Evaporative cooling / drying</span></td><td><span lang="th">ตามเส้น \(T_{wb}\) คงที่ (ซ้ายขึ้น)</span><span lang="en">along constant \(T_{wb}\) (up-left)</span></td><td><span lang="th">พัดลมไอน้ำ, evaporative cooler</span><span lang="en">evaporative fan or cooler</span></td></tr>
+    <tr><td><span lang="th">ผสมอากาศ</span><span lang="en">Mixing</span></td><td><span lang="th">จุดผสมอยู่บนเส้นตรงระหว่างสองสภาวะ ใกล้ด้านที่ปริมาณมากกว่า</span><span lang="en">the mix lies on the straight line between the two states, nearer the larger flow</span></td><td><span lang="th">กล่องผสมอากาศ</span><span lang="en">mixing box</span></td></tr>
+  </tbody>
+</table>
+</div>
+<p lang="th">ตัวอย่างการผสม: อากาศภายนอก A (40 °C, 60 %RH) 3,000 m³/min กับอากาศไหลกลับ B (25 °C, 40 %RH) 7,000 m³/min — จุดผสม C อยู่บนเส้น AB ห่างจาก B ราว 30% ของความยาว (ตามสัดส่วนมวลอากาศแห้ง)</p>
+<p lang="en">Mixing example: outside air A (40 °C, 60 %RH) at 3,000 m³/min with return air B (25 °C, 40 %RH) at 7,000 m³/min. The mixed state C lies on line AB about 30% of the way from B (by dry-air mass fraction).</p>
+
+<div class="box key">
+  <span class="label"><span lang="th">การเขียนกระบวนการลงบนแผนภูมิ</span><span lang="en">Plotting a process on the chart</span></span>
+  <ol class="steps">
+    <li><span lang="th">หาจุดสภาวะเริ่มต้น (1) จากสองค่าที่รู้ เช่น \(T_{db}\) กับ %RH หรือ \(T_{db}\) กับ \(T_{wb}\)</span><span lang="en">Locate the initial state (1) from two known values, e.g. \(T_{db}\) and %RH, or \(T_{db}\) and \(T_{wb}\).</span></li>
+    <li><span lang="th">ดูว่ากระบวนการรักษาค่าใดคงที่: ทำร้อน/ทำเย็นไม่มีน้ำเข้าออก → \(W\) คงที่ (แนวนอน) · ระเหยแบบแอเดียแบติก → \(T_{wb}\) คงที่ · ผสมอากาศ → เส้นตรงระหว่างสองจุด</span><span lang="en">Decide what stays constant: heating or cooling with no water added or removed → constant \(W\) (horizontal); adiabatic evaporation → constant \(T_{wb}\); mixing → the straight line between the two states.</span></li>
+    <li><span lang="th">เดินตามเส้นนั้นจนถึงค่าสุดท้ายที่โจทย์กำหนด (เช่น \(T_{db}\) สุดท้าย หรือ 90 %RH) ได้จุด (2) แล้วลากลูกศร 1 → 2</span><span lang="en">Follow that line until the given final value (e.g. a final \(T_{db}\), or 90 %RH) to get point (2), and draw the arrow 1 → 2.</span></li>
+    <li><span lang="th">อ่านค่าที่ทั้งสองจุด แล้วคำนวณ: ความร้อน \(\dot Q = \dot m_{da}(h_2 - h_1)\) และน้ำที่เพิ่ม/ควบแน่น \(\dot m_w = \dot m_{da}(W_2 - W_1)\) โดย \(\dot m_{da} = \dot V/v_1\)</span><span lang="en">Read both states and compute: heat \(\dot Q = \dot m_{da}(h_2 - h_1)\) and water added or condensed \(\dot m_w = \dot m_{da}(W_2 - W_1)\), with \(\dot m_{da} = \dot V/v_1\).</span></li>
+  </ol>
+  <p lang="th">กดปุ่มกระบวนการบนแผนภูมิในหัวข้อ 2 เพื่อดูกระบวนการของแต่ละตัวอย่างในบทนี้ พร้อมค่าที่ทั้งสองจุดและ \(\Delta h,\ \Delta W\)</p>
+  <p lang="en">Use the process buttons on the chart in section 2 to see each example of this chapter drawn, with both states and \(\Delta h,\ \Delta W\).</p>
+</div>
+
+<h3 id="equipment"><span lang="th">อุปกรณ์ปรับสภาพอากาศ</span><span lang="en">Air-treatment equipment</span></h3>
+<p lang="th">ภาพแผนผังของอุปกรณ์ที่ใช้ทำแต่ละกระบวนการ ลูกศรแสดงทิศการไหลของอากาศ: แดง = อากาศร้อน, น้ำเงิน = อากาศเย็น, ฟ้า = น้ำหรืออากาศชื้น</p>
+<p lang="en">Schematics of the equipment behind each process. Arrows show the airflow: red = warm air, blue = cool air, light blue = water or moist air.</p>
+<section class="widget" data-widget="equip">
+  <header><span class="label"><span lang="th">อุปกรณ์</span><span lang="en">Equipment</span></span><span class="title"><span lang="th">อุปกรณ์สำหรับกระบวนการบนแผนภูมิไซโครเมตริก</span><span lang="en">Equipment for psychrometric processes</span></span></header>
+  <div class="w-body"><div data-gallery></div></div>
+</section>
+
+<h3 id="process-tool"><span lang="th">เครื่องมือวิเคราะห์กระบวนการ: กำหนดจุดเริ่มต้นและจุดสุดท้ายเอง</span><span lang="en">Process analyser: set your own start and end points</span></h3>
+<p lang="th">พิมพ์สภาวะอากาศที่จุดเริ่มต้น (1) และจุดสุดท้าย (2) หรือลากจุดบนแผนภูมิ เครื่องมือจะบอก (ก) ค่าที่เปลี่ยนแปลงไปของทุกคุณสมบัติ (ข) ชนิดของกระบวนการจากทิศของเส้น (ค) ความร้อนสัมผัส ความร้อนแฝง และ SHR (ง) ภาระความร้อนและปริมาณน้ำที่ต้องเติมหรือดึงออกตามอัตราการไหลของอากาศ และ (จ) อุปกรณ์ที่เหมาะสมพร้อมรูปแผนผัง — สำหรับการทำเย็นและลดความชื้น จะต่อเส้น 1→2 ไปจนชนเส้นอิ่มตัวเพื่อหาจุดน้ำค้างอุปกรณ์ (ADP) ให้ด้วย</p>
+<p lang="en">Type the air state at the start (1) and end (2), or drag the points on the chart. The tool reports (a) the change in every property, (b) the type of process from the line’s direction, (c) the sensible and latent heat and the SHR, (d) the heat load and the water to add or remove at the given airflow, and (e) suitable equipment, with drawings. For cooling and dehumidifying it also extends line 1→2 to the saturation curve to find the apparatus dew point (ADP).</p>
+
+<section class="widget" data-widget="psychro" data-free>
+  <header><span class="label"><span lang="th">เครื่องมือ</span><span lang="en">Tool</span></span><span class="title"><span lang="th">วิเคราะห์กระบวนการบนแผนภูมิไซโครเมตริก</span><span lang="en">Psychrometric process analyser</span></span></header>
+  <div class="w-body">
+    <div class="psy-pctl" data-pctl></div>
+    <div data-chart style="overflow-x:auto"></div>
+    <p class="psy-cap" data-caption></p>
+    <div class="psy-readout" data-out style="margin-top:10px"></div>
+    <div data-analysis style="margin-top:14px"></div>
+    <p class="small muted" style="margin:10px 0 0" lang="th">การจัดชนิดกระบวนการใช้ทิศของเส้น 1→2: ΔW ≈ 0 = ความร้อนสัมผัสล้วน, เอนทาลปีเกือบคงที่ (±3 kJ/kg) = กระบวนการแอเดียแบติก (ระเหย หรือสารดูดความชื้น) — ลองลากจุด 2 ไปรอบ ๆ จุด 1 เพื่อดูกระบวนการทุกแบบ</p>
+    <p class="small muted" style="margin:10px 0 0" lang="en">The process type comes from the direction of line 1→2: ΔW ≈ 0 is purely sensible; nearly constant enthalpy (±3 kJ/kg) is adiabatic (evaporation or desiccant). Drag point 2 around point 1 to see every kind of process.</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<h2 id="evap"><span lang="th">5. ตัวอย่าง: พัดลมไอน้ำ</span><span lang="en">5. Example: an evaporative fan</span></h2>
+<section class="example">
+  <header><span class="label"><span lang="th">ตัวอย่าง 8.2</span><span lang="en">Example 8.2</span></span></header>
+  <div class="body">
+    <p lang="th">ห้อง 10 × 10 × 3 m อากาศ 35 °C, 33 %RH ใช้พัดลมไอน้ำลดอุณหภูมิเป็น 22 °C (แอเดียแบติก ตามเส้น \(T_{wb}\) คงที่) ต้องเติมน้ำเท่าไร</p>
+    <p lang="en">A 10 × 10 × 3 m room at 35 °C, 33 %RH is cooled to 22 °C by an evaporative fan (adiabatic, along constant \(T_{wb}\)). How much water must be added?</p>
+    <div class="cols">
+      <div class="panel"><p><strong><span lang="th">เริ่มต้น</span><span lang="en">Initial</span></strong> 35 °C, 33 %RH</p>
+        <div class="math">\[ m_{da} = \frac{300}{0.89} = 337.08\ \text{kg},\quad m_w = 337.08(0.0115) = 3.876\ \text{kg} \]</div></div>
+      <div class="panel"><p><strong><span lang="th">สุดท้าย</span><span lang="en">Final</span></strong> 22 °C</p>
+        <div class="math">\[ m_{da} = \frac{300}{0.86} = 348.84\ \text{kg},\quad m_w = 348.84(0.0168) = 5.861\ \text{kg} \]</div></div>
+    </div>
+    <div class="answer"><span class="label"><span lang="th">คำตอบ</span><span lang="en">Answer</span></span><span lang="th">ต้องเติมน้ำ \(5.861 - 3.876 \approx 1.99\) kg</span><span lang="en">Add \(5.861 - 3.876 \approx 1.99\) kg of water</span></div>
+    <p class="small" lang="th">กระบวนการนี้ไม่ใช้พลังงานความร้อนจากภายนอก (นอกจากพัดลม) — ความร้อนที่ใช้ระเหยน้ำมาจากอากาศเอง</p>
+    <p class="small" lang="en">No outside heat is used (apart from the fan): the heat that evaporates the water comes from the air itself.</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<h2 id="heat-humid"><span lang="th">6. ตัวอย่าง: ทำร้อนและเพิ่มความชื้น</span><span lang="en">6. Example: heating &amp; humidifying</span></h2>
+<section class="example">
+  <header><span class="label"><span lang="th">ตัวอย่าง 8.3</span><span lang="en">Example 8.3</span></span></header>
+  <div class="body">
+    <p lang="th">ห้อง 10 × 10 × 3 m จาก 25 °C, 60 %RH เป็น 40 °C, 40 %RH ต้องเติมน้ำเท่าไร และถ้าทำภายใน 10 นาทีต้องใช้กำลังเท่าไร</p>
+    <p lang="en">A 10 × 10 × 3 m room goes from 25 °C, 60 %RH to 40 °C, 40 %RH. How much water is added, and what power is needed to do it in 10 minutes?</p>
+    <div class="cols">
+      <div class="panel"><p><strong><span lang="th">เริ่มต้น</span><span lang="en">Initial</span></strong> 25 °C, 60 %RH</p>
+        <div class="math">\[ m_{da} = \tfrac{300}{0.86} = 348.84,\quad m_w = 348.84(0.0118) = 4.116\ \text{kg} \]</div>
+        <div class="math">\[ h = 56 - 0.2 = 55.8,\quad H = 348.84(55.8) = 19{,}465\ \text{kJ} \]</div></div>
+      <div class="panel"><p><strong><span lang="th">สุดท้าย</span><span lang="en">Final</span></strong> 40 °C, 40 %RH</p>
+        <div class="math">\[ m_{da} = \tfrac{300}{0.91} = 329.67,\quad m_w = 329.67(0.0185) = 6.099\ \text{kg} \]</div>
+        <div class="math">\[ h = 88 - 0.6 = 87.4,\quad H = 329.67(87.4) = 28{,}813\ \text{kJ} \]</div></div>
+    </div>
+    <div class="math">\[ \Delta m_w = 6.099 - 4.116 = 1.98\ \text{kg},\qquad E = 28{,}813 - 19{,}465 = 9{,}348\ \text{kJ},\qquad P = \frac{9{,}348}{600\ \text{s}} = 15.6\ \text{kW} \]</div>
+    <p class="small" lang="th">สไลด์หน้า 19 พิมพ์มวลอากาศเริ่มต้นเป็น 343.84 kg (ที่ถูกคือ 348.84) จึงได้น้ำ 4.057 และ 2.042 kg — ค่าที่ถูกคือ 4.116 และ 1.98 kg</p>
+    <p class="small" lang="en">Slide 19 mistypes the initial dry-air mass as 343.84 kg (it is 348.84), giving 4.057 and 2.042 kg of water; the correct values are 4.116 and 1.98 kg.</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<h2 id="shr"><span lang="th">7. อัตราส่วนความร้อนสัมผัส (SHR) และจุดน้ำค้างอุปกรณ์</span><span lang="en">7. Sensible heat ratio (SHR) &amp; apparatus dew point</span></h2>
+<p lang="th">อากาศที่จ่ายเข้าห้อง (supply air) ต้องเย็นพอจะรับ<strong>ความร้อนสัมผัส</strong> และแห้งพอจะรับ<strong>ความร้อนแฝง</strong> (ความชื้น) ในห้อง ถ้ารับความร้อนสัมผัสมากเกินแต่ความร้อนแฝงไม่พอ ห้องจะเย็นและชื้น (สภาวะเลื่อนไปซ้ายบน) ถ้ากลับกันห้องจะอุ่นและแห้ง (เลื่อนไปขวาล่าง)</p>
+<p lang="en">Supply air must be cold enough to absorb the room’s <strong>sensible heat</strong> and dry enough to absorb its <strong>latent heat</strong> (moisture). Too much sensible and too little latent removal leaves the room cool and damp (the state drifts up-left); the reverse leaves it warm and dry (down-right).</p>
+<div class="box key">
+  <span class="label"><span lang="th">SHR</span><span lang="en">SHR</span></span>
+  <div class="math">\[ \text{SHR} = \frac{Q_{sensible}}{Q_{sensible} + Q_{latent}} \]</div>
+  <p lang="th">วิธีใช้: ลากเส้นจากค่า SHR บนสเกลขอบขวาบนผ่าน<strong>จุดอ้างอิง</strong> (24 °C db, 50 %RH) แล้วลากเส้นขนานผ่านสภาวะห้อง จนตัดเส้นอิ่มตัว — จุดตัดคือ<strong>จุดน้ำค้างของอุปกรณ์</strong> (apparatus dew point) ที่อีวาพอเรเตอร์ต้องมี</p>
+  <p lang="en">How to use it: draw a line from the SHR value on the upper-right scale through the <strong>index point</strong> (24 °C db, 50 %RH); draw a parallel line through the room state until it meets the saturation curve. That intersection is the <strong>apparatus dew point</strong> the evaporator must reach.</p>
+</div>
+<p lang="th">อากาศที่ออกจากอีวาพอเรเตอร์จริงไม่เย็นเท่าผิวครีบ เพราะอากาศบางส่วนไม่ได้สัมผัสครีบ จึงมีจุดน้ำค้างของ<strong>อากาศ</strong> สูงกว่าจุดน้ำค้างของ<strong>อุปกรณ์</strong></p>
+<p lang="en">Air leaving a real evaporator is not as cold as the fin surface, because some of it never touches the fins, so the air’s dew point is above the apparatus dew point.</p>
+<section class="example">
+  <header><span class="label"><span lang="th">ตัวอย่าง 8.4</span><span lang="en">Example 8.4</span></span></header>
+  <div class="body">
+    <p lang="th">พื้นที่ปรับอากาศรับความร้อนรวม 38,000 BTU/hr เป็นความร้อนสัมผัส 34,000 BTU/hr ต้องการรักษาที่ 30 °C, 40 %RH</p>
+    <p lang="en">A conditioned space gains 38,000 BTU/hr in total, of which 34,000 BTU/hr is sensible; it is held at 30 °C, 40 %RH.</p>
+    <div class="math">\[ \text{SHR} = \frac{34{,}000}{38{,}000} = 0.89 \]</div>
+    <div class="answer"><span class="label"><span lang="th">คำตอบ</span><span lang="en">Answer</span></span><span lang="th">จุดน้ำค้างของอีวาพอเรเตอร์ ≈ 13.5 °C (อ่านจากแผนภูมิ)</span><span lang="en">Apparatus dew point ≈ 13.5 °C (read from the chart)</span></div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<h2 id="winter"><span lang="th">8. ตัวอย่าง: ทำร้อนในฤดูหนาว</span><span lang="en">8. Example: winter heating</span></h2>
+<section class="example">
+  <header><span class="label"><span lang="th">ตัวอย่าง 8.5</span><span lang="en">Example 8.5</span></span></header>
+  <div class="body">
+    <p lang="th">อากาศภายนอก 1,200 m³/min ที่ 5 °C, 80 %RH ถูกทำให้ร้อนโดยไม่เพิ่มความชื้นถึง 45 °C จงหา (1) %RH สุดท้าย (2) ความร้อนที่ต้องการ</p>
+    <p lang="en">1,200 m³/min of outside air at 5 °C, 80 %RH is heated without adding moisture to 45 °C. Find (1) the final %RH, (2) the heat required.</p>
+    <p lang="th">(1) เลื่อนไปทางขวาตาม \(W\) คงที่ถึงเส้น 45 °C → <strong>ประมาณ 7 %RH</strong> (อากาศร้อนขึ้นแต่แห้งมาก)</p>
+    <p lang="en">(1) Move right at constant \(W\) to the 45 °C line → <strong>about 7 %RH</strong> (hotter but very dry).</p>
+    <div class="math">\[ \dot m = \frac{1{,}200 \times 60}{0.79} = 91{,}139\ \text{kg/hr},\qquad \dot Q = 91{,}139(56 - 14) = 3{,}827{,}838\ \text{kJ/hr} \]</div>
+    <div class="answer"><span class="label"><span lang="th">คำตอบ</span><span lang="en">Answer</span></span>\(\dot Q \approx 3.83\times10^6\ \text{kJ/hr} = 1063\ \text{kW} \approx 3.63\times10^6\ \text{BTU/hr}\)</div>
+    <p class="small" lang="th">สไลด์เขียน 327,838 kJ/hr ซึ่งตกเลข 8 ไปหนึ่งหลัก ค่าที่ถูกคือ 3,827,838 kJ/hr และโจทย์ถามหน่วย BTU/hr (1 kJ = 0.9478 BTU)</p>
+    <p class="small" lang="en">The slide writes 327,838 kJ/hr, dropping a digit; it should be 3,827,838 kJ/hr. The question asks for BTU/hr (1 kJ = 0.9478 BTU).</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<h2 id="summer"><span lang="th">9. ตัวอย่าง: ทำเย็นในฤดูร้อน</span><span lang="en">9. Example: summer cooling</span></h2>
+<section class="example">
+  <header><span class="label"><span lang="th">ตัวอย่าง 8.6</span><span lang="en">Example 8.6</span></span></header>
+  <div class="body">
+    <p lang="th">อากาศภายนอกทั้งหมด 2,000 m³/min ที่ 35 °C db, 25 °C wb ผ่านอีวาพอเรเตอร์ ห้องรักษาที่ 26 °C, 50 %RH, SHR = 0.72 อากาศออกจากอีวาพอเรเตอร์อิ่มตัว 90% จงหา (1) จุดน้ำค้างอุปกรณ์ จุดน้ำค้างอากาศ และอุณหภูมิอากาศออก (2) ความเย็น (3) น้ำที่ควบแน่นต่อชั่วโมง</p>
+    <p lang="en">2,000 m³/min of all-outside air at 35 °C db, 25 °C wb passes an evaporator. The room is kept at 26 °C, 50 %RH with SHR = 0.72, and air leaves the evaporator 90% saturated. Find (1) the apparatus and air dew points and the leaving-air temperature, (2) the cooling, (3) the water condensed per hour.</p>
+    <p lang="th"><strong>(1)</strong> จากเส้น SHR = 0.72 ผ่านสภาวะห้อง: จุดน้ำค้างอุปกรณ์ ≈ 9 °C, จุดน้ำค้างอากาศ (90 %RH) ≈ 10 °C, อากาศออก ≈ 11.5 °C</p>
+    <p lang="en"><strong>(1)</strong> From the SHR = 0.72 line through the room state: apparatus dew point ≈ 9 °C, air dew point (90 %RH) ≈ 10 °C, leaving air ≈ 11.5 °C.</p>
+    <div class="math">\[ \dot m = \frac{2{,}000 \times 60}{0.893} = 134{,}378\ \text{kg/hr},\qquad h_1 = 76.5\ \text{kJ/kg},\ W_1 = 0.0160\ \text{kg/kg} \]</div>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th><span lang="th">สภาวะปลายทาง</span><span lang="en">End state used</span></th><th>\(h_2\)</th><th>\(W_2\)</th><th><span lang="th">ความเย็น (kJ/hr)</span><span lang="en">Cooling (kJ/hr)</span></th><th><span lang="th">น้ำควบแน่น (kg/hr)</span><span lang="en">Condensate (kg/hr)</span></th></tr></thead>
+      <tbody>
+        <tr><td><span lang="th">ห้อง 26 °C, 50 %RH (สไลด์)</span><span lang="en">Room 26 °C, 50 %RH (slides)</span></td><td>51.0</td><td>0.0104</td><td class="num">3,426,639</td><td class="num">752.5</td></tr>
+        <tr><td><span lang="th">ออกจากอีวาพอเรเตอร์ 11.5 °C, 90 %RH</span><span lang="en">Evaporator exit 11.5 °C, 90 %RH</span></td><td>≈ 30.7</td><td>≈ 0.0076</td><td class="num">≈ 6,150,000</td><td class="num">≈ 1,130</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="box warn" style="margin:8px 0 0">
+      <span class="label"><span lang="th">ข้อสังเกตจากสไลด์</span><span lang="en">Note on the slides</span></span>
+      <p lang="th">สไลด์ใช้สภาวะห้อง (26 °C, 50 %RH) เป็นสภาวะปลายทาง ซึ่งให้ภาระของการทำให้อากาศภายนอกเย็นลง<strong>ถึงสภาวะห้อง</strong> แต่ขดลวดเย็นจริงทำให้อากาศเย็นลงถึง<strong>สภาวะที่ออกจากอีวาพอเรเตอร์</strong> (11.5 °C, 90 %RH) ตามโจทย์ ภาระของขดลวดและน้ำที่ควบแน่นจึงมากกว่า (แถวที่สอง คำนวณจากสมการไซโครเมตริก)</p>
+      <p lang="en">The slides use the room state (26 °C, 50 %RH) as the end point, which is the load to cool outside air <strong>to room conditions</strong>. The coil, however, cools the air to the <strong>evaporator exit state</strong> (11.5 °C, 90 %RH) given in the problem, so the coil load and condensate are larger (second row, computed from the psychrometric equations).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<h2 id="cooler"><span lang="th">10. ตัวอย่าง: evaporative cooler</span><span lang="en">10. Example: an evaporative cooler</span></h2>
+<section class="example">
+  <header><span class="label"><span lang="th">ตัวอย่าง 8.7</span><span lang="en">Example 8.7</span></span></header>
+  <div class="body">
+    <p lang="th">สำนักงานใช้ evaporative cooler ความร้อนรวม 75,000 BTU/hr (ความร้อนสัมผัสทั้งหมด) อากาศภายนอก 35 °C, 20 %RH อากาศออกจาก cooler อิ่มตัว 90% จงหาขนาด cooler (m³/min)</p>
+    <p lang="en">An office uses an evaporative cooler; the total gain is 75,000 BTU/hr, all sensible. Outside air is 35 °C, 20 %RH, and air leaves the cooler 90% saturated. Size the cooler (m³/min).</p>
+    <ol class="steps">
+      <li><span lang="th">จุด 1 (35 °C, 20 %RH): \(W_1 = 0.007\) — ลากตาม \(T_{wb}\) คงที่ถึง 90 %RH ได้จุด 2 ที่ 20 °C: \(h_2 = h_1 = 54\) kJ/kg, \(W_2 = 0.0134\)</span><span lang="en">Point 1 (35 °C, 20 %RH): \(W_1 = 0.007\). Follow constant \(T_{wb}\) to 90 %RH → point 2 at 20 °C: \(h_2 = h_1 = 54\) kJ/kg, \(W_2 = 0.0134\).</span></li>
+      <li><span lang="th">อากาศรับความร้อนสัมผัสในห้อง เลื่อนไปทางขวา (\(W\) คงที่) ถึงจุด 3: \(h_3 = 70\) kJ/kg, \(v = 0.89\) m³/kg → \(\Delta h = 16\) kJ/kg</span><span lang="en">The air absorbs the room’s sensible heat, moving right (constant \(W\)) to point 3: \(h_3 = 70\) kJ/kg, \(v = 0.89\) m³/kg → \(\Delta h = 16\) kJ/kg.</span></li>
+      <li><span lang="th">แปลงภาระ:</span><span lang="en">Convert the load:</span>
+        <div class="math">\[ 75{,}000\ \text{BTU/hr} = \frac{75{,}000}{3412.142}\ \text{kW} = 21.98\ \text{kJ/s} = 1318.8\ \text{kJ/min} \]</div></li>
+    </ol>
+    <div class="math">\[ \dot V = \frac{1318.8\ \text{kJ/min}}{16\ \text{kJ/kg}} \times 0.89\ \text{m}^3/\text{kg} = 73.4\ \text{m}^3/\text{min} \;(= 1.22\ \text{m}^3/\text{s}) \]</div>
+    <div class="answer"><span class="label"><span lang="th">คำตอบ</span><span lang="en">Answer</span></span><span lang="th">ขนาด cooler ≈ 73 m³/min</span><span lang="en">Cooler size ≈ 73 m³/min</span></div>
+    <div class="box warn" style="margin:12px 0 0">
+      <span class="label"><span lang="th">แก้ไขจากสไลด์</span><span lang="en">Correction to the slides</span></span>
+      <p lang="th">สไลด์แปลง 75,000 BTU/hr ได้ “1318 kJ/hr” แต่ที่จริงคือ 1318 kJ/<strong>min</strong> คำตอบ 1.22 จึงเป็นหน่วย m³/<strong>s</strong> (= 73 m³/min) ไม่ใช่ m³/min · นอกจากนี้โจทย์บอกว่าห้องรักษาที่ 26 °C แต่วิธีทำในสไลด์ลากจุด 3 ไปถึง 35 °C — ถ้าใช้ 26 °C จะได้ \(\Delta h\) น้อยลงและต้องใช้อากาศมากขึ้น ควรตรวจสอบโจทย์อีกครั้ง</p>
+      <p lang="en">The slides convert 75,000 BTU/hr to “1318 kJ/hr”, but it is actually 1318 kJ/<strong>min</strong>, so the answer 1.22 is in m³/<strong>s</strong> (= 73 m³/min), not m³/min. Also, the problem says the room is held at 26 °C while the slide solution takes point 3 to 35 °C; using 26 °C gives a smaller \(\Delta h\) and a larger airflow — worth re-checking the problem statement.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<h2 id="exercises"><span lang="th">แบบฝึกหัด</span><span lang="en">Exercises</span></h2>
+<div class="exercises">
+  <div class="exercise"><div class="q"><span class="n">1.</span><div class="qbody">
+    <p lang="th">อากาศ 30 °C มีความดันไอ 2.12 kPa และความดันไออิ่มตัวที่ 30 °C คือ 4.25 kPa จงหาความชื้นสัมพัทธ์ และอัตราส่วนความชื้น (P = 101.325 kPa)</p>
+    <p lang="en">Air at 30 °C has a vapor pressure of 2.12 kPa; the saturation pressure at 30 °C is 4.25 kPa. Find the relative humidity and the humidity ratio (P = 101.325 kPa).</p>
+    <details class="solution"><summary><span lang="th">ดูเฉลย</span><span lang="en">Show solution</span></summary><div class="sol-body">
+      <div class="math">\[ \phi = \frac{2.12}{4.25} = 0.50,\qquad W = 0.622\frac{P_v}{P - P_v} = 0.622\frac{2.12}{99.205} = 0.0133\ \text{kg/kg}_{da} \]</div>
+    </div></details>
+  </div></div></div>
+
+  <div class="exercise"><div class="q"><span class="n">2.</span><div class="qbody">
+    <p lang="th">ห้องมีความร้อนสัมผัส 9 kW และความร้อนแฝง 3 kW จงหา SHR และอธิบายว่าเส้น SHR จะชันหรือลาดกว่าห้องที่มี SHR = 0.9</p>
+    <p lang="en">A room has 9 kW sensible and 3 kW latent load. Find the SHR, and say whether its SHR line is steeper or flatter than for a room with SHR = 0.9.</p>
+    <details class="solution"><summary><span lang="th">ดูเฉลย</span><span lang="en">Show solution</span></summary><div class="sol-body">
+      <p lang="th">SHR = 9/12 = 0.75 — ความร้อนแฝงสัดส่วนมากขึ้น เส้นจึงชันกว่า (ต้องลดความชื้นมากขึ้น) จุดน้ำค้างอุปกรณ์จะต่ำลง</p>
+      <p lang="en">SHR = 9/12 = 0.75. More of the load is latent, so the line is steeper (more dehumidification needed) and the apparatus dew point is lower.</p>
+    </div></details>
+  </div></div></div>
+
+  <div class="exercise"><div class="q"><span class="n">3.</span><div class="qbody">
+    <p lang="th">ผสมอากาศ 2 kg/s ที่ \(h = 80\) kJ/kg, \(W = 0.020\) กับ 6 kg/s ที่ \(h = 50\) kJ/kg, \(W = 0.010\) (คิดเป็นมวลอากาศแห้ง) จงหา \(h\) และ \(W\) ของอากาศผสม</p>
+    <p lang="en">Mix 2 kg/s of air at \(h = 80\) kJ/kg, \(W = 0.020\) with 6 kg/s at \(h = 50\) kJ/kg, \(W = 0.010\) (dry-air mass flows). Find \(h\) and \(W\) of the mixture.</p>
+    <details class="solution"><summary><span lang="th">ดูเฉลย</span><span lang="en">Show solution</span></summary><div class="sol-body">
+      <div class="math">\[ h_3 = \frac{2(80) + 6(50)}{8} = 57.5\ \text{kJ/kg},\qquad W_3 = \frac{2(0.020) + 6(0.010)}{8} = 0.0125 \]</div>
+      <p lang="th">สมดุลมวลและพลังงานเหมือนบทที่ 3 — จุดผสมอยู่บนเส้นตรง ห่างจากสายที่มากกว่า 1/4 ของความยาว</p>
+      <p lang="en">The same mass and energy balances as Chapter 3; the mix sits on the straight line, a quarter of the way from the larger stream.</p>
+    </div></details>
+  </div></div></div>
+</div>
+
+<nav class="pager" id="pager" aria-label="Chapter navigation"></nav>
+
+  </div></main>
+</div>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="th" data-course="thermo" data-part="la" data-chapter="5">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5 · Carnot & Rankine Cycles — Thermodynamics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&amp;family=IBM+Plex+Mono&amp;display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../../style.css">
+<script src="../../js/main.js"></script>
+<script src="../../js/analytics.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn nav-toggle" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="brand" href="../index.html"><span class="brand-mark">Δ</span><span class="brand-text"><span class="brand-title">Thermodynamics</span><span class="brand-sub"><span lang="th">อุณหพลศาสตร์และการปรับอากาศ</span><span lang="en">Course notes</span></span></span></a>
+  <div class="controls">
+    <div class="lang-switch" role="group" aria-label="Language"><button data-set-lang="th">ไทย</button><button data-set-lang="en">EN</button><button data-set-lang="both">TH+EN</button></div>
+    <button class="icon-btn theme-toggle" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Chapters"></nav>
+  <div class="scrim"></div>
+  <main class="content"><div class="inner">
+
+<header class="chapter-head">
+  <div class="kicker"><span><span lang="th">บทที่ 5</span><span lang="en">Chapter 5</span></span><span class="chip"><span lang="th">สัปดาห์ที่ 5–6</span><span lang="en">Weeks 5–6</span></span></div>
+  <h1><span lang="th">วัฏจักรคาร์โนต์และวัฏจักรแรงคิน</span><span lang="en">Carnot &amp; Rankine Cycles</span></h1>
+  <p class="lead" lang="th">วัฏจักรคาร์โนต์คือวัฏจักรอุดมคติที่ให้ประสิทธิภาพสูงสุดเท่าที่เป็นไปได้ ส่วนวัฏจักรแรงคินคือวัฏจักรไอน้ำที่ใช้จริงในโรงไฟฟ้า บทนี้เริ่มจากแผนภาพ T–s แล้วไล่ทีละอุปกรณ์ในวัฏจักรแรงคิน</p>
+  <p class="lead" lang="en">The Carnot cycle is the ideal cycle with the highest possible efficiency; the Rankine cycle is the steam cycle actually used in power plants. The chapter starts from the T–s diagram and then works through the Rankine cycle one device at a time.</p>
+  <a class="source-link" href="../../Rawdata/Thermodynamics/Thermodynamics_WK5%2C6%2C7_Carnot%20Rankine%20Refrigeration%20Cycle.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span lang="th">เอกสารประกอบการสอนต้นฉบับ (PDF)</span><span lang="en">Original lecture notes (PDF)</span></a>
+</header>
+
+<nav class="toc" aria-label="On this page">
+  <span class="label"><span lang="th">ในบทนี้</span><span lang="en">In this chapter</span></span>
+  <ol>
+    <li><a href="#ts"><span lang="th">แผนภาพ T–s</span><span lang="en">The T–s diagram</span></a></li>
+    <li><a href="#carnot"><span lang="th">วัฏจักรคาร์โนต์</span><span lang="en">The Carnot cycle</span></a></li>
+    <li><a href="#carnot-eff"><span lang="th">ประสิทธิภาพคาร์โนต์</span><span lang="en">Carnot efficiency</span></a></li>
+    <li><a href="#carnot-vapor"><span lang="th">วัฏจักรคาร์โนต์ของไอ</span><span lang="en">The Carnot vapor cycle</span></a></li>
+    <li><a href="#rankine"><span lang="th">วัฏจักรแรงคิน</span><span lang="en">The Rankine cycle</span></a></li>
+    <li><a href="#rankine-ex"><span lang="th">ตัวอย่าง: วัฏจักรแรงคินอุดมคติ</span><span lang="en">Example: ideal Rankine cycle</span></a></li>
+    <li><a href="#actual"><span lang="th">วัฏจักรจริงและกังหันหลายขั้น</span><span lang="en">Actual cycles &amp; multi-stage turbines</span></a></li>
+    <li><a href="#exercises"><span lang="th">แบบฝึกหัด</span><span lang="en">Exercises</span></a></li>
+  </ol>
+</nav>
+
+<!-- ============================================================ -->
+<h2 id="ts"><span lang="th">1. แผนภาพ T–s</span><span lang="en">1. The T–s diagram</span></h2>
+<p lang="th">นอกจาก T–v และ P–v (บทที่ 1) วัฏจักรมักวาดบน<strong>แผนภาพ T–s</strong> (อุณหภูมิ–เอนโทรปี) ซึ่งมีโดมอิ่มตัวเหมือนกัน ข้อดีคือ<strong>พื้นที่ใต้เส้นกระบวนการ = ความร้อน</strong> (\(q = \int T\,ds\) สำหรับกระบวนการผันกลับได้) และกระบวนการไอเซนโทรปิก (\(s\) คงที่) เป็นเส้นแนวตั้ง</p>
+<p lang="en">Besides T–v and P–v (Chapter 1), cycles are usually drawn on the <strong>T–s diagram</strong> (temperature–entropy), which has the same saturation dome. Its advantage: <strong>area under a process line = heat</strong> (\(q = \int T\,ds\) for a reversible process), and an isentropic process (constant \(s\)) is a vertical line.</p>
+
+<!-- ============================================================ -->
+<h2 id="carnot"><span lang="th">2. วัฏจักรคาร์โนต์</span><span lang="en">2. The Carnot cycle</span></h2>
+<p lang="th">เสนอโดยวิศวกรชาวฝรั่งเศส Sadi Carnot ในปี 1824 เป็นวัฏจักรที่ผันกลับได้ทั้งหมด ประกอบด้วยกระบวนการไอโซเทอร์มัล 2 กระบวนการ และกระบวนการแอเดียแบติก (ไอเซนโทรปิก) 2 กระบวนการ อาจเป็นระบบปิดหรือระบบเปิดก็ได้</p>
+<p lang="en">Proposed by the French engineer Sadi Carnot in 1824, it is a fully reversible cycle of two isothermal and two adiabatic (isentropic) processes, in either a closed or an open system.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th><span lang="th">ขั้น</span><span lang="en">Stage</span></th><th><span lang="th">กระบวนการ</span><span lang="en">Process</span></th><th><span lang="th">สิ่งที่เกิดขึ้น</span><span lang="en">What happens</span></th></tr></thead>
+  <tbody>
+    <tr><td>1 → 2</td><td><span lang="th">ไอโซเทอร์มัลผันกลับได้ที่ \(T_H\)</span><span lang="en">Reversible isothermal at \(T_H\)</span></td><td><span lang="th">รับความร้อน \(Q_H\) จากแหล่งร้อน แก๊สขยายตัว</span><span lang="en">gas expands, absorbing \(Q_H\) from the hot source</span></td></tr>
+    <tr><td>2 → 3</td><td><span lang="th">ไอเซนโทรปิก (แอเดียแบติกผันกลับได้)</span><span lang="en">Isentropic (reversible adiabatic)</span></td><td><span lang="th">หุ้มฉนวน ขยายตัวต่อ อุณหภูมิลด \(T_H \to T_L\)</span><span lang="en">insulated; keeps expanding, \(T_H \to T_L\)</span></td></tr>
+    <tr><td>3 → 4</td><td><span lang="th">ไอโซเทอร์มัลผันกลับได้ที่ \(T_L\)</span><span lang="en">Reversible isothermal at \(T_L\)</span></td><td><span lang="th">ถูกอัด คายความร้อน \(Q_L\) ให้แหล่งเย็น</span><span lang="en">compressed, rejecting \(Q_L\) to the cold sink</span></td></tr>
+    <tr><td>4 → 1</td><td><span lang="th">ไอเซนโทรปิก</span><span lang="en">Isentropic</span></td><td><span lang="th">หุ้มฉนวน ถูกอัดต่อ อุณหภูมิเพิ่ม \(T_L \to T_H\)</span><span lang="en">insulated; keeps compressing, \(T_L \to T_H\)</span></td></tr>
+  </tbody>
+</table>
+</div>
+
+<figure>
+  <div class="fig">
+    <svg class="diagram" viewBox="0 0 440 280" role="img" aria-label="Carnot cycle on a T-s diagram: a rectangle between TH and TL">
+      <defs><marker id="cc-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" class="t-muted"/></marker></defs>
+      <line x1="50" y1="250" x2="420" y2="250" class="axis" marker-end="url(#cc-ah)"/>
+      <line x1="50" y1="250" x2="50" y2="20" class="axis" marker-end="url(#cc-ah)"/>
+      <text x="408" y="272" class="t-muted">s</text><text x="30" y="30" class="t-muted">T</text>
+      <rect x="130" y="70" width="200" height="110" style="fill:var(--fa-soft);stroke:var(--fa);stroke-width:2.5"/>
+      <text x="230" y="132" text-anchor="middle" style="font-weight:600">W_net</text>
+      <line x1="50" y1="70" x2="130" y2="70" class="dash"/><text x="22" y="75" class="t-muted" style="font-size:13px">T_H</text>
+      <line x1="50" y1="180" x2="130" y2="180" class="dash"/><text x="22" y="185" class="t-muted" style="font-size:13px">T_L</text>
+      <line x1="130" y1="180" x2="130" y2="250" class="dash"/><line x1="330" y1="180" x2="330" y2="250" class="dash"/>
+      <text x="118" y="64" style="font-size:13px">1</text><text x="336" y="64" style="font-size:13px">2</text>
+      <text x="336" y="196" style="font-size:13px">3</text><text x="118" y="196" style="font-size:13px">4</text>
+      <text x="230" y="58" text-anchor="middle" class="t-fa" style="font-size:13px">Q_H in ↓</text>
+      <text x="230" y="208" text-anchor="middle" class="t-la" style="font-size:13px">Q_L out ↓</text>
+    </svg>
+  </div>
+  <figcaption><span lang="th">บนแผนภาพ T–s วัฏจักรคาร์โนต์เป็นสี่เหลี่ยมผืนผ้า พื้นที่ภายใน = งานสุทธิ</span><span lang="en">On a T–s diagram the Carnot cycle is a rectangle; the enclosed area is the net work.</span></figcaption>
+</figure>
+
+<p lang="th">ที่มาจากกฎข้อที่หนึ่ง \(Q = W + \Delta U\) สำหรับแก๊สอุดมคติ:</p>
+<p lang="en">From the first law \(Q = W + \Delta U\) for an ideal gas:</p>
+<ul>
+  <li><span lang="th">\(\Delta U = nC_v\Delta T\) ทุกกระบวนการ — ขึ้นกับอุณหภูมิต้นและปลายเท่านั้น</span><span lang="en">\(\Delta U = nC_v\Delta T\) for every process — it depends only on the initial and final temperatures.</span></li>
+  <li><span lang="th">\(W = \int_{V_i}^{V_f} P\,dV\) = พื้นที่ใต้กราฟ P–V</span><span lang="en">\(W = \int_{V_i}^{V_f} P\,dV\) = area under the P–V curve.</span></li>
+  <li><span lang="th">ปริมาตรคงที่ \(Q = nC_v\Delta T\) · ความดันคงที่ \(Q = nC_p\Delta T\) · อุณหภูมิคงที่ \(Q = nRT\ln(V_2/V_1)\)</span><span lang="en">Constant volume \(Q = nC_v\Delta T\); constant pressure \(Q = nC_p\Delta T\); constant temperature \(Q = nRT\ln(V_2/V_1)\).</span></li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="carnot-eff"><span lang="th">3. ประสิทธิภาพคาร์โนต์</span><span lang="en">3. Carnot efficiency</span></h2>
+<div class="box key">
+  <span class="label"><span lang="th">ประสิทธิภาพเชิงความร้อน</span><span lang="en">Thermal efficiency</span></span>
+  <div class="math">\[ \eta = \frac{W_{net}}{Q_H} = 1 - \frac{Q_L}{Q_H} \qquad\qquad \eta_{Carnot} = 1 - \frac{T_L}{T_H} \quad (T\ \text{in K}) \]</div>
+  <p lang="th">บนแผนภาพ T–s: \(Q_H = T_H(s_2 - s_1)\) และ \(Q_L = T_L(s_2 - s_1)\) จึงได้ \(Q_L/Q_H = T_L/T_H\) — ไม่มีเครื่องจักรความร้อนใดระหว่างสองอุณหภูมินี้มีประสิทธิภาพสูงกว่าคาร์โนต์</p>
+  <p lang="en">On the T–s diagram \(Q_H = T_H(s_2 - s_1)\) and \(Q_L = T_L(s_2 - s_1)\), so \(Q_L/Q_H = T_L/T_H\). No heat engine between these two temperatures can beat the Carnot efficiency.</p>
+</div>
+<p class="small muted" lang="th">(สูตรประสิทธิภาพคาร์โนต์ไม่ได้เขียนไว้ในสไลด์ แต่ได้จากสี่เหลี่ยม T–s ในสไลด์โดยตรง)</p>
+<p class="small muted" lang="en">(The Carnot efficiency formula is not written on the slides, but follows directly from their T–s rectangle.)</p>
+
+<section class="example">
+  <header><span class="label"><span lang="th">ตัวอย่าง 5.1</span><span lang="en">Example 5.1</span></span></header>
+  <div class="body">
+    <p lang="th">เครื่องจักรคาร์โนต์ทำงานระหว่าง 600 °C กับ 30 °C รับความร้อน 500 kJ จงหาประสิทธิภาพ งานสุทธิ และความร้อนที่ทิ้ง</p>
+    <p lang="en">A Carnot engine runs between 600 °C and 30 °C and receives 500 kJ of heat. Find its efficiency, net work and rejected heat.</p>
+    <div class="math">\[ \eta = 1 - \frac{303.15}{873.15} = 0.653,\qquad W = 0.653(500) = 326.4\ \text{kJ},\qquad Q_L = 500 - 326.4 = 173.6\ \text{kJ} \]</div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<h2 id="carnot-vapor"><span lang="th">4. วัฏจักรคาร์โนต์ของไอ</span><span lang="en">4. The Carnot vapor cycle</span></h2>
+<p lang="th">ถ้าทำวัฏจักรคาร์โนต์ด้วยไอน้ำ ต้องวางสี่เหลี่ยมไว้ที่ใดที่หนึ่งบนแผนภาพ T–s ซึ่งมีปัญหาทุกแบบ:</p>
+<p lang="en">Running a Carnot cycle on steam means placing the rectangle somewhere on the T–s diagram, and every placement has a problem:</p>
+<ul>
+  <li><span lang="th"><strong>ในบริเวณไอร้อนยิ่งยวด:</strong> การรับความร้อนที่อุณหภูมิคงที่ทำได้ยาก (ต้องลดความดันขณะรับความร้อน)</span><span lang="en"><strong>In the superheated region:</strong> adding heat at constant temperature is hard (the pressure must drop while heating).</span></li>
+  <li><span lang="th"><strong>ภายในโดม:</strong> การรับ/คายความร้อนเป็นไอโซเทอร์มัลได้ง่าย แต่กังหันต้องรับไอที่มีหยดน้ำ (กัดกร่อนใบพัด) และปั๊มต้องอัดของผสมไอ–ของเหลว ซึ่งทำได้ยาก</span><span lang="en"><strong>Inside the dome:</strong> isothermal heating and cooling are easy, but the turbine receives wet steam (droplets erode blades) and the pump must compress a liquid–vapor mixture, which is impractical.</span></li>
+  <li><span lang="th"><strong>ข้ามจุดวิกฤต:</strong> ความดันสูงมากเกินกว่าอุปกรณ์จริง</span><span lang="en"><strong>Across the critical point:</strong> the pressures are impractically high.</span></li>
+</ul>
+<p lang="th">วัฏจักรแรงคินแก้ปัญหาเหล่านี้: ควบแน่นไอจน<strong>เป็นของเหลวทั้งหมด</strong>ก่อนเข้าปั๊ม และทำ<strong>ไอร้อนยิ่งยวด</strong>ก่อนเข้ากังหัน</p>
+<p lang="en">The Rankine cycle fixes this: condense the vapor <strong>completely to liquid</strong> before the pump, and <strong>superheat</strong> it before the turbine.</p>
+
+<!-- ============================================================ -->
+<h2 id="rankine"><span lang="th">5. วัฏจักรแรงคิน</span><span lang="en">5. The Rankine cycle</span></h2>
+<figure>
+  <div class="fig">
+    <svg class="diagram" viewBox="0 0 500 300" role="img" aria-label="Rankine cycle: pump, boiler, turbine and condenser in a loop">
+      <defs><marker id="rk-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" class="t-muted"/></marker></defs>
+      <rect x="170" y="30" width="140" height="56" rx="8" style="fill:var(--fa-soft);stroke:var(--fa);stroke-width:2"/>
+      <text x="240" y="63" text-anchor="middle" style="font-weight:600">Boiler</text>
+      <path d="M380 120 L440 100 L440 190 L380 170 Z" style="fill:var(--la-soft);stroke:var(--la);stroke-width:2"/>
+      <text x="410" y="150" text-anchor="middle" style="font-size:13px;font-weight:600">Turbine</text>
+      <rect x="170" y="220" width="140" height="56" rx="8" style="fill:var(--ode-soft);stroke:var(--ode);stroke-width:2"/>
+      <text x="240" y="253" text-anchor="middle" style="font-weight:600">Condenser</text>
+      <circle cx="80" cy="150" r="28" style="fill:var(--key-soft);stroke:var(--key);stroke-width:2"/>
+      <text x="80" y="155" text-anchor="middle" style="font-size:13px;font-weight:600">Pump</text>
+      <path d="M80 122 V58 H166" class="axis" marker-end="url(#rk-ah)"/>
+      <path d="M314 58 H400 V108" class="axis" marker-end="url(#rk-ah)"/>
+      <path d="M410 186 V248 H314" class="axis" marker-end="url(#rk-ah)"/>
+      <path d="M166 248 H80 V182" class="axis" marker-end="url(#rk-ah)"/>
+      <text x="62" y="96" style="font-size:14px;font-weight:600">2</text>
+      <text x="352" y="50" style="font-size:14px;font-weight:600">3</text>
+      <text x="420" y="222" style="font-size:14px;font-weight:600">4</text>
+      <text x="62" y="214" style="font-size:14px;font-weight:600">1</text>
+      <text x="240" y="22" text-anchor="middle" class="t-fa" style="font-size:13px">q_in</text>
+      <text x="460" y="150" class="t-la" style="font-size:13px">w_out</text>
+      <text x="240" y="294" text-anchor="middle" class="t-ode" style="font-size:13px">q_out</text>
+      <text x="14" y="150" class="t-muted" style="font-size:13px">w_in</text>
+    </svg>
+  </div>
+  <figcaption><span lang="th">1→2 ปั๊มอัดของเหลวอิ่มตัว · 2→3 หม้อไอน้ำให้ความร้อนจนเป็นไอร้อนยิ่งยวด · 3→4 กังหันขยายตัว · 4→1 คอนเดนเซอร์ควบแน่นเป็นของเหลว</span><span lang="en">1→2 the pump compresses saturated liquid; 2→3 the boiler heats it to superheated vapor; 3→4 the turbine expands it; 4→1 the condenser condenses it back to liquid.</span></figcaption>
+</figure>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th><span lang="th">อุปกรณ์</span><span lang="en">Device</span></th><th><span lang="th">กระบวนการ (อุดมคติ)</span><span lang="en">Process (ideal)</span></th><th><span lang="th">สมการ (ต่อ kg)</span><span lang="en">Equation (per kg)</span></th></tr></thead>
+  <tbody>
+    <tr><td><span lang="th">ปั๊ม 1→2</span><span lang="en">Pump 1→2</span></td><td><span lang="th">ไอเซนโทรปิก</span><span lang="en">Isentropic</span></td><td>\(w_{pump} = h_2 - h_1 \approx v_1(P_2 - P_1)\)</td></tr>
+    <tr><td><span lang="th">หม้อไอน้ำ 2→3</span><span lang="en">Boiler 2→3</span></td><td><span lang="th">ความดันคงที่ \(P_H\)</span><span lang="en">Constant pressure \(P_H\)</span></td><td>\(q_{in} = h_3 - h_2\)</td></tr>
+    <tr><td><span lang="th">กังหัน 3→4</span><span lang="en">Turbine 3→4</span></td><td><span lang="th">ไอเซนโทรปิก \(s_4 = s_3\)</span><span lang="en">Isentropic, \(s_4 = s_3\)</span></td><td>\(w_{turb} = h_3 - h_4\)</td></tr>
+    <tr><td><span lang="th">คอนเดนเซอร์ 4→1</span><span lang="en">Condenser 4→1</span></td><td><span lang="th">ความดันคงที่ \(P_L\)</span><span lang="en">Constant pressure \(P_L\)</span></td><td>\(q_{out} = h_4 - h_1\)</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="box key">
+  <span class="label"><span lang="th">งานสุทธิและประสิทธิภาพ</span><span lang="en">Net work and efficiency</span></span>
+  <div class="math">\[ w_{net} = w_{turb} - w_{pump} = q_{in} - q_{out} \qquad\qquad \eta = \frac{w_{net}}{q_{in}} = 1 - \frac{q_{out}}{q_{in}} \]</div>
+  <p lang="th">งานที่เข้าระบบ (ปั๊ม) มีเครื่องหมายลบ จึงได้ \(w_{net} = w_{turb} - w_{pump}\)</p>
+  <p lang="en">Work into the system (the pump) is negative, so \(w_{net} = w_{turb} - w_{pump}\).</p>
+</div>
+<div class="box warn">
+  <span class="label"><span lang="th">แก้ไขจากสไลด์</span><span lang="en">Correction to the slides</span></span>
+  <p lang="th">สไลด์เขียน \(\eta = w_{turbine}/q_{boiler}\) ที่ถูกต้องคือใช้<strong>งานสุทธิ</strong> \(\eta = (w_{turb} - w_{pump})/q_{in}\) — งานปั๊มมักเล็กมาก (ราว 1% ของงานกังหัน) ผลจึงต่างไม่มาก แต่ตามนิยามต้องหักออก</p>
+  <p lang="en">The slide writes \(\eta = w_{turbine}/q_{boiler}\). The correct form uses <strong>net work</strong>, \(\eta = (w_{turb} - w_{pump})/q_{in}\). Pump work is usually tiny (about 1% of turbine work), so the difference is small, but by definition it must be subtracted.</p>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="rankine-ex"><span lang="th">6. ตัวอย่าง: วัฏจักรแรงคินอุดมคติ</span><span lang="en">6. Example: an ideal Rankine cycle</span></h2>
+<section class="example">
+  <header><span class="label"><span lang="th">ตัวอย่าง 5.2</span><span lang="en">Example 5.2</span></span></header>
+  <div class="body">
+    <p class="small muted" lang="th">(ตัวอย่างเพิ่มเติม — สไลด์อธิบายวัฏจักรแต่ไม่มีโจทย์ตัวเลข)</p>
+    <p class="small muted" lang="en">(Added example — the slides describe the cycle but have no numeric problem.)</p>
+    <p lang="th">โรงไฟฟ้าไอน้ำทำงานตามวัฏจักรแรงคินอุดมคติ ไอน้ำเข้ากังหันที่ 3 MPa, 350 °C และควบแน่นที่ 75 kPa จงหาประสิทธิภาพเชิงความร้อน</p>
+    <p lang="en">A steam power plant runs on the ideal Rankine cycle. Steam enters the turbine at 3 MPa and 350 °C and is condensed at 75 kPa. Find the thermal efficiency.</p>
+    <ol class="steps">
+      <li><span lang="th"><strong>จุด 1</strong> ของเหลวอิ่มตัวที่ 75 kPa (A-5): \(h_1 = 384.44\) kJ/kg, \(v_1 = 0.001037\) m³/kg</span><span lang="en"><strong>State 1</strong>, saturated liquid at 75 kPa (A-5): \(h_1 = 384.44\) kJ/kg, \(v_1 = 0.001037\) m³/kg.</span></li>
+      <li><span lang="th"><strong>ปั๊ม:</strong></span><span lang="en"><strong>Pump:</strong></span>
+        <div class="math">\[ w_{pump} = v_1(P_2 - P_1) = 0.001037(3000 - 75) = 3.03\ \text{kJ/kg},\qquad h_2 = 384.44 + 3.03 = 387.47 \]</div></li>
+      <li><span lang="th"><strong>จุด 3</strong> A-6 ที่ 3 MPa, 350 °C: \(h_3 = 3116.1\) kJ/kg, \(s_3 = 6.7450\) kJ/kg·K</span><span lang="en"><strong>State 3</strong>, A-6 at 3 MPa, 350 °C: \(h_3 = 3116.1\) kJ/kg, \(s_3 = 6.7450\) kJ/kg·K.</span></li>
+      <li><span lang="th"><strong>จุด 4</strong> \(s_4 = s_3\) ที่ 75 kPa (\(s_f = 1.2132,\ s_{fg} = 6.2426,\ h_{fg} = 2278.0\)):</span><span lang="en"><strong>State 4</strong>, \(s_4 = s_3\) at 75 kPa (\(s_f = 1.2132,\ s_{fg} = 6.2426,\ h_{fg} = 2278.0\)):</span>
+        <div class="math">\[ x_4 = \frac{6.7450 - 1.2132}{6.2426} = 0.886,\qquad h_4 = 384.44 + 0.886(2278.0) = 2403.0\ \text{kJ/kg} \]</div></li>
+      <li><span lang="th"><strong>พลังงาน:</strong></span><span lang="en"><strong>Energies:</strong></span>
+        <div class="math">\[ q_{in} = h_3 - h_2 = 2728.6,\quad w_{turb} = h_3 - h_4 = 713.1,\quad w_{net} = 713.1 - 3.03 = 710.1\ \ \text{kJ/kg} \]</div></li>
+    </ol>
+    <div class="answer"><span class="label"><span lang="th">คำตอบ</span><span lang="en">Answer</span></span>\(\eta = \dfrac{710.1}{2728.6} = 26.0\%\)</div>
+    <p class="small" lang="th">เทียบกับคาร์โนต์ระหว่าง 350 °C กับ 91.8 °C: \(1 - 365/623 = 41.4\%\) — แรงคินต่ำกว่าเพราะรับความร้อนส่วนใหญ่ที่อุณหภูมิต่ำกว่า 350 °C</p>
+    <p class="small" lang="en">Compare a Carnot cycle between 350 °C and 91.8 °C: \(1 - 365/623 = 41.4\%\). Rankine is lower because much of its heat is added below 350 °C.</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<h2 id="actual"><span lang="th">7. วัฏจักรจริงและกังหันหลายขั้น</span><span lang="en">7. Actual cycles &amp; multi-stage turbines</span></h2>
+<p lang="th">ในวัฏจักรจริง ปั๊มและกังหันมีแรงเสียดทาน เอนโทรปีจึงเพิ่มขึ้น (เส้น 1→2 และ 3→4 เอียงไปทางขวาแทนที่จะเป็นแนวตั้ง) และมีความดันตกในหม้อไอน้ำและท่อ ทำให้งานกังหันลดลงและงานปั๊มเพิ่มขึ้น</p>
+<p lang="en">In a real cycle, friction in the pump and turbine raises entropy (lines 1→2 and 3→4 lean to the right instead of being vertical), and there are pressure drops in the boiler and piping. Turbine work falls and pump work rises.</p>
+<p lang="th"><strong>กังหัน 2 ขั้น / หลายขั้น:</strong> แบ่งการขยายตัวเป็นช่วง ๆ ที่ความดัน \(P_1 &gt; P_2 &gt; \dots &gt; P_B\) แล้วนำไอกลับไปให้ความร้อนซ้ำ (reheat) ระหว่างขั้น ช่วยให้ไอที่ออกจากกังหันขั้นสุดท้ายแห้งขึ้น (คุณภาพไอสูงขึ้น) และเพิ่มงานรวม</p>
+<p lang="en"><strong>Two-stage and multi-stage turbines:</strong> the expansion is split at pressures \(P_1 &gt; P_2 &gt; \dots &gt; P_B\) and the steam is reheated between stages. The steam leaving the last stage is drier (higher quality), and the total work increases.</p>
+
+<!-- ============================================================ -->
+<h2 id="exercises"><span lang="th">แบบฝึกหัด</span><span lang="en">Exercises</span></h2>
+<div class="exercises">
+  <div class="exercise"><div class="q"><span class="n">1.</span><div class="qbody">
+    <p lang="th">เครื่องจักรคาร์โนต์ให้งาน 40 kW และทิ้งความร้อน 60 kW ที่ 27 °C จงหาประสิทธิภาพและอุณหภูมิแหล่งร้อน</p>
+    <p lang="en">A Carnot engine delivers 40 kW and rejects 60 kW at 27 °C. Find its efficiency and the source temperature.</p>
+    <details class="solution"><summary><span lang="th">ดูเฉลย</span><span lang="en">Show solution</span></summary><div class="sol-body">
+      <div class="math">\[ \eta = \frac{40}{100} = 0.4 = 1 - \frac{300.15}{T_H} \Rightarrow T_H = 500.3\ \text{K} \approx 227\,{}^\circ\text{C} \]</div>
+    </div></details>
+  </div></div></div>
+
+  <div class="exercise"><div class="q"><span class="n">2.</span><div class="qbody">
+    <p lang="th">ในวัฏจักรแรงคิน กังหันให้งาน 900 kJ/kg ปั๊มใช้ 10 kJ/kg และหม้อไอน้ำรับความร้อน 2800 kJ/kg จงหาประสิทธิภาพและความร้อนที่ทิ้งที่คอนเดนเซอร์</p>
+    <p lang="en">In a Rankine cycle the turbine produces 900 kJ/kg, the pump uses 10 kJ/kg, and the boiler adds 2800 kJ/kg. Find the efficiency and the heat rejected in the condenser.</p>
+    <details class="solution"><summary><span lang="th">ดูเฉลย</span><span lang="en">Show solution</span></summary><div class="sol-body">
+      <div class="math">\[ w_{net} = 890,\quad \eta = \frac{890}{2800} = 31.8\%,\quad q_{out} = 2800 - 890 = 1910\ \text{kJ/kg} \]</div>
+    </div></details>
+  </div></div></div>
+
+  <div class="exercise"><div class="q"><span class="n">3.</span><div class="qbody">
+    <p lang="th">ในตัวอย่าง 5.2 ถ้าลดความดันคอนเดนเซอร์ลง ประสิทธิภาพจะเพิ่มหรือลด เพราะอะไร</p>
+    <p lang="en">In Example 5.2, if the condenser pressure is lowered, does the efficiency rise or fall? Why?</p>
+    <details class="solution"><summary><span lang="th">ดูเฉลย</span><span lang="en">Show solution</span></summary><div class="sol-body">
+      <p lang="th">เพิ่มขึ้น — ความดันต่ำลงทำให้อุณหภูมิที่คายความร้อน \(T_L\) ต่ำลง (เหมือนคาร์โนต์ \(1 - T_L/T_H\)) แต่ข้อเสียคือคุณภาพไอที่ออกจากกังหันลดลง (ไอเปียกขึ้น)</p>
+      <p lang="en">It rises — a lower pressure lowers the heat-rejection temperature \(T_L\) (as in Carnot, \(1 - T_L/T_H\)). The drawback is lower quality (wetter steam) at the turbine exit.</p>
+    </div></details>
+  </div></div></div>
+</div>
+
+<nav class="pager" id="pager" aria-label="Chapter navigation"></nav>
+
+  </div></main>
+</div>
+</body>
+</html>
