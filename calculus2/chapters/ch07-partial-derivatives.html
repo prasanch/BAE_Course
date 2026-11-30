@@ -12,6 +12,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <link rel="stylesheet" href="../../style.css">
 <script src="../../js/main.js"></script>
+<script defer src="../../js/cal2-widgets.js"></script>
 <script src="../../js/analytics.js"></script>
 </head>
 <body>
@@ -30,48 +31,109 @@
   <main class="content"><div class="inner">
 
 <header class="chapter-head">
-  <div class="kicker"><span><span lang="th">บทที่ 7</span><span lang="en">Chapter 7</span></span><span class="chip"><span lang="th">สัปดาห์ที่ 7</span><span lang="en">Week 7</span></span><span class="chip">§13.1–13.3</span><span class="draft-badge"><span lang="th">เร็ว ๆ นี้</span><span lang="en">Soon</span></span></div>
+  <div class="kicker"><span><span lang="th">บทที่ 7</span><span lang="en">Chapter 7</span></span><span class="chip"><span lang="th">สัปดาห์ที่ 7</span><span lang="en">Week 7</span></span><span class="chip">§13.1–13.3</span></div>
   <h1><span lang="th">ฟังก์ชันหลายตัวแปร ลิมิต และอนุพันธ์ย่อย</span><span lang="en">Functions of Several Variables &amp; Partial Derivatives</span></h1>
-  <a class="source-link" href="../../Rawdata/Calculus2/Rawdata/cal2_lecture07_13.1%2C13.2%2C13.3.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span lang="th">เอกสารประกอบการสอนต้นฉบับ (PDF)</span><span lang="en">Original lecture notes (PDF)</span></a>
+<p class="lead" lang="th">ฟังก์ชันที่ขึ้นกับหลายตัวแปร เช่น ผลผลิตที่ขึ้นกับอุณหภูมิและปริมาณฝน เริ่มจากโดเมนและเส้นระดับ ต่อด้วยลิมิตซึ่งต้องเข้าใกล้ได้ทุกทิศทาง แล้วหาอนุพันธ์ย่อย</p>
+<p class="lead" lang="en">Functions of several variables, such as crop yield depending on temperature and rainfall. We start with domains and level curves, move to limits (which must agree from every direction), then take partial derivatives.</p>
+<a class="source-link" href="../../Rawdata/Calculus2/Rawdata/cal2_lecture07_13.1%2C13.2%2C13.3.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg><span lang="th">เอกสารประกอบการสอนต้นฉบับ (PDF)</span><span lang="en">Original lecture notes (PDF)</span></a>
 </header>
 
-<!--
-  ======================= CHAPTER TEMPLATE =======================
-  This page is a template. When the notes are ready:
-    1. Replace the "template-box" section below with the content.
-    2. In js/main.js, remove `draft: true` from this chapter.
-  Building blocks (copy as needed; see linear-algebra/chapters/ for full examples):
+<nav class="toc" aria-label="On this page"><span class="label"><span lang="th">ในบทนี้</span><span lang="en">In this chapter</span></span><ol><li><a href="#fn"><span lang="th">ฟังก์ชันหลายตัวแปร</span><span lang="en">Functions of several variables</span></a></li><li><a href="#level"><span lang="th">กราฟ เส้นระดับ และพื้นผิวระดับ</span><span lang="en">Graphs, level curves, level surfaces</span></a></li><li><a href="#lim"><span lang="th">ลิมิตและความต่อเนื่อง</span><span lang="en">Limits and continuity</span></a></li><li><a href="#partial"><span lang="th">อนุพันธ์ย่อย</span><span lang="en">Partial derivatives</span></a></li><li><a href="#second"><span lang="th">อนุพันธ์อันดับสูงและการหาอนุพันธ์ได้</span><span lang="en">Higher order and differentiability</span></a></li><li><a href="#quiz"><span lang="th">ทดสอบตัวเอง</span><span lang="en">Quick quiz</span></a></li><li><a href="#exercises"><span lang="th">แบบฝึกหัดพร้อมเฉลย</span><span lang="en">Exercises with solutions</span></a></li></ol></nav>
 
-  <h2 id="topic"><span lang="th">1. หัวข้อ</span><span lang="en">1. Topic</span></h2>
-  <p lang="th">…</p><p lang="en">…</p>
+<h2 id="fn"><span lang="th">1. ฟังก์ชันหลายตัวแปร</span><span lang="en">1. Functions of several variables</span></h2>
+<div class="box def"><span class="label"><span lang="th">นิยาม</span><span lang="en">Definition</span></span><p lang="th">\(w=f(x_1,\dots,x_n)\) กำหนดจำนวนจริงหนึ่งค่าให้แต่ละจุดในโดเมน \(D\) เซตของค่าที่ได้คือเรนจ์ ถ้าไม่ระบุ โดเมนคือทุกจุดที่สูตรให้จำนวนจริง</p>
+<p lang="en">\(w=f(x_1,\dots,x_n)\) assigns one real number to each point of a domain \(D\); the set of values is the range. If unspecified, the domain is every point where the formula gives a real number.</p></div>
+<div class="table-wrap"><table><thead><tr><th><span lang="th">ฟังก์ชัน</span><span lang="en">Function</span></th><th><span lang="th">โดเมน</span><span lang="en">Domain</span></th><th><span lang="th">เรนจ์</span><span lang="en">Range</span></th></tr></thead><tbody><tr><td>\(z=\sqrt{y-x^2}\)</td><td>\(y\ge x^2\)</td><td>\([0,\infty)\)</td></tr><tr><td>\(z=\frac{1}{xy}\)</td><td>\(xy\ne0\)</td><td>\((-\infty,0)\cup(0,\infty)\)</td></tr><tr><td>\(z=\sin xy\)</td><td><span lang="th">ทั้งระนาบ</span><span lang="en">entire plane</span></td><td>\([-1,1]\)</td></tr><tr><td>\(w=xy\ln z\)</td><td>\(z&gt;0\)</td><td>\((-\infty,\infty)\)</td></tr></tbody></table></div>
+<p lang="th"><strong>จุดภายใน (interior)</strong> มีแผ่นกลมรอบจุดอยู่ในเซตทั้งหมด <strong>จุดขอบ (boundary)</strong> แผ่นกลมทุกแผ่นมีทั้งจุดในและนอกเซต เซต <strong>เปิด</strong> มีแต่จุดภายใน เซต <strong>ปิด</strong> รวมขอบทั้งหมด และ <strong>มีขอบเขต</strong> เมื่ออยู่ในแผ่นกลมรัศมีจำกัด</p>
+<p lang="en">An <strong>interior</strong> point has a disk around it inside the set; every disk about a <strong>boundary</strong> point meets both inside and outside. <strong>Open</strong>: only interior points. <strong>Closed</strong>: contains its whole boundary. <strong>Bounded</strong>: fits inside a finite disk.</p>
 
-  <div class="box def"><span class="label"><span lang="th">นิยาม</span><span lang="en">Definition</span></span>
-    <div class="math">\[ … \]</div></div>              (also: box key / box tip / box warn)
+<h2 id="level"><span lang="th">2. กราฟ เส้นระดับ และพื้นผิวระดับ</span><span lang="en">2. Graphs, level curves, level surfaces</span></h2>
+<div class="box def"><span class="label"><span lang="th">นิยาม</span><span lang="en">Definition</span></span><p lang="th"><strong>เส้นระดับ</strong>: \(f(x,y)=c\) ในโดเมน · <strong>กราฟ</strong>: พื้นผิว \(z=f(x,y)\) · <strong>พื้นผิวระดับ</strong>: \(f(x,y,z)=c\)</p>
+<p lang="en"><strong>Level curve</strong>: \(f(x,y)=c\) in the domain. <strong>Graph</strong>: the surface \(z=f(x,y)\). <strong>Level surface</strong>: \(f(x,y,z)=c\).</p></div>
+<section class="example"><header><span class="label"><span lang="th">ตัวอย่าง 7.1</span><span lang="en">Example 7.1</span></span><span class="title"><span lang="th">พาราโบลอยด์</span><span lang="en">A paraboloid</span></span></header><div class="body"><p lang="th">\(f(x,y)=100-x^2-y^2\): เส้นระดับ \(f=0,51,75\) คือวงกลมรัศมี \(10,7,5\) ส่วน \(f=100\) คือจุดกำเนิด</p>
+<p lang="en">\(f(x,y)=100-x^2-y^2\): the level curves \(f=0,51,75\) are circles of radius \(10,7,5\); \(f=100\) is the origin alone.</p></div></section>
+<section class="example"><header><span class="label"><span lang="th">ตัวอย่าง 7.2</span><span lang="en">Example 7.2</span></span><span class="title"><span lang="th">พื้นผิวระดับ</span><span lang="en">Level surfaces</span></span></header><div class="body"><p lang="th">\(f=\sqrt{x^2+y^2+z^2}=c\) คือทรงกลมรัศมี \(c\) ยิ่งห่างจุดกำเนิด ค่ายิ่งมาก</p>
+<p lang="en">\(f=\sqrt{x^2+y^2+z^2}=c\) is a sphere of radius \(c\); values grow away from the origin.</p></div></section>
+<section class="widget" data-cal2="surf" data-set="graph"><header><span class="label"><span lang="th">ทดลอง</span><span lang="en">Interactive</span></span><span class="title"><span lang="th">พื้นผิว \(z=f(x,y)\) (ลากเพื่อหมุน)</span><span lang="en">Surfaces \(z=f(x,y)\) (drag to rotate)</span></span></header><div class="w-body"></div></section>
 
-  <section class="example">
-    <header><span class="label"><span lang="th">ตัวอย่าง 1.1</span><span lang="en">Example 1.1</span></span><span class="title">…</span></header>
-    <div class="body"> … <div class="answer"><span class="label">Answer</span> … </div></div>
-  </section>
+<h2 id="lim"><span lang="th">3. ลิมิตและความต่อเนื่อง</span><span lang="en">3. Limits and continuity</span></h2>
+<div class="box def"><span class="label"><span lang="th">นิยาม</span><span lang="en">Definition</span></span><p lang="th">\(\displaystyle\lim_{(x,y)\to(x_0,y_0)}f=L\) เมื่อทุก \(\epsilon&gt;0\) มี \(\delta&gt;0\) ที่ \(|f(x,y)-L|&lt;\epsilon\) เมื่อ \(0&lt;\sqrt{(x-x_0)^2+(y-y_0)^2}&lt;\delta\)</p>
+<p lang="en">\(\displaystyle\lim_{(x,y)\to(x_0,y_0)}f=L\) if for every \(\epsilon&gt;0\) there is \(\delta&gt;0\) with \(|f(x,y)-L|&lt;\epsilon\) whenever \(0&lt;\sqrt{(x-x_0)^2+(y-y_0)^2}&lt;\delta\).</p></div>
+<div class="box key"><span class="label"><span lang="th">ทดสอบสองเส้นทาง</span><span lang="en">Two-path test</span></span><p lang="th">ถ้าเข้าใกล้จุดตามสองเส้นทางแล้วได้ลิมิตต่างกัน ลิมิต <strong>ไม่มี</strong></p>
+<p lang="en">If two paths to the point give different limits, the limit <strong>does not exist</strong>.</p></div>
+<section class="example"><header><span class="label"><span lang="th">ตัวอย่าง 7.3</span><span lang="en">Example 7.3</span></span><span class="title"><span lang="th">แทนค่าและจัดรูป</span><span lang="en">Substitution and algebra</span></span></header><div class="body"><div class="math">\[ \lim_{(x,y)\to(0,1)}\frac{x-xy+3}{x^2y+5xy-y^3}=\frac{3}{-1}=-3 \]</div>
+<div class="math">\[ \lim_{(x,y)\to(0,0)}\frac{x^2-xy}{\sqrt x-\sqrt y}=\lim\frac{x(x-y)(\sqrt x+\sqrt y)}{x-y}=\lim x(\sqrt x+\sqrt y)=0 \]</div></div></section>
+<section class="example"><header><span class="label"><span lang="th">ตัวอย่าง 7.4</span><span lang="en">Example 7.4</span></span><span class="title"><span lang="th">บีบค่า</span><span lang="en">Squeezing</span></span></header><div class="body"><p lang="th">\(\displaystyle\lim_{(x,y)\to(0,0)}\frac{4xy^2}{x^2+y^2}=0\) เพราะ \(y^2\le x^2+y^2\) จึงมี</p>
+<p lang="en">\(\displaystyle\lim_{(x,y)\to(0,0)}\frac{4xy^2}{x^2+y^2}=0\), because \(y^2\le x^2+y^2\) gives</p>
+<div class="math">\[ \left|\frac{4xy^2}{x^2+y^2}\right|\le4|x|\to0 \]</div></div></section>
+<section class="example"><header><span class="label"><span lang="th">ตัวอย่าง 7.5</span><span lang="en">Example 7.5</span></span><span class="title"><span lang="th">ลิมิตไม่มี</span><span lang="en">No limit</span></span></header><div class="body"><p lang="th">\(\displaystyle\frac{2xy}{x^2+y^2}\) ตาม \(y=mx\) ได้ \(\frac{2m}{1+m^2}\) ซึ่งขึ้นกับ \(m\) และ \(\displaystyle\frac{2x^2y}{x^4+y^2}\) ได้ 0 ตามเส้นตรงทุกเส้น แต่ตาม \(y=kx^2\) ได้ \(\frac{2k}{1+k^2}\) จึงไม่มีลิมิตทั้งคู่</p>
+<p lang="en">\(\displaystyle\frac{2xy}{x^2+y^2}\) along \(y=mx\) gives \(\frac{2m}{1+m^2}\), which depends on \(m\). \(\displaystyle\frac{2x^2y}{x^4+y^2}\) gives 0 along every line but \(\frac{2k}{1+k^2}\) along \(y=kx^2\). Neither has a limit at the origin.</p></div></section>
+<div class="box warn"><span class="label"><span lang="th">ระวัง</span><span lang="en">Watch out</span></span><p lang="th">ได้ลิมิตเท่ากันตาม <strong>เส้นตรงทุกเส้น</strong> ยังสรุปไม่ได้ว่าลิมิตมีจริง</p>
+<p lang="en">Equal limits along <strong>every straight line</strong> still do not prove the limit exists.</p></div>
+<p lang="th">\(f\) <strong>ต่อเนื่อง</strong> ที่จุดเมื่อ (1) นิยามที่จุดนั้น (2) มีลิมิต (3) ลิมิตเท่ากับค่าฟังก์ชัน</p>
+<p lang="en">\(f\) is <strong>continuous</strong> at a point if (1) it is defined there, (2) the limit exists, (3) they are equal.</p>
 
-  <div class="exercise"><div class="q"><span class="n">1.</span><div class="qbody">
-    <p>…question…</p>
-    <details class="solution"><summary><span lang="th">ดูเฉลย</span><span lang="en">Show solution</span></summary><div class="sol-body">…</div></details>
-  </div></div></div>
+<h2 id="partial"><span lang="th">4. อนุพันธ์ย่อย</span><span lang="en">4. Partial derivatives</span></h2>
+<div class="box def"><span class="label"><span lang="th">นิยาม</span><span lang="en">Definition</span></span><div class="math">\[ \left.\frac{\partial f}{\partial x}\right|_{(x_0,y_0)}=\lim_{h\to0}\frac{f(x_0+h,y_0)-f(x_0,y_0)}{h},\qquad\left.\frac{\partial f}{\partial y}\right|_{(x_0,y_0)}=\lim_{h\to0}\frac{f(x_0,y_0+h)-f(x_0,y_0)}{h} \]</div>
+<p lang="th">\(f_x\) คือความชันของเส้นตัดในระนาบ \(y=y_0\) — วิธีหา: <strong>ตรึงตัวแปรอื่นเป็นค่าคงที่</strong></p>
+<p lang="en">\(f_x\) is the slope of the slice in the plane \(y=y_0\). To compute it, <strong>hold the other variables constant</strong>.</p></div>
+<section class="example"><header><span class="label"><span lang="th">ตัวอย่าง 7.6</span><span lang="en">Example 7.6</span></span><span class="title"><span lang="th">หาอนุพันธ์ย่อย</span><span lang="en">Computing partials</span></span></header><div class="body"><p lang="th">\(f=x^2+3xy+y-1\): \(f_x=2x+3y,\ f_y=3x+1\) ที่ \((4,-5)\) ได้ \(-7\) และ \(13\)</p>
+<p lang="en">\(f=x^2+3xy+y-1\): \(f_x=2x+3y,\ f_y=3x+1\); at \((4,-5)\): \(-7\) and \(13\).</p>
+<div class="math">\[ f=y\sin xy\Rightarrow f_y=xy\cos xy+\sin xy;\qquad f=\frac{2y}{y+\cos x}\Rightarrow f_x=\frac{2y\sin x}{(y+\cos x)^2},\ f_y=\frac{2\cos x}{(y+\cos x)^2} \]</div></div></section>
+<section class="example"><header><span class="label"><span lang="th">ตัวอย่าง 7.7</span><span lang="en">Example 7.7</span></span><span class="title"><span lang="th">อนุพันธ์โดยปริยาย</span><span lang="en">Implicit</span></span></header><div class="body"><p lang="th">\(yz-\ln z=x+y\) หา \(\partial z/\partial x\) (ให้ \(y\) คงที่):</p>
+<p lang="en">For \(yz-\ln z=x+y\), hold \(y\) constant:</p>
+<div class="math">\[ y\,\frac{\partial z}{\partial x}-\frac1z\frac{\partial z}{\partial x}=1\ \Rightarrow\ \frac{\partial z}{\partial x}=\frac{z}{yz-1} \]</div></div></section>
+<div class="box warn"><span class="label"><span lang="th">ระวัง</span><span lang="en">Watch out</span></span><p lang="th">มีอนุพันธ์ย่อยทั้งสองตัว <strong>ไม่ได้แปลว่าต่อเนื่อง</strong> เช่น \(f=0\) เมื่อ \(xy\ne0\) และ \(f=1\) เมื่อ \(xy=0\) มี \(f_x=f_y=0\) ที่จุดกำเนิด แต่ไม่ต่อเนื่อง</p>
+<p lang="en">Having both partials does <strong>not</strong> imply continuity: \(f=0\) if \(xy\ne0\), \(f=1\) if \(xy=0\) has \(f_x=f_y=0\) at the origin but is discontinuous there.</p></div>
 
-  Inline math: \( … \)   Display math: \[ … \]
-  ================================================================
--->
-<section class="template-box">
-  <h2><span lang="th">กำลังเรียบเรียงเนื้อหา</span><span lang="en">Notes in preparation</span></h2>
-  <p lang="th">เนื้อหาของบทนี้ (สรุป ตัวอย่างทีละขั้น และแบบฝึกหัดพร้อมเฉลย) กำลังเรียบเรียง ระหว่างนี้ดูเอกสารประกอบการสอนต้นฉบับได้จากลิงก์ด้านบน</p>
-  <p lang="en">The notes for this chapter (summary, step-by-step examples and exercises with solutions) are being prepared. In the meantime, use the original lecture notes linked above.</p>
-    <h3><span lang="th">หัวข้อในบทนี้</span><span lang="en">Topics in this chapter</span></h3>
-    <ul>
-      <li><strong>13.1</strong> <span lang="th">ฟังก์ชันหลายตัวแปร</span><span lang="en">Functions of several variables</span></li>
-      <li><strong>13.2</strong> <span lang="th">ลิมิตและความต่อเนื่องในมิติที่สูงขึ้น</span><span lang="en">Limits and continuity in higher dimensions</span></li>
-      <li><strong>13.3</strong> <span lang="th">อนุพันธ์ย่อย</span><span lang="en">Partial derivatives</span></li>
-    </ul>
-</section>
+<h2 id="second"><span lang="th">5. อนุพันธ์อันดับสูงและการหาอนุพันธ์ได้</span><span lang="en">5. Higher order and differentiability</span></h2>
+<div class="box key"><span class="label"><span lang="th">ทฤษฎีบทอนุพันธ์ผสม</span><span lang="en">Mixed derivative theorem</span></span><p lang="th">ถ้า \(f,f_x,f_y,f_{xy},f_{yx}\) ต่อเนื่องใกล้จุด แล้ว \(f_{xy}=f_{yx}\) โดย \(f_{xy}=\frac{\partial}{\partial y}\!\left(\frac{\partial f}{\partial x}\right)=\frac{\partial^2f}{\partial y\,\partial x}\) (หา \(x\) ก่อน)</p>
+<p lang="en">If \(f,f_x,f_y,f_{xy},f_{yx}\) are continuous near the point, then \(f_{xy}=f_{yx}\), where \(f_{xy}=\frac{\partial}{\partial y}\!\left(\frac{\partial f}{\partial x}\right)=\frac{\partial^2f}{\partial y\,\partial x}\) (\(x\) first).</p></div>
+<section class="example"><header><span class="label"><span lang="th">ตัวอย่าง 7.8</span><span lang="en">Example 7.8</span></span><span class="title"><span lang="th">อันดับสอง</span><span lang="en">Second order</span></span></header><div class="body"><p lang="th">\(f=x\cos y+ye^x\):</p>
+<p lang="en">\(f=x\cos y+ye^x\):</p>
+<div class="math">\[ f_{xx}=ye^x,\quad f_{yy}=-x\cos y,\quad f_{xy}=f_{yx}=-\sin y+e^x \]</div>
+<p lang="th">\(w=xy+\frac{e^y}{y^2+1}\): เลือกหา \(x\) ก่อน ได้ \(w_x=y\) แล้ว \(w_{xy}=1\) ทันที</p>
+<p lang="en">\(w=xy+\frac{e^y}{y^2+1}\): differentiate in \(x\) first; \(w_x=y\) and \(w_{xy}=1\) at once.</p></div></section>
+<div class="box def"><span class="label"><span lang="th">หาอนุพันธ์ได้</span><span lang="en">Differentiable</span></span><div class="math">\[ \Delta z=f_x\,\Delta x+f_y\,\Delta y+\epsilon_1\Delta x+\epsilon_2\Delta y,\qquad\epsilon_1,\epsilon_2\to0 \]</div>
+<p lang="th">ถ้า \(f_x,f_y\) <strong>ต่อเนื่อง</strong> ในบริเวณเปิด \(f\) หาอนุพันธ์ได้ และถ้าหาอนุพันธ์ได้ \(f\) ต่อเนื่อง</p>
+<p lang="en">If \(f_x,f_y\) are <strong>continuous</strong> on an open region, \(f\) is differentiable there, and differentiable implies continuous.</p></div>
+
+<h2 id="quiz"><span lang="th">ทดสอบตัวเอง</span><span lang="en">Quick quiz</span></h2><p class="small muted" lang="th">เลือกคำตอบเพื่อตรวจได้ทันที</p>
+<p class="small muted" lang="en">Pick an answer to check it straight away.</p><div class="quiz" data-quiz><fieldset class="quiz-q"><legend><span class="n">1.</span> <span lang="th">โดเมนของ \(\ln(x^2+y^2-1)\) คือ</span><span lang="en">The domain of \(\ln(x^2+y^2-1)\) is</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0"><span lang="th">ในวงกลมหนึ่งหน่วย</span><span lang="en">inside the unit circle</span></button><button type="button" class="quiz-op" data-ok="0"><span lang="th">บนวงกลม</span><span lang="en">on the circle</span></button><button type="button" class="quiz-op" data-ok="1"><span lang="th">นอกวงกลมหนึ่งหน่วย</span><span lang="en">outside the unit circle</span></button><button type="button" class="quiz-op" data-ok="0"><span lang="th">ทั้งระนาบ</span><span lang="en">the whole plane</span></button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden>\(x^2+y^2&gt;1\)</div></fieldset><fieldset class="quiz-q"><legend><span class="n">2.</span> <span lang="th">\(\frac{\partial}{\partial x}(x^2y^3)\) คือ</span><span lang="en">\(\frac{\partial}{\partial x}(x^2y^3)=\)</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0">\(3x^2y^2\)</button><button type="button" class="quiz-op" data-ok="0">\(2xy^3+3x^2y^2\)</button><button type="button" class="quiz-op" data-ok="1">\(2xy^3\)</button><button type="button" class="quiz-op" data-ok="0">\(6xy^2\)</button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden><span lang="th">\(y\) คงที่</span><span lang="en">\(y\) is held constant.</span></div></fieldset><fieldset class="quiz-q"><legend><span class="n">3.</span> <span lang="th">เส้นระดับของ \(f=x^2+4y^2\) คือ</span><span lang="en">The level curves of \(f=x^2+4y^2\) are</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0"><span lang="th">วงกลม</span><span lang="en">circles</span></button><button type="button" class="quiz-op" data-ok="1"><span lang="th">วงรี</span><span lang="en">ellipses</span></button><button type="button" class="quiz-op" data-ok="0"><span lang="th">พาราโบลา</span><span lang="en">parabolas</span></button><button type="button" class="quiz-op" data-ok="0"><span lang="th">เส้นตรง</span><span lang="en">lines</span></button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden>\(x^2+4y^2=c\)</div></fieldset><fieldset class="quiz-q"><legend><span class="n">4.</span> <span lang="th">ทดสอบสองเส้นทางใช้สรุปว่า</span><span lang="en">The two-path test can show that a limit</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0"><span lang="th">เท่ากับค่าฟังก์ชัน</span><span lang="en">equals the function value</span></button><button type="button" class="quiz-op" data-ok="1"><span lang="th">ไม่มี</span><span lang="en">does not exist</span></button><button type="button" class="quiz-op" data-ok="0"><span lang="th">เท่ากับ 0</span><span lang="en">equals 0</span></button><button type="button" class="quiz-op" data-ok="0"><span lang="th">มี</span><span lang="en">exists</span></button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden><span lang="th">ใช้ปฏิเสธเท่านั้น</span><span lang="en">It can only disprove.</span></div></fieldset><p class="quiz-score" aria-live="polite"></p></div>
+
+<h2 id="exercises"><span lang="th">แบบฝึกหัดพร้อมเฉลย</span><span lang="en">Exercises with solutions</span></h2><p class="small muted" lang="th">ลองทำเองก่อน แล้วกด “ดูเฉลย” เพื่อดูวิธีทำทีละขั้น</p>
+<p class="small muted" lang="en">Try each problem first, then open “Show solution” for the worked steps.</p><div class="exercises">
+<div class="exercise"><div class="q"><span class="n">1.</span><div class="qbody"><p lang="th">จงหาโดเมนและเรนจ์ของ \(f=\sqrt{9-x^2-y^2}\) โดเมนเปิดหรือปิด มีขอบเขตหรือไม่</p>
+<p lang="en">Find the domain and range of \(f=\sqrt{9-x^2-y^2}\). Is the domain open or closed? Bounded?</p>
+<details class="solution"><summary><span lang="th">ดูเฉลย</span><span lang="en">Show solution</span></summary><div class="sol-body"><div class="answer"><span class="label"><span lang="th">คำตอบ</span><span lang="en">Answer</span></span><span lang="th">แผ่นกลม \(x^2+y^2\le9\) (ปิด มีขอบเขต) เรนจ์ \([0,3]\)</span><span lang="en">The disk \(x^2+y^2\le9\) (closed, bounded); range \([0,3]\)</span></div></div></details></div></div></div>
+<div class="exercise"><div class="q"><span class="n">2.</span><div class="qbody"><p lang="th">จงหาเส้นระดับของ \(f=y-x^2\) ที่ผ่าน \((1,3)\)</p>
+<p lang="en">Find the level curve of \(f=y-x^2\) through \((1,3)\).</p>
+<details class="solution"><summary><span lang="th">ดูเฉลย</span><span lang="en">Show solution</span></summary><div class="sol-body"><div class="answer"><span class="label"><span lang="th">คำตอบ</span><span lang="en">Answer</span></span>\(c=2\): \(y=x^2+2\)</div></div></details></div></div></div>
+<div class="exercise"><div class="q"><span class="n">3.</span><div class="qbody"><p lang="th">จงหา \(\displaystyle\lim_{(x,y)\to(2,2)}\frac{x^2-y^2}{x-y}\)</p>
+<p lang="en">Find \(\displaystyle\lim_{(x,y)\to(2,2)}\frac{x^2-y^2}{x-y}\).</p>
+<details class="solution"><summary><span lang="th">ดูเฉลย</span><span lang="en">Show solution</span></summary><div class="sol-body"><div class="math">\[ \lim(x+y)=4 \]</div></div></details></div></div></div>
+<div class="exercise"><div class="q"><span class="n">4.</span><div class="qbody"><p lang="th">จงแสดงว่า \(\displaystyle\lim_{(x,y)\to(0,0)}\frac{x^2-y^2}{x^2+y^2}\) ไม่มี</p>
+<p lang="en">Show that \(\displaystyle\lim_{(x,y)\to(0,0)}\frac{x^2-y^2}{x^2+y^2}\) does not exist.</p>
+<details class="solution"><summary><span lang="th">ดูเฉลย</span><span lang="en">Show solution</span></summary><div class="sol-body"><p lang="th">ตามแกน \(x\) ได้ 1 ตามแกน \(y\) ได้ −1 จึงไม่มี</p>
+<p lang="en">Along the \(x\)-axis it is 1, along the \(y\)-axis −1.</p></div></details></div></div></div>
+<div class="exercise"><div class="q"><span class="n">5.</span><div class="qbody"><p lang="th">จงหา \(\displaystyle\lim_{(x,y)\to(0,0)}\frac{x^3+y^3}{x^2+y^2}\)</p>
+<p lang="en">Find \(\displaystyle\lim_{(x,y)\to(0,0)}\frac{x^3+y^3}{x^2+y^2}\).</p>
+<details class="solution"><summary><span lang="th">ดูเฉลย</span><span lang="en">Show solution</span></summary><div class="sol-body"><p lang="th">ใช้ \(x=r\cos\theta,\ y=r\sin\theta\):</p>
+<p lang="en">Use \(x=r\cos\theta,\ y=r\sin\theta\):</p>
+<div class="math">\[ |r(\cos^3\theta+\sin^3\theta)|\le2r\to0 \]</div></div></details></div></div></div>
+<div class="exercise"><div class="q"><span class="n">6.</span><div class="qbody"><p lang="th">จงหา \(f_x,f_y\) ของ \(f=e^{xy}\ln y\)</p>
+<p lang="en">Find \(f_x,f_y\) for \(f=e^{xy}\ln y\).</p>
+<details class="solution"><summary><span lang="th">ดูเฉลย</span><span lang="en">Show solution</span></summary><div class="sol-body"><div class="math">\[ f_x=ye^{xy}\ln y,\qquad f_y=xe^{xy}\ln y+\frac{e^{xy}}{y} \]</div></div></details></div></div></div>
+<div class="exercise"><div class="q"><span class="n">7.</span><div class="qbody"><p lang="th">จงหาอนุพันธ์อันดับสองทั้งหมดของ \(f=x^3y^2-4xy+y^4\)</p>
+<p lang="en">Find all second partials of \(f=x^3y^2-4xy+y^4\).</p>
+<details class="solution"><summary><span lang="th">ดูเฉลย</span><span lang="en">Show solution</span></summary><div class="sol-body"><div class="math">\[ f_x=3x^2y^2-4y,\ f_y=2x^3y-4x+4y^3;\quad f_{xx}=6xy^2,\ f_{yy}=2x^3+12y^2,\ f_{xy}=6x^2y-4 \]</div></div></details></div></div></div>
+<div class="exercise"><div class="q"><span class="n">8.</span><div class="qbody"><p lang="th">จงหา \(f_{yxyz}\) ของ \(f=1-2xy^2z+x^2y\)</p>
+<p lang="en">Find \(f_{yxyz}\) for \(f=1-2xy^2z+x^2y\).</p>
+<details class="solution"><summary><span lang="th">ดูเฉลย</span><span lang="en">Show solution</span></summary><div class="sol-body"><div class="math">\[ f_y=-4xyz+x^2,\ f_{yx}=-4yz+2x,\ f_{yxy}=-4z,\ f_{yxyz}=-4 \]</div></div></details></div></div></div>
+<div class="exercise"><div class="q"><span class="n">9.</span><div class="qbody"><p lang="th">จงแสดงว่า \(u=e^{-t}\sin x\) สอดคล้องกับสมการความร้อน \(u_t=u_{xx}\)</p>
+<p lang="en">Show that \(u=e^{-t}\sin x\) satisfies the heat equation \(u_t=u_{xx}\).</p>
+<details class="solution"><summary><span lang="th">ดูเฉลย</span><span lang="en">Show solution</span></summary><div class="sol-body"><div class="math">\[ u_t=-e^{-t}\sin x,\qquad u_{xx}=-e^{-t}\sin x\ ✓ \]</div></div></details></div></div></div>
+</div>
 
 <nav class="pager" id="pager" aria-label="Chapter navigation"></nav>
 

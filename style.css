@@ -885,3 +885,22 @@ html[data-lang="both"] .va-label span[lang="en"]::before { content: " / "; color
 .eq-card .eq-wheel { fill: var(--surface-2); stroke: var(--ink-2); stroke-width: 2; }
 html[data-lang="both"] .eq-card figcaption b span[lang="en"]::before { content: " / "; color: var(--muted); }
 html[data-lang="both"] .eq-card figcaption b span[lang="en"] { display: inline; }
+
+/* ---------- Calculus 2: quick quiz ---------- */
+.quiz { display: grid; gap: 14px; margin: 1rem 0; }
+.quiz-q { margin: 0; padding: 14px 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); min-width: 0; }
+.quiz-q legend { float: left; width: 100%; padding: 0; margin-bottom: 10px; font-weight: 600; }
+.quiz-q legend .n { color: var(--accent); margin-right: 4px; }
+.quiz-ops { clear: both; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 8px; }
+.quiz-op { font: inherit; text-align: left; padding: 9px 12px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--bg); color: var(--ink); cursor: pointer; overflow-x: auto; }
+.quiz-op:hover:not(:disabled) { border-color: var(--accent); }
+.quiz-op:disabled { cursor: default; color: inherit; opacity: .75; }
+.quiz-op.right { border-color: var(--tip); background: var(--tip-soft); opacity: 1; }
+.quiz-op.wrong { border-color: var(--warn); background: var(--warn-soft); opacity: 1; }
+.quiz-fb { margin: 10px 0 0; font-weight: 600; font-size: .95rem; }
+.quiz-fb:empty { display: none; }
+.quiz-fb.ok { color: var(--tip); }
+.quiz-fb.no { color: var(--warn); }
+.quiz-why { margin-top: 4px; font-size: .95rem; color: var(--ink-2); overflow-x: auto; }
+.quiz-score { font-weight: 700; margin: 0; display: flex; gap: 14px; align-items: center; }
+:root[data-lang="both"] .quiz-op span[lang="en"], :root[data-lang="both"] .quiz-q legend span[lang="en"] { margin-left: .5em; color: var(--muted); }
