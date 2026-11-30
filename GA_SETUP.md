@@ -8,7 +8,7 @@
 1. เข้า <https://analytics.google.com> ล็อกอินด้วยบัญชี Google
 2. **Admin (ฟันเฟือง) → Create → Property** ตั้งชื่อ เช่น `Linear Algebra & ODE`
    เลือก Time zone = **Thailand**, Currency = THB
-3. เลือกประเภท **Web** แล้วใส่ URL `https://prasanch.github.io/LinearAlgebra-ODE/`
+3. เลือกประเภท **Web** แล้วใส่ URL `https://prasanch.github.io/BAE_Course/`
 4. จะได้ **Measurement ID** รูปแบบ `G-XXXXXXXXXX`
 
 ## 2. ใส่ ID ในเว็บ
