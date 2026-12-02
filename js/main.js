@@ -234,8 +234,24 @@
     });
   }
 
+  function addMainHomeLink() {
+    var topbar = document.querySelector('.topbar');
+    var controls = topbar && topbar.querySelector('.controls');
+    if (!topbar || !controls || topbar.querySelector('.main-home-link')) return;
+    if (!root.hasAttribute('data-course')) return;
+
+    var link = document.createElement('a');
+    link.className = 'main-home-link';
+    link.href = 'https://prasanch.github.io/BAE_Course/index.html';
+    link.setAttribute('aria-label', 'Return to main course page');
+    link.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>' +
+      '<span class="main-home-text">' + bi('หน้าหลัก', 'Main') + '</span>';
+    topbar.insertBefore(link, controls);
+  }
+
   /* ---- wire up ---- */
   document.addEventListener('DOMContentLoaded', function () {
+    addMainHomeLink();
     syncLangButtons();
     document.addEventListener('click', function (e) {
       var langBtn = e.target.closest('[data-set-lang]');

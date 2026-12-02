@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="../../style.css">
 <script src="../../js/main.js"></script>
 <script src="../../js/analytics.js"></script>
+<script defer src="../../js/thermo-widgets.js"></script>
 </head>
 <body>
 <header class="topbar">
@@ -237,6 +238,16 @@
 </div>
 
 <!-- ============================================================ -->
+<section class="widget" data-widget="thermo-refrigeration">
+  <header><span class="label"><span lang="th">ทดลองเรียนรู้</span><span lang="en">Try it</span></span><span class="title"><span lang="th">COP แบบคาร์โนต์กลับด้านสำหรับระบบทำความเย็น</span><span lang="en">Reversed-Carnot COP for a refrigerator</span></span></header>
+  <div class="w-body">
+    <div class="w-controls" data-controls></div>
+    <div class="w-readout" data-out></div>
+    <p class="small muted" lang="th">COP จริงจะต่ำกาค่าคาร์โนต์เพราะมีความไม่กลับด้านภายในระบบจริง</p>
+    <p class="small muted" lang="en">A real COP is below the Carnot value because real components are irreversible</p>
+  </div>
+</section>
+
 <h2 id="exercises"><span lang="th">แบบฝึกหัด</span><span lang="en">Exercises</span></h2>
 <div class="exercises">
   <div class="exercise"><div class="q"><span class="n">1.</span><div class="qbody">

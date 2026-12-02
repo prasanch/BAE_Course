@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="../../style.css">
 <script src="../../js/main.js"></script>
 <script src="../../js/analytics.js"></script>
+<script defer src="../../js/thermo-widgets.js"></script>
 </head>
 <body>
 <header class="topbar">
@@ -190,6 +191,16 @@
 </section>
 
 <!-- ============================================================ -->
+<section class="widget" data-widget="thermo-first-law">
+  <header><span class="label"><span lang="th">ทดลองเรียนรู้</span><span lang="en">Try it</span></span><span class="title"><span lang="th">สมดุลพลังงานของระบบปิด</span><span lang="en">Closed-system energy balance</span></span></header>
+  <div class="w-body">
+    <div class="w-controls" data-controls></div>
+    <div class="w-readout" data-out></div>
+    <p class="small muted" lang="th">แบบจำลองแก๊สอุดมคติอากาศใช้ \(c_v=0.718\) kJ/kg·K และสมการ \(\Delta U=Q-W\)</p>
+    <p class="small muted" lang="en">The air-model uses \(c_v=0.718\) kJ/kg·K and \(\Delta U=Q-W\)</p>
+  </div>
+</section>
+
 <h2 id="exercises"><span lang="th">แบบฝึกหัด</span><span lang="en">Exercises</span></h2>
 <div class="exercises">
   <div class="exercise"><div class="q"><span class="n">1.</span><div class="qbody">
