@@ -13,6 +13,8 @@
 <link rel="stylesheet" href="../../style.css">
 <script src="../../js/main.js"></script>
 <script src="../../js/analytics.js"></script>
+<script defer src="../../js/lab-core.js"></script>
+<script defer src="../../js/la-widgets.js"></script>
 <script defer src="../../js/widgets.js"></script>
 </head>
 <body>
@@ -47,8 +49,11 @@
     <li><a href="#ex3"><span lang="th">ตัวอย่าง 3×3</span><span lang="en">A 3×3 example</span></a></li>
     <li><a href="#explore"><span lang="th">ทดลอง: มองเห็นเวกเตอร์เฉพาะ</span><span lang="en">Explore: seeing eigenvectors</span></a></li>
     <li><a href="#props"><span lang="th">สมบัติที่ใช้ตรวจคำตอบ</span><span lang="en">Properties for checking</span></a></li>
-    <li><a href="#exercises"><span lang="th">แบบฝึกหัด</span><span lang="en">Exercises</span></a></li>
-  </ol>
+        <li data-lab><a href="#lab"><span lang="th">ห้องทดลอง</span><span lang="en">Interactive lab</span></a></li>
+        <li><a href="#exercises"><span lang="th">แบบฝึกหัด</span><span lang="en">Exercises</span></a></li>
+        <li data-lab><a href="#quiz"><span lang="th">แบบทดสอบท้ายบท</span><span lang="en">End-of-chapter quiz</span></a></li>
+        <li data-lab><a href="#practice"><span lang="th">โจทย์สุ่มฝึกทำ</span><span lang="en">Random practice</span></a></li>
+          </ol>
 </nav>
 
 <!-- ============================================================ -->
@@ -194,6 +199,16 @@
 <p lang="th">ถ้า \(A\) เป็นเมทริกซ์สมมาตร (\(A = A^T\)) ค่าเฉพาะเป็นจำนวนจริงเสมอ และเวกเตอร์เฉพาะของค่าเฉพาะที่ต่างกันจะตั้งฉากกัน เช่นใน 5.2: \((1,1)\cdot(1,-1) = 0\) — สมบัตินี้คือเหตุผลที่ \(C^TC\) ใน SVD ให้เมทริกซ์เชิงตั้งฉาก \(V\)</p>
 <p lang="en">If \(A\) is symmetric (\(A = A^T\)), its eigenvalues are real and eigenvectors for different eigenvalues are perpendicular — as in 5.2: \((1,1)\cdot(1,-1) = 0\). This is why \(C^TC\) in SVD produces an orthogonal matrix \(V\).</p>
 
+
+<!-- LAB:START -->
+<h2 id="lab"><span lang="th">ห้องทดลอง</span><span lang="en">Interactive lab</span></h2><p class="small muted" lang="th">ทดลองกับเครื่องมือด้านล่างเพื่อเห็นภาพของเนื้อหาในบทนี้</p>
+<p class="small muted" lang="en">Experiment with the tools below to see this chapter’s ideas in action.</p>
+<p lang="th">ใส่เมทริกซ์ \(2\times2\) เพื่อดูการหาค่าเฉพาะทีละขั้น กราฟซ้ายคือพหุนามลักษณะเฉพาะ (รากคือ λ) ส่วนกรอบขวาให้ลากลูกศร \(\mathbf x\) หาทิศที่ \(A\mathbf x\) ขนานกับ \(\mathbf x\)</p>
+<p lang="en">Enter a \(2\times2\) matrix to see the eigenvalues step by step. Left: the characteristic polynomial (its roots are λ). Right: drag \(\mathbf x\) to find directions where \(A\mathbf x\) is parallel to \(\mathbf x\).</p>
+<section class="widget" data-la="chareq"><header><span class="label"><span lang="th">ทดลอง</span><span lang="en">Interactive</span></span><span class="title"><span lang="th">สมการลักษณะเฉพาะและเวกเตอร์เฉพาะ</span><span lang="en">Characteristic equation and eigenvectors</span></span></header><div class="w-body"></div></section>
+<ul><li><span lang="th">ลองเมทริกซ์ \([0,-1,1,0]\) (หมุน 90°): ไม่มีทิศใดเลยที่ขนาน — ค่าเฉพาะเป็นจำนวนเชิงซ้อน</span><span lang="en">Try \([0,-1,1,0]\) (a 90° rotation): no direction stays put — the eigenvalues are complex.</span></li><li><span lang="th">ลอง \([2,1,0,2]\): รากซ้ำแต่มีทิศเฉพาะทิศเดียว</span><span lang="en">Try \([2,1,0,2]\): a repeated root with only one eigen-direction.</span></li></ul>
+<!-- LAB:END -->
+
 <!-- ============================================================ -->
 <h2 id="exercises"><span lang="th">แบบฝึกหัด</span><span lang="en">Exercises</span></h2>
 <div class="exercises">
@@ -224,6 +239,18 @@
     </div></details>
   </div></div></div>
 </div>
+
+
+
+
+<!-- QUIZ:START -->
+<h2 id="quiz"><span lang="th">แบบทดสอบท้ายบท</span><span lang="en">End-of-chapter quiz</span></h2><p class="small muted" lang="th">เลือกคำตอบเพื่อตรวจได้ทันที</p>
+<p class="small muted" lang="en">Pick an answer to check it straight away.</p><div class="quiz" data-quiz><fieldset class="quiz-q"><legend><span class="n">1.</span> <span lang="th">\(\mathbf x\) เป็นเวกเตอร์เฉพาะของ \(A\) เมื่อ</span><span lang="en">\(\mathbf x\) is an eigenvector of \(A\) when</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0">\(A\mathbf x=\mathbf x+\lambda\)</button><button type="button" class="quiz-op" data-ok="0">\(\det A=\lambda\)</button><button type="button" class="quiz-op" data-ok="1">\(A\mathbf x=\lambda\mathbf x,\ \mathbf x\ne\mathbf0\)</button><button type="button" class="quiz-op" data-ok="0">\(A\mathbf x=\mathbf0\)</button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden><span lang="th">ทิศเดิม ขนาดคูณด้วย λ</span><span lang="en">Same direction, scaled by λ.</span></div></fieldset><fieldset class="quiz-q"><legend><span class="n">2.</span> <span lang="th">ค่าเฉพาะของ \(\begin{bmatrix}2&amp;5\\0&amp;-3\end{bmatrix}\) คือ</span><span lang="en">The eigenvalues of \(\begin{bmatrix}2&amp;5\\0&amp;-3\end{bmatrix}\) are</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0">\(2,5\)</button><button type="button" class="quiz-op" data-ok="1">\(2,-3\)</button><button type="button" class="quiz-op" data-ok="0">\(5,-3\)</button><button type="button" class="quiz-op" data-ok="0">\(-1,6\)</button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden><span lang="th">เมทริกซ์สามเหลี่ยม: ค่าบนแนวทแยง</span><span lang="en">Triangular: the diagonal entries.</span></div></fieldset><fieldset class="quiz-q"><legend><span class="n">3.</span> <span lang="th">ผลรวมของค่าเฉพาะเท่ากับ</span><span lang="en">The sum of the eigenvalues equals</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0"><span lang="th">จำนวนแถว</span><span lang="en">the number of rows</span></button><button type="button" class="quiz-op" data-ok="0">0</button><button type="button" class="quiz-op" data-ok="1"><span lang="th">trace (ผลรวมแนวทแยง)</span><span lang="en">the trace</span></button><button type="button" class="quiz-op" data-ok="0">det</button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden>\(\lambda_1+\lambda_2=a+d\)</div></fieldset><fieldset class="quiz-q"><legend><span class="n">4.</span> <span lang="th">\(A\) มีค่าเฉพาะ 0 แปลว่า</span><span lang="en">If 0 is an eigenvalue of \(A\), then</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0"><span lang="th">\(A\) มีอินเวอร์ส</span><span lang="en">\(A\) is invertible</span></button><button type="button" class="quiz-op" data-ok="0">trace = 0</button><button type="button" class="quiz-op" data-ok="1"><span lang="th">\(\det A=0\) (ไม่มีอินเวอร์ส)</span><span lang="en">\(\det A=0\) (no inverse)</span></button><button type="button" class="quiz-op" data-ok="0">\(A=0\)</button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden><span lang="th">ผลคูณค่าเฉพาะ = det</span><span lang="en">Product of eigenvalues = det.</span></div></fieldset><fieldset class="quiz-q"><legend><span class="n">5.</span> <span lang="th">ถ้า \(A\mathbf x=3\mathbf x\) แล้ว \(A^2\mathbf x\) เท่ากับ</span><span lang="en">If \(A\mathbf x=3\mathbf x\), then \(A^2\mathbf x=\)</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0">\(3\mathbf x\)</button><button type="button" class="quiz-op" data-ok="0">\(6\mathbf x\)</button><button type="button" class="quiz-op" data-ok="1">\(9\mathbf x\)</button><button type="button" class="quiz-op" data-ok="0">\(\mathbf x\)</button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden>\(A(3\mathbf x)=3A\mathbf x\)</div></fieldset><fieldset class="quiz-q"><legend><span class="n">6.</span> <span lang="th">สมการลักษณะเฉพาะของ \(\begin{bmatrix}4&amp;1\\2&amp;3\end{bmatrix}\) คือ</span><span lang="en">The characteristic equation of \(\begin{bmatrix}4&amp;1\\2&amp;3\end{bmatrix}\) is</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0">\(\lambda^2-7\lambda+12=0\)</button><button type="button" class="quiz-op" data-ok="1">\(\lambda^2-7\lambda+10=0\)</button><button type="button" class="quiz-op" data-ok="0">\(\lambda^2+7\lambda+10=0\)</button><button type="button" class="quiz-op" data-ok="0">\(\lambda^2-10\lambda+7=0\)</button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden>trace 7, det \(12-2=10\)</div></fieldset><p class="quiz-score" aria-live="polite"></p></div>
+
+<h2 id="practice"><span lang="th">โจทย์สุ่มฝึกทำ</span><span lang="en">Random practice</span></h2><p class="small muted" lang="th">ระบบสุ่มตัวเลขใหม่ทุกครั้ง พิมพ์คำตอบแล้วกด “ตรวจคำตอบ” (รับเศษส่วน เช่น 3/4) ทำได้ไม่จำกัดจำนวนข้อ</p>
+<p class="small muted" lang="en">New numbers every time. Type your answer and press “Check” (fractions such as 3/4 are fine). Practise as much as you like.</p>
+<section class="widget" data-la="practice" data-gen="5"><header><span class="label"><span lang="th">ฝึกทำ</span><span lang="en">Practice</span></span><span class="title"><span lang="th">โจทย์สุ่มพร้อมเฉลย</span><span lang="en">Random problems with solutions</span></span></header><div class="w-body"></div></section>
+<!-- QUIZ:END -->
 
 <nav class="pager" id="pager" aria-label="Chapter navigation"></nav>
 

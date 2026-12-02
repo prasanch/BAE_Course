@@ -13,6 +13,8 @@
 <link rel="stylesheet" href="../../style.css">
 <script src="../../js/main.js"></script>
 <script src="../../js/analytics.js"></script>
+<script defer src="../../js/lab-core.js"></script>
+<script defer src="../../js/la-widgets.js"></script>
 </head>
 <body>
 <header class="topbar">
@@ -47,8 +49,11 @@
     <li><a href="#types"><span lang="th">ประเภทของ ODE อันดับหนึ่ง</span><span lang="en">Types of first-order ODEs</span></a></li>
     <li><a href="#separable"><span lang="th">สมการแยกตัวแปรได้</span><span lang="en">Separable equations</span></a></li>
     <li><a href="#examples"><span lang="th">ตัวอย่าง</span><span lang="en">Worked examples</span></a></li>
-    <li><a href="#exercises"><span lang="th">แบบฝึกหัด</span><span lang="en">Exercises</span></a></li>
-  </ol>
+        <li data-lab><a href="#lab"><span lang="th">ห้องทดลอง</span><span lang="en">Interactive lab</span></a></li>
+        <li><a href="#exercises"><span lang="th">แบบฝึกหัด</span><span lang="en">Exercises</span></a></li>
+        <li data-lab><a href="#quiz"><span lang="th">แบบทดสอบท้ายบท</span><span lang="en">End-of-chapter quiz</span></a></li>
+        <li data-lab><a href="#practice"><span lang="th">โจทย์สุ่มฝึกทำ</span><span lang="en">Random practice</span></a></li>
+          </ol>
 </nav>
 
 <!-- ============================================================ -->
@@ -207,6 +212,16 @@
   <p lang="en">\(\dfrac{dy}{dx} = \dfrac{xy}{x^2 - y^2}\) cannot be separated. It needs the <strong>homogeneous equation</strong> method of the next chapter.</p>
 </div>
 
+
+<!-- LAB:START -->
+<h2 id="lab"><span lang="th">ห้องทดลอง</span><span lang="en">Interactive lab</span></h2><p class="small muted" lang="th">ทดลองกับเครื่องมือด้านล่างเพื่อเห็นภาพของเนื้อหาในบทนี้</p>
+<p class="small muted" lang="en">Experiment with the tools below to see this chapter’s ideas in action.</p>
+<p lang="th">สนามทิศทาง (slope field) วาดความชัน \(y'\) ที่ทุกจุด ผลเฉลยแต่ละเส้นเดินตามขีดเล็ก ๆ ลากจุดดำเพื่อเลือกเงื่อนไขเริ่มต้น แล้วดูค่าคงที่ \(C\) ของผลเฉลยเฉพาะ</p>
+<p lang="en">A slope field draws \(y'\) at every point; each solution follows the little dashes. Drag the black dot to choose the initial condition and read off the constant \(C\) of the particular solution.</p>
+<section class="widget" data-la="slope" data-set="sep"><header><span class="label"><span lang="th">ทดลอง</span><span lang="en">Interactive</span></span><span class="title"><span lang="th">สนามทิศทางของสมการแยกตัวแปรได้</span><span lang="en">Slope fields of separable equations</span></span></header><div class="w-body"></div></section>
+<ul><li><span lang="th">เปิด “วิธีออยเลอร์” แล้วลด \(h\): จุดสีส้มจะเข้าใกล้ผลเฉลยจริง</span><span lang="en">Turn on Euler’s method and reduce \(h\): the orange points approach the true solution.</span></li><li><span lang="th">\(y'=y(1-y)\) (ลอจิสติก): ทุกผลเฉลยที่เริ่มระหว่าง 0 กับ 1 เข้าหา \(y=1\)</span><span lang="en">\(y'=y(1-y)\) (logistic): every solution starting between 0 and 1 tends to \(y=1\).</span></li></ul>
+<!-- LAB:END -->
+
 <!-- ============================================================ -->
 <h2 id="exercises"><span lang="th">แบบฝึกหัด</span><span lang="en">Exercises</span></h2>
 <div class="exercises">
@@ -242,6 +257,18 @@
     </div></details>
   </div></div></div>
 </div>
+
+
+
+
+<!-- QUIZ:START -->
+<h2 id="quiz"><span lang="th">แบบทดสอบท้ายบท</span><span lang="en">End-of-chapter quiz</span></h2><p class="small muted" lang="th">เลือกคำตอบเพื่อตรวจได้ทันที</p>
+<p class="small muted" lang="en">Pick an answer to check it straight away.</p><div class="quiz" data-quiz><fieldset class="quiz-q"><legend><span class="n">1.</span> <span lang="th">อันดับและระดับขั้นของ \((y'')^3+y'=x\) คือ</span><span lang="en">The order and degree of \((y'')^3+y'=x\) are</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0"><span lang="th">อันดับ 1 ระดับขั้น 3</span><span lang="en">order 1, degree 3</span></button><button type="button" class="quiz-op" data-ok="0"><span lang="th">อันดับ 2 ระดับขั้น 1</span><span lang="en">order 2, degree 1</span></button><button type="button" class="quiz-op" data-ok="1"><span lang="th">อันดับ 2 ระดับขั้น 3</span><span lang="en">order 2, degree 3</span></button><button type="button" class="quiz-op" data-ok="0"><span lang="th">อันดับ 3 ระดับขั้น 2</span><span lang="en">order 3, degree 2</span></button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden><span lang="th">อันดับ = อนุพันธ์สูงสุด ระดับขั้น = กำลังของมัน</span><span lang="en">Order = highest derivative; degree = its power.</span></div></fieldset><fieldset class="quiz-q"><legend><span class="n">2.</span> <span lang="th">สมการใดแยกตัวแปรได้</span><span lang="en">Which equation is separable?</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0">\(y'=x+y\)</button><button type="button" class="quiz-op" data-ok="0">\(y'=x^2+y^2\)</button><button type="button" class="quiz-op" data-ok="0">\(y'=\sin(xy)\)</button><button type="button" class="quiz-op" data-ok="1">\(y'=x^2y\)</button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden>\(\frac{dy}{y}=x^2dx\)</div></fieldset><fieldset class="quiz-q"><legend><span class="n">3.</span> <span lang="th">ผลเฉลยทั่วไปของ \(y'=ky\) คือ</span><span lang="en">The general solution of \(y'=ky\) is</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0">\(y=e^{kx}+C\)</button><button type="button" class="quiz-op" data-ok="0">\(y=kx+C\)</button><button type="button" class="quiz-op" data-ok="1">\(y=Ce^{kx}\)</button><button type="button" class="quiz-op" data-ok="0">\(y=Ckx\)</button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden>\(\ln|y|=kx+C\)</div></fieldset><fieldset class="quiz-q"><legend><span class="n">4.</span> <span lang="th">“ผลเฉลยเฉพาะ” ต่างจาก “ผลเฉลยทั่วไป” อย่างไร</span><span lang="en">A particular solution differs from the general solution because</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0"><span lang="th">หาอนุพันธ์ไม่ได้</span><span lang="en">it is not differentiable</span></button><button type="button" class="quiz-op" data-ok="1"><span lang="th">ค่าคงที่ถูกกำหนดจากเงื่อนไขเริ่มต้น</span><span lang="en">its constant is fixed by an initial condition</span></button><button type="button" class="quiz-op" data-ok="0"><span lang="th">ไม่มีตัวแปร \(x\)</span><span lang="en">it has no \(x\)</span></button><button type="button" class="quiz-op" data-ok="0"><span lang="th">มีค่าคงที่มากกว่า</span><span lang="en">it has more constants</span></button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden><span lang="th">เลือกเส้นเดียวจากทั้งครอบครัว</span><span lang="en">It picks one curve from the family.</span></div></fieldset><fieldset class="quiz-q"><legend><span class="n">5.</span> <span lang="th">\(\frac{dy}{dx}=e^{x-y}\) แยกตัวแปรได้เป็น</span><span lang="en">\(\frac{dy}{dx}=e^{x-y}\) separates as</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0"><span lang="th">\(dy=e^{x-y}dx\) เท่านั้น</span><span lang="en">only \(dy=e^{x-y}dx\)</span></button><button type="button" class="quiz-op" data-ok="1">\(e^y\,dy=e^x\,dx\)</button><button type="button" class="quiz-op" data-ok="0"><span lang="th">แยกไม่ได้</span><span lang="en">it cannot</span></button><button type="button" class="quiz-op" data-ok="0">\(e^{-y}dy=e^x dx\)</button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden>\(e^{x-y}=e^xe^{-y}\)</div></fieldset><fieldset class="quiz-q"><legend><span class="n">6.</span> <span lang="th">แบคทีเรีย \(P'=0.2P,\ P(0)=100\) จะเพิ่มเป็นสองเท่าเมื่อ</span><span lang="en">The colony \(P'=0.2P,\ P(0)=100\) doubles at</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0">\(t=5\)</button><button type="button" class="quiz-op" data-ok="1">\(t=\frac{\ln2}{0.2}\approx3.47\)</button><button type="button" class="quiz-op" data-ok="0">\(t=0.2\ln2\)</button><button type="button" class="quiz-op" data-ok="0">\(t=10\)</button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden>\(e^{0.2t}=2\)</div></fieldset><p class="quiz-score" aria-live="polite"></p></div>
+
+<h2 id="practice"><span lang="th">โจทย์สุ่มฝึกทำ</span><span lang="en">Random practice</span></h2><p class="small muted" lang="th">ระบบสุ่มตัวเลขใหม่ทุกครั้ง พิมพ์คำตอบแล้วกด “ตรวจคำตอบ” (รับเศษส่วน เช่น 3/4) ทำได้ไม่จำกัดจำนวนข้อ</p>
+<p class="small muted" lang="en">New numbers every time. Type your answer and press “Check” (fractions such as 3/4 are fine). Practise as much as you like.</p>
+<section class="widget" data-la="practice" data-gen="8"><header><span class="label"><span lang="th">ฝึกทำ</span><span lang="en">Practice</span></span><span class="title"><span lang="th">โจทย์สุ่มพร้อมเฉลย</span><span lang="en">Random problems with solutions</span></span></header><div class="w-body"></div></section>
+<!-- QUIZ:END -->
 
 <nav class="pager" id="pager" aria-label="Chapter navigation"></nav>
 

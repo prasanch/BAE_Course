@@ -13,6 +13,8 @@
 <link rel="stylesheet" href="../../style.css">
 <script src="../../js/main.js"></script>
 <script src="../../js/analytics.js"></script>
+<script defer src="../../js/lab-core.js"></script>
+<script defer src="../../js/la-widgets.js"></script>
 <script defer src="../../js/widgets.js"></script>
 </head>
 <body>
@@ -50,8 +52,11 @@
     <li><a href="#conditions"><span lang="th">เงื่อนไขเริ่มต้นและเงื่อนไขขอบ</span><span lang="en">Initial &amp; boundary conditions</span></a></li>
     <li><a href="#higher"><span lang="th">อันดับสามขึ้นไป</span><span lang="en">Third order and higher</span></a></li>
     <li><a href="#applications"><span lang="th">การประยุกต์: การเติบโตและการสลาย</span><span lang="en">Applications: growth &amp; decay</span></a></li>
-    <li><a href="#exercises"><span lang="th">แบบฝึกหัด</span><span lang="en">Exercises</span></a></li>
-  </ol>
+        <li data-lab><a href="#lab"><span lang="th">ห้องทดลอง</span><span lang="en">Interactive lab</span></a></li>
+        <li><a href="#exercises"><span lang="th">แบบฝึกหัด</span><span lang="en">Exercises</span></a></li>
+        <li data-lab><a href="#quiz"><span lang="th">แบบทดสอบท้ายบท</span><span lang="en">End-of-chapter quiz</span></a></li>
+        <li data-lab><a href="#practice"><span lang="th">โจทย์สุ่มฝึกทำ</span><span lang="en">Random practice</span></a></li>
+          </ol>
 </nav>
 
 <!-- ============================================================ -->
@@ -307,6 +312,16 @@
   </div>
 </section>
 
+
+<!-- LAB:START -->
+<h2 id="lab"><span lang="th">ห้องทดลอง</span><span lang="en">Interactive lab</span></h2><p class="small muted" lang="th">ทดลองกับเครื่องมือด้านล่างเพื่อเห็นภาพของเนื้อหาในบทนี้</p>
+<p class="small muted" lang="en">Experiment with the tools below to see this chapter’s ideas in action.</p>
+<p lang="th">การเติบโตและการสลายแบบเอกซ์โพเนนเชียล \(P'=kP\): เลื่อน \(k\) ให้เป็นบวก (เติบโต) หรือลบ (สลาย) จุดสีส้มคือทุกครั้งที่ค่าเพิ่มเป็นสองเท่า (หรือลดครึ่ง)</p>
+<p lang="en">Exponential growth and decay \(P'=kP\): make \(k\) positive (growth) or negative (decay). The orange points mark every doubling (or halving).</p>
+<section class="widget" data-la="decay"><header><span class="label"><span lang="th">ทดลอง</span><span lang="en">Interactive</span></span><span class="title"><span lang="th">การเติบโตและการสลาย</span><span lang="en">Growth and decay</span></span></header><div class="w-body"></div></section>
+<ul><li><span lang="th">ค่าเริ่มต้นคือแบบฝึกหัดข้อ 4: \(k=\frac12\ln3\approx0.549\) ได้ \(P(4)=4500\)</span><span lang="en">The defaults are Exercise 4: \(k=\frac12\ln3\approx0.549\) gives \(P(4)=4500\).</span></li></ul>
+<!-- LAB:END -->
+
 <!-- ============================================================ -->
 <h2 id="exercises"><span lang="th">แบบฝึกหัด</span><span lang="en">Exercises</span></h2>
 <div class="exercises">
@@ -343,6 +358,18 @@
     </div></details>
   </div></div></div>
 </div>
+
+
+
+
+<!-- QUIZ:START -->
+<h2 id="quiz"><span lang="th">แบบทดสอบท้ายบท</span><span lang="en">End-of-chapter quiz</span></h2><p class="small muted" lang="th">เลือกคำตอบเพื่อตรวจได้ทันที</p>
+<p class="small muted" lang="en">Pick an answer to check it straight away.</p><div class="quiz" data-quiz><fieldset class="quiz-q"><legend><span class="n">1.</span> <span lang="th">สมการลักษณะเฉพาะของ \(y''-5y'+6y=0\) มีราก</span><span lang="en">The characteristic roots of \(y''-5y'+6y=0\) are</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0">1, 6</button><button type="button" class="quiz-op" data-ok="1">2, 3</button><button type="button" class="quiz-op" data-ok="0">−2, −3</button><button type="button" class="quiz-op" data-ok="0">5, 6</button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden>\((r-2)(r-3)=0\)</div></fieldset><fieldset class="quiz-q"><legend><span class="n">2.</span> <span lang="th">รากซ้ำ \(r=-1,-1\) ให้ผลเฉลย</span><span lang="en">A repeated root \(r=-1,-1\) gives</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0">\(C_1e^{x}+C_2e^{-x}\)</button><button type="button" class="quiz-op" data-ok="1">\(C_1e^{-x}+C_2xe^{-x}\)</button><button type="button" class="quiz-op" data-ok="0">\(Ce^{-2x}\)</button><button type="button" class="quiz-op" data-ok="0">\(C_1e^{-x}+C_2e^{-x}\)</button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden><span lang="th">ต้องคูณ \(x\) ให้ได้ผลเฉลยที่สองที่เป็นอิสระ</span><span lang="en">Multiply by \(x\) for a second independent solution.</span></div></fieldset><fieldset class="quiz-q"><legend><span class="n">3.</span> <span lang="th">ราก \(r=-1\pm2i\) ให้ผลเฉลย</span><span lang="en">Roots \(r=-1\pm2i\) give</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="1">\(e^{-x}(C_1\cos2x+C_2\sin2x)\)</button><button type="button" class="quiz-op" data-ok="0">\(C_1e^{-x}+C_2e^{2x}\)</button><button type="button" class="quiz-op" data-ok="0">\(e^{2x}(C_1\cos x+C_2\sin x)\)</button><button type="button" class="quiz-op" data-ok="0"><span lang="th">\(e^{-x}\cos2x\) เท่านั้น</span><span lang="en">only \(e^{-x}\cos2x\)</span></button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden>\(e^{\alpha x}(\cdots\cos\beta x+\cdots\sin\beta x)\)</div></fieldset><fieldset class="quiz-q"><legend><span class="n">4.</span> <span lang="th">หลักการซ้อนทับ (superposition) ใช้ได้กับ</span><span lang="en">Superposition works for</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0"><span lang="th">เฉพาะอันดับหนึ่ง</span><span lang="en">first order only</span></button><button type="button" class="quiz-op" data-ok="0"><span lang="th">สมการไม่เชิงเส้น</span><span lang="en">nonlinear equations</span></button><button type="button" class="quiz-op" data-ok="0"><span lang="th">ทุกสมการ</span><span lang="en">every equation</span></button><button type="button" class="quiz-op" data-ok="1"><span lang="th">สมการเชิงเส้นเอกพันธ์ (ด้านขวาเป็น 0)</span><span lang="en">linear homogeneous equations (right side 0)</span></button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden><span lang="th">ผลบวกของผลเฉลยยังเป็นผลเฉลย</span><span lang="en">Sums of solutions are solutions.</span></div></fieldset><fieldset class="quiz-q"><legend><span class="n">5.</span> <span lang="th">สมการอันดับสามต้องมีค่าคงที่ในผลเฉลยทั่วไปกี่ตัว</span><span lang="en">How many constants does the general solution of a third-order equation have?</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0">1</button><button type="button" class="quiz-op" data-ok="0">2</button><button type="button" class="quiz-op" data-ok="0"><span lang="th">ไม่แน่นอน</span><span lang="en">it varies</span></button><button type="button" class="quiz-op" data-ok="1">3</button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden><span lang="th">เท่ากับอันดับ</span><span lang="en">Equal to the order.</span></div></fieldset><fieldset class="quiz-q"><legend><span class="n">6.</span> <span lang="th">สารที่มีครึ่งชีวิต 5 ปี จะเหลือ 25% เมื่อ</span><span lang="en">A substance with a 5-year half-life is at 25% after</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0"><span lang="th">7.5 ปี</span><span lang="en">7.5 years</span></button><button type="button" class="quiz-op" data-ok="0"><span lang="th">20 ปี</span><span lang="en">20 years</span></button><button type="button" class="quiz-op" data-ok="1"><span lang="th">10 ปี</span><span lang="en">10 years</span></button><button type="button" class="quiz-op" data-ok="0"><span lang="th">15 ปี</span><span lang="en">15 years</span></button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden><span lang="th">ลดครึ่งสองครั้ง</span><span lang="en">Two halvings.</span></div></fieldset><p class="quiz-score" aria-live="polite"></p></div>
+
+<h2 id="practice"><span lang="th">โจทย์สุ่มฝึกทำ</span><span lang="en">Random practice</span></h2><p class="small muted" lang="th">ระบบสุ่มตัวเลขใหม่ทุกครั้ง พิมพ์คำตอบแล้วกด “ตรวจคำตอบ” (รับเศษส่วน เช่น 3/4) ทำได้ไม่จำกัดจำนวนข้อ</p>
+<p class="small muted" lang="en">New numbers every time. Type your answer and press “Check” (fractions such as 3/4 are fine). Practise as much as you like.</p>
+<section class="widget" data-la="practice" data-gen="11"><header><span class="label"><span lang="th">ฝึกทำ</span><span lang="en">Practice</span></span><span class="title"><span lang="th">โจทย์สุ่มพร้อมเฉลย</span><span lang="en">Random problems with solutions</span></span></header><div class="w-body"></div></section>
+<!-- QUIZ:END -->
 
 <nav class="pager" id="pager" aria-label="Chapter navigation"></nav>
 

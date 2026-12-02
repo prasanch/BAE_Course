@@ -13,6 +13,8 @@
 <link rel="stylesheet" href="../../style.css">
 <script src="../../js/main.js"></script>
 <script src="../../js/analytics.js"></script>
+<script defer src="../../js/lab-core.js"></script>
+<script defer src="../../js/la-widgets.js"></script>
 <script defer src="../../js/widgets.js"></script>
 </head>
 <body>
@@ -47,8 +49,11 @@
     <li><a href="#svd-inverse"><span lang="th">อินเวอร์สผ่าน SVD</span><span lang="en">Inverse via SVD</span></a></li>
     <li><a href="#lsq"><span lang="th">กำลังสองน้อยที่สุด</span><span lang="en">Least squares</span></a></li>
     <li><a href="#r2"><span lang="th">สัมประสิทธิ์การตัดสินใจ \(R^2\)</span><span lang="en">Coefficient of determination \(R^2\)</span></a></li>
-    <li><a href="#exercises"><span lang="th">แบบฝึกหัด / การบ้าน</span><span lang="en">Exercises / homework</span></a></li>
-  </ol>
+        <li data-lab><a href="#lab"><span lang="th">ห้องทดลอง</span><span lang="en">Interactive lab</span></a></li>
+        <li><a href="#exercises"><span lang="th">แบบฝึกหัด / การบ้าน</span><span lang="en">Exercises / homework</span></a></li>
+        <li data-lab><a href="#quiz"><span lang="th">แบบทดสอบท้ายบท</span><span lang="en">End-of-chapter quiz</span></a></li>
+        <li data-lab><a href="#practice"><span lang="th">โจทย์สุ่มฝึกทำ</span><span lang="en">Random practice</span></a></li>
+          </ol>
 </nav>
 
 <!-- ============================================================ -->
@@ -268,6 +273,16 @@
 </div>
 <div class="math">\[ R^2 = 1 - \frac{2.482}{26} \approx 0.9045 \]</div>
 
+
+<!-- LAB:START -->
+<h2 id="lab"><span lang="th">ห้องทดลอง</span><span lang="en">Interactive lab</span></h2><p class="small muted" lang="th">ทดลองกับเครื่องมือด้านล่างเพื่อเห็นภาพของเนื้อหาในบทนี้</p>
+<p class="small muted" lang="en">Experiment with the tools below to see this chapter’s ideas in action.</p>
+<p lang="th">SVD บอกว่าเมทริกซ์ \(2\times2\) ทุกตัวทำงานเป็น 3 ขั้น: <strong>หมุน</strong> (\(V^T\)) → <strong>ยืดตามแกน</strong> (\(\Sigma\)) → <strong>หมุน</strong> (\(U\)) วงกลมหนึ่งหน่วยจึงกลายเป็นวงรีที่มีกึ่งแกน \(\sigma_1,\sigma_2\)</p>
+<p lang="en">SVD says every \(2\times2\) matrix acts in three stages: <strong>rotate</strong> (\(V^T\)) → <strong>stretch along the axes</strong> (\(\Sigma\)) → <strong>rotate</strong> (\(U\)). The unit circle becomes an ellipse with semi-axes \(\sigma_1,\sigma_2\).</p>
+<section class="widget" data-la="svd"><header><span class="label"><span lang="th">ทดลอง</span><span lang="en">Interactive</span></span><span class="title"><span lang="th">SVD ทีละขั้น: หมุน–ยืด–หมุน</span><span lang="en">SVD step by step: rotate, stretch, rotate</span></span></header><div class="w-body"></div></section>
+<ul><li><span lang="th">เมทริกซ์แรกคือตัวอย่าง 6.1 ซึ่งได้ \(\sigma=4\sqrt5\approx8.94\) และ \(2\sqrt5\approx4.47\)</span><span lang="en">The first matrix is Example 6.1: \(\sigma=4\sqrt5\approx8.94\) and \(2\sqrt5\approx4.47\).</span></li><li><span lang="th">เมทริกซ์ \([1\ 2;\ 2\ 4]\) มี \(\sigma_2=0\): วงกลมถูกบีบเป็นเส้นตรง (ไม่มีอินเวอร์ส)</span><span lang="en">\([1\ 2;\ 2\ 4]\) has \(\sigma_2=0\): the circle collapses to a segment (no inverse).</span></li></ul>
+<!-- LAB:END -->
+
 <!-- ============================================================ -->
 <h2 id="exercises"><span lang="th">แบบฝึกหัด / การบ้าน</span><span lang="en">Exercises / homework</span></h2>
 <div class="exercises">
@@ -305,6 +320,18 @@
     </div></details>
   </div></div></div>
 </div>
+
+
+
+
+<!-- QUIZ:START -->
+<h2 id="quiz"><span lang="th">แบบทดสอบท้ายบท</span><span lang="en">End-of-chapter quiz</span></h2><p class="small muted" lang="th">เลือกคำตอบเพื่อตรวจได้ทันที</p>
+<p class="small muted" lang="en">Pick an answer to check it straight away.</p><div class="quiz" data-quiz><fieldset class="quiz-q"><legend><span class="n">1.</span> <span lang="th">ค่าเอกฐาน (singular value) ของ \(C\) คือ</span><span lang="en">The singular values of \(C\) are</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="1"><span lang="th">รากที่สองของค่าเฉพาะของ \(C^TC\)</span><span lang="en">square roots of the eigenvalues of \(C^TC\)</span></button><button type="button" class="quiz-op" data-ok="0"><span lang="th">ค่าเฉพาะของ \(C^TC\)</span><span lang="en">the eigenvalues of \(C^TC\)</span></button><button type="button" class="quiz-op" data-ok="0"><span lang="th">ค่าเฉพาะของ \(C\)</span><span lang="en">the eigenvalues of \(C\)</span></button><button type="button" class="quiz-op" data-ok="0"><span lang="th">สมาชิกแนวทแยงของ \(C\)</span><span lang="en">the diagonal of \(C\)</span></button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden>\(\sigma_i=\sqrt{\lambda_i(C^TC)}\)</div></fieldset><fieldset class="quiz-q"><legend><span class="n">2.</span> <span lang="th">ใน \(C=U\Sigma V^T\) หลักของ \(V\) มาจาก</span><span lang="en">In \(C=U\Sigma V^T\), the columns of \(V\) are</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0"><span lang="th">เวกเตอร์เฉพาะของ \(C\)</span><span lang="en">eigenvectors of \(C\)</span></button><button type="button" class="quiz-op" data-ok="0"><span lang="th">แถวของ \(C\)</span><span lang="en">rows of \(C\)</span></button><button type="button" class="quiz-op" data-ok="1"><span lang="th">เวกเตอร์เฉพาะของ \(C^TC\)</span><span lang="en">eigenvectors of \(C^TC\)</span></button><button type="button" class="quiz-op" data-ok="0">\(C\mathbf u_i\)</button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden><span lang="th">สมการ (1) ของบท</span><span lang="en">Equation (1) of the chapter.</span></div></fieldset><fieldset class="quiz-q"><legend><span class="n">3.</span> <span lang="th">เมทริกซ์ตั้งฉาก \(U\) มีสมบัติ</span><span lang="en">An orthogonal matrix \(U\) satisfies</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0">\(\det U=0\)</button><button type="button" class="quiz-op" data-ok="1">\(U^{-1}=U^T\)</button><button type="button" class="quiz-op" data-ok="0">\(U^{-1}=U\)</button><button type="button" class="quiz-op" data-ok="0">\(U^T=-U\)</button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden>\(U^TU=I\)</div></fieldset><fieldset class="quiz-q"><legend><span class="n">4.</span> <span lang="th">สมการปกติ (normal equations) ของกำลังสองน้อยที่สุดคือ</span><span lang="en">The least-squares normal equations are</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0">\(A^T\mathbf x=\mathbf b\)</button><button type="button" class="quiz-op" data-ok="1">\(A^TA\mathbf x=A^T\mathbf b\)</button><button type="button" class="quiz-op" data-ok="0">\(A\mathbf x=\mathbf b\)</button><button type="button" class="quiz-op" data-ok="0">\(AA^T\mathbf x=\mathbf b\)</button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden><span lang="th">คูณทรานสโพสทั้งสองข้าง</span><span lang="en">Multiply both sides by the transpose.</span></div></fieldset><fieldset class="quiz-q"><legend><span class="n">5.</span> <span lang="th">\(R^2=0.98\) หมายความว่า</span><span lang="en">\(R^2=0.98\) means</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="1"><span lang="th">แบบจำลองอธิบายความแปรปรวนของข้อมูลได้ 98%</span><span lang="en">the model explains 98% of the variation</span></button><button type="button" class="quiz-op" data-ok="0"><span lang="th">ข้อมูล 98% อยู่บนเส้น</span><span lang="en">98% of points lie on the line</span></button><button type="button" class="quiz-op" data-ok="0"><span lang="th">ความชัน 0.98</span><span lang="en">the slope is 0.98</span></button><button type="button" class="quiz-op" data-ok="0"><span lang="th">มีความคลาดเคลื่อน 98%</span><span lang="en">the error is 98%</span></button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden><span lang="th">ใกล้ 1 = พอดีมาก</span><span lang="en">Close to 1 = a very good fit.</span></div></fieldset><fieldset class="quiz-q"><legend><span class="n">6.</span> <span lang="th">แบบจำลอง \(y=bx+ax^2\) เป็น “เชิงเส้น” ในแง่ใด</span><span lang="en">In what sense is \(y=bx+ax^2\) “linear”?</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0"><span lang="th">เชิงเส้นใน \(x\)</span><span lang="en">linear in \(x\)</span></button><button type="button" class="quiz-op" data-ok="0"><span lang="th">กราฟเป็นเส้นตรง</span><span lang="en">its graph is a line</span></button><button type="button" class="quiz-op" data-ok="0"><span lang="th">ไม่เป็นเชิงเส้นเลย</span><span lang="en">not at all</span></button><button type="button" class="quiz-op" data-ok="1"><span lang="th">เชิงเส้นในสัมประสิทธิ์ \(a,b\)</span><span lang="en">linear in the coefficients \(a,b\)</span></button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden><span lang="th">ข้อมูลแต่ละจุดให้สมการเชิงเส้นใน \(a,b\)</span><span lang="en">Each data point gives a linear equation in \(a,b\).</span></div></fieldset><p class="quiz-score" aria-live="polite"></p></div>
+
+<h2 id="practice"><span lang="th">โจทย์สุ่มฝึกทำ</span><span lang="en">Random practice</span></h2><p class="small muted" lang="th">ระบบสุ่มตัวเลขใหม่ทุกครั้ง พิมพ์คำตอบแล้วกด “ตรวจคำตอบ” (รับเศษส่วน เช่น 3/4) ทำได้ไม่จำกัดจำนวนข้อ</p>
+<p class="small muted" lang="en">New numbers every time. Type your answer and press “Check” (fractions such as 3/4 are fine). Practise as much as you like.</p>
+<section class="widget" data-la="practice" data-gen="6"><header><span class="label"><span lang="th">ฝึกทำ</span><span lang="en">Practice</span></span><span class="title"><span lang="th">โจทย์สุ่มพร้อมเฉลย</span><span lang="en">Random problems with solutions</span></span></header><div class="w-body"></div></section>
+<!-- QUIZ:END -->
 
 <nav class="pager" id="pager" aria-label="Chapter navigation"></nav>
 

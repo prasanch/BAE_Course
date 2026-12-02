@@ -13,6 +13,8 @@
 <link rel="stylesheet" href="../../style.css">
 <script src="../../js/main.js"></script>
 <script src="../../js/analytics.js"></script>
+<script defer src="../../js/lab-core.js"></script>
+<script defer src="../../js/la-widgets.js"></script>
 <script defer src="../../js/widgets.js"></script>
 </head>
 <body>
@@ -52,8 +54,11 @@
     <li><a href="#range"><span lang="th">เรนจ์</span><span lang="en">Range</span></a></li>
     <li><a href="#rank"><span lang="th">แรงก์และภาวะศูนย์</span><span lang="en">Rank &amp; nullity</span></a></li>
     <li><a href="#inverse"><span lang="th">การแปลงผกผัน</span><span lang="en">Inverse transformations</span></a></li>
-    <li><a href="#exercises"><span lang="th">แบบฝึกหัด</span><span lang="en">Exercises</span></a></li>
-  </ol>
+        <li data-lab><a href="#lab"><span lang="th">ห้องทดลอง</span><span lang="en">Interactive lab</span></a></li>
+        <li><a href="#exercises"><span lang="th">แบบฝึกหัด</span><span lang="en">Exercises</span></a></li>
+        <li data-lab><a href="#quiz"><span lang="th">แบบทดสอบท้ายบท</span><span lang="en">End-of-chapter quiz</span></a></li>
+        <li data-lab><a href="#practice"><span lang="th">โจทย์สุ่มฝึกทำ</span><span lang="en">Random practice</span></a></li>
+          </ol>
 </nav>
 
 <!-- ============================================================ -->
@@ -338,6 +343,19 @@ w_1 &= a_{11}x_1 + \cdots + a_{1n}x_n \\ &\ \ \vdots \\ w_m &= a_{m1}x_1 + \cdot
   </div>
 </section>
 
+
+<!-- LAB:START -->
+<h2 id="lab"><span lang="th">ห้องทดลอง</span><span lang="en">Interactive lab</span></h2><p class="small muted" lang="th">ทดลองกับเครื่องมือด้านล่างเพื่อเห็นภาพของเนื้อหาในบทนี้</p>
+<p class="small muted" lang="en">Experiment with the tools below to see this chapter’s ideas in action.</p>
+<p lang="th">การแปลงสองตัวต่อกันคือการคูณเมทริกซ์ และ <strong>ลำดับมีผล</strong> เลือก \(T_1\) และ \(T_2\) แล้วเทียบ \(T_2\circ T_1\) กับ \(T_1\circ T_2\)</p>
+<p lang="en">Doing two transformations in a row multiplies their matrices, and <strong>order matters</strong>. Pick \(T_1\) and \(T_2\) and compare \(T_2\circ T_1\) with \(T_1\circ T_2\).</p>
+<section class="widget" data-la="compose"><header><span class="label"><span lang="th">ทดลอง</span><span lang="en">Interactive</span></span><span class="title"><span lang="th">การประกอบการแปลง</span><span lang="en">Composing transformations</span></span></header><div class="w-body"></div></section>
+<p lang="th">เคอร์เนลคือเวกเตอร์ทั้งหมดที่ถูกส่งไปที่ \(\mathbf0\) และเรนจ์คือผลลัพธ์ทั้งหมดที่เป็นไปได้ ลากจุด \(\mathbf x\) ในกรอบซ้าย แล้วดู \(A\mathbf x\) ในกรอบขวา</p>
+<p lang="en">The kernel is everything sent to \(\mathbf0\); the range is every possible output. Drag \(\mathbf x\) on the left and watch \(A\mathbf x\) on the right.</p>
+<section class="widget" data-la="kernel"><header><span class="label"><span lang="th">ทดลอง</span><span lang="en">Interactive</span></span><span class="title"><span lang="th">เคอร์เนล เรนจ์ rank และ nullity</span><span lang="en">Kernel, range, rank and nullity</span></span></header><div class="w-body"></div></section>
+<ul><li><span lang="th">เมทริกซ์ rank 1 ส่งทั้งระนาบลงบนเส้นตรงเดียว และ rank + nullity = 2 เสมอ</span><span lang="en">A rank-1 matrix squashes the plane onto a line, and rank + nullity = 2 always.</span></li></ul>
+<!-- LAB:END -->
+
 <!-- ============================================================ -->
 <h2 id="exercises"><span lang="th">แบบฝึกหัด</span><span lang="en">Exercises</span></h2>
 <div class="exercises">
@@ -375,6 +393,18 @@ w_1 &= a_{11}x_1 + \cdots + a_{1n}x_n \\ &\ \ \vdots \\ w_m &= a_{m1}x_1 + \cdot
     </div></details>
   </div></div></div>
 </div>
+
+
+
+
+<!-- QUIZ:START -->
+<h2 id="quiz"><span lang="th">แบบทดสอบท้ายบท</span><span lang="en">End-of-chapter quiz</span></h2><p class="small muted" lang="th">เลือกคำตอบเพื่อตรวจได้ทันที</p>
+<p class="small muted" lang="en">Pick an answer to check it straight away.</p><div class="quiz" data-quiz><fieldset class="quiz-q"><legend><span class="n">1.</span> <span lang="th">\(T(x_1,x_2)=(x_1+x_2,\ 3x_1x_2)\) เป็นการแปลงเชิงเส้นหรือไม่</span><span lang="en">Is \(T(x_1,x_2)=(x_1+x_2,\ 3x_1x_2)\) linear?</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0"><span lang="th">ขึ้นกับจุด</span><span lang="en">It depends on the point</span></button><button type="button" class="quiz-op" data-ok="0"><span lang="th">ใช่ ถ้า \(x_1=x_2\)</span><span lang="en">Yes, if \(x_1=x_2\)</span></button><button type="button" class="quiz-op" data-ok="1"><span lang="th">ไม่ใช่ เพราะมี \(x_1x_2\)</span><span lang="en">No, because of \(x_1x_2\)</span></button><button type="button" class="quiz-op" data-ok="0"><span lang="th">ใช่</span><span lang="en">Yes</span></button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden><span lang="th">เงื่อนไข \(T(\alpha\mathbf u)=\alpha T(\mathbf u)\) ไม่เป็นจริง</span><span lang="en">\(T(\alpha\mathbf u)=\alpha T(\mathbf u)\) fails.</span></div></fieldset><fieldset class="quiz-q"><legend><span class="n">2.</span> <span lang="th">\(T:\mathbb R^4\to\mathbb R^3\) มีเมทริกซ์มาตรฐานขนาด</span><span lang="en">\(T:\mathbb R^4\to\mathbb R^3\) has a standard matrix of size</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0">\(4\times3\)</button><button type="button" class="quiz-op" data-ok="1">\(3\times4\)</button><button type="button" class="quiz-op" data-ok="0">\(3\times3\)</button><button type="button" class="quiz-op" data-ok="0">\(4\times4\)</button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden><span lang="th">แถว = มิติผลลัพธ์ หลัก = มิติข้อมูลเข้า</span><span lang="en">Rows = output dimension, columns = input dimension.</span></div></fieldset><fieldset class="quiz-q"><legend><span class="n">3.</span> <span lang="th">เมทริกซ์ของ “ทำ \(T_1\) ก่อนแล้ว \(T_2\)” คือ</span><span lang="en">The matrix of “\(T_1\), then \(T_2\)” is</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0">\([T_1]^{-1}[T_2]\)</button><button type="button" class="quiz-op" data-ok="1">\([T_2][T_1]\)</button><button type="button" class="quiz-op" data-ok="0">\([T_1][T_2]\)</button><button type="button" class="quiz-op" data-ok="0">\([T_1]+[T_2]\)</button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden><span lang="th">ตัวที่ทำก่อนอยู่ทางขวา (ติดกับ \(\mathbf x\))</span><span lang="en">The first map sits on the right, next to \(\mathbf x\).</span></div></fieldset><fieldset class="quiz-q"><legend><span class="n">4.</span> <span lang="th">เมทริกซ์ \(3\times3\) ที่ \(\det A\ne0\) มี nullity เท่ากับ</span><span lang="en">A \(3\times3\) matrix with \(\det A\ne0\) has nullity</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0"><span lang="th">ไม่แน่นอน</span><span lang="en">cannot tell</span></button><button type="button" class="quiz-op" data-ok="1">0</button><button type="button" class="quiz-op" data-ok="0">1</button><button type="button" class="quiz-op" data-ok="0">3</button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden><span lang="th">เคอร์เนลมีแค่ \(\mathbf 0\)</span><span lang="en">The kernel is just \(\mathbf0\).</span></div></fieldset><fieldset class="quiz-q"><legend><span class="n">5.</span> <span lang="th">\(A_{3\times5}\) มี rank 2 แล้ว nullity เท่ากับ</span><span lang="en">\(A_{3\times5}\) has rank 2, so the nullity is</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0">2</button><button type="button" class="quiz-op" data-ok="0">5</button><button type="button" class="quiz-op" data-ok="1">3</button><button type="button" class="quiz-op" data-ok="0">1</button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden><span lang="th">rank + nullity = จำนวนหลัก = 5</span><span lang="en">rank + nullity = number of columns = 5.</span></div></fieldset><fieldset class="quiz-q"><legend><span class="n">6.</span> <span lang="th">กฎของคราเมอร์ใช้ไม่ได้เมื่อ</span><span lang="en">Cramer’s rule fails when</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0">\(\mathbf b=\mathbf 0\)</button><button type="button" class="quiz-op" data-ok="1">\(\det A=0\)</button><button type="button" class="quiz-op" data-ok="0">\(\det A&lt;0\)</button><button type="button" class="quiz-op" data-ok="0"><span lang="th">\(A\) เป็นเมทริกซ์สามเหลี่ยม</span><span lang="en">\(A\) is triangular</span></button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden><span lang="th">ต้องหารด้วย \(\det A\)</span><span lang="en">It divides by \(\det A\).</span></div></fieldset><p class="quiz-score" aria-live="polite"></p></div>
+
+<h2 id="practice"><span lang="th">โจทย์สุ่มฝึกทำ</span><span lang="en">Random practice</span></h2><p class="small muted" lang="th">ระบบสุ่มตัวเลขใหม่ทุกครั้ง พิมพ์คำตอบแล้วกด “ตรวจคำตอบ” (รับเศษส่วน เช่น 3/4) ทำได้ไม่จำกัดจำนวนข้อ</p>
+<p class="small muted" lang="en">New numbers every time. Type your answer and press “Check” (fractions such as 3/4 are fine). Practise as much as you like.</p>
+<section class="widget" data-la="practice" data-gen="4"><header><span class="label"><span lang="th">ฝึกทำ</span><span lang="en">Practice</span></span><span class="title"><span lang="th">โจทย์สุ่มพร้อมเฉลย</span><span lang="en">Random problems with solutions</span></span></header><div class="w-body"></div></section>
+<!-- QUIZ:END -->
 
 <nav class="pager" id="pager" aria-label="Chapter navigation"></nav>
 

@@ -13,6 +13,8 @@
 <link rel="stylesheet" href="../../style.css">
 <script src="../../js/main.js"></script>
 <script src="../../js/analytics.js"></script>
+<script defer src="../../js/lab-core.js"></script>
+<script defer src="../../js/la-widgets.js"></script>
 </head>
 <body>
 <header class="topbar">
@@ -48,8 +50,11 @@
     <li><a href="#det"><span lang="th">ดีเทอร์มิแนนต์</span><span lang="en">Determinants</span></a></li>
     <li><a href="#cofactor"><span lang="th">การกระจายโคแฟกเตอร์</span><span lang="en">Cofactor expansion</span></a></li>
     <li><a href="#inverse"><span lang="th">เมทริกซ์ผกผัน</span><span lang="en">The inverse matrix</span></a></li>
-    <li><a href="#exercises"><span lang="th">แบบฝึกหัด</span><span lang="en">Exercises</span></a></li>
-  </ol>
+        <li data-lab><a href="#lab"><span lang="th">ห้องทดลอง</span><span lang="en">Interactive lab</span></a></li>
+        <li><a href="#exercises"><span lang="th">แบบฝึกหัด</span><span lang="en">Exercises</span></a></li>
+        <li data-lab><a href="#quiz"><span lang="th">แบบทดสอบท้ายบท</span><span lang="en">End-of-chapter quiz</span></a></li>
+        <li data-lab><a href="#practice"><span lang="th">โจทย์สุ่มฝึกทำ</span><span lang="en">Random practice</span></a></li>
+          </ol>
 </nav>
 
 <!-- ============================================================ -->
@@ -363,6 +368,19 @@ A\mathbf{x} =
   </div>
 </section>
 
+
+<!-- LAB:START -->
+<h2 id="lab"><span lang="th">ห้องทดลอง</span><span lang="en">Interactive lab</span></h2><p class="small muted" lang="th">ทดลองกับเครื่องมือด้านล่างเพื่อเห็นภาพของเนื้อหาในบทนี้</p>
+<p class="small muted" lang="en">Experiment with the tools below to see this chapter’s ideas in action.</p>
+<p lang="th">คลิกสมาชิกของผลคูณ \(AB\) เพื่อดูว่ามาจาก “แถวของ \(A\) · หลักของ \(B\)” อย่างไร และลองเทียบกับ \(BA\)</p>
+<p lang="en">Click an entry of \(AB\) to see it as “row of \(A\) · column of \(B\)”, and compare with \(BA\).</p>
+<section class="widget" data-la="matmul"><header><span class="label"><span lang="th">ทดลอง</span><span lang="en">Interactive</span></span><span class="title"><span lang="th">การคูณเมทริกซ์ทีละช่อง</span><span lang="en">Matrix multiplication, entry by entry</span></span></header><div class="w-body"></div></section>
+<p lang="th">ดีเทอร์มิแนนต์ของเมทริกซ์ 2×2 คือพื้นที่ (มีเครื่องหมาย) ของสี่เหลี่ยมด้านขนานที่สร้างจากหลักทั้งสอง เมื่อพื้นที่เป็นศูนย์ เมทริกซ์ไม่มีอินเวอร์ส</p>
+<p lang="en">The determinant of a 2×2 matrix is the signed area of the parallelogram built from its columns. Zero area means no inverse.</p>
+<section class="widget" data-la="det2"><header><span class="label"><span lang="th">ทดลอง</span><span lang="en">Interactive</span></span><span class="title"><span lang="th">ดีเทอร์มิแนนต์ = พื้นที่</span><span lang="en">Determinant = area</span></span></header><div class="w-body"></div></section>
+<ul><li><span lang="th">ลากหลักทั้งสองให้อยู่บนเส้นเดียวกัน แล้วดู det และอินเวอร์ส</span><span lang="en">Drag both columns onto one line and watch det and the inverse.</span></li><li><span lang="th">สลับลำดับหลัก (ข้ามกัน) แล้ว det เปลี่ยนเครื่องหมาย</span><span lang="en">Cross the columns over and det changes sign.</span></li></ul>
+<!-- LAB:END -->
+
 <!-- ============================================================ -->
 <h2 id="exercises"><span lang="th">แบบฝึกหัด</span><span lang="en">Exercises</span></h2>
 
@@ -406,6 +424,18 @@ A\mathbf{x} =
     </div></details>
   </div></div></div>
 </div>
+
+
+
+
+<!-- QUIZ:START -->
+<h2 id="quiz"><span lang="th">แบบทดสอบท้ายบท</span><span lang="en">End-of-chapter quiz</span></h2><p class="small muted" lang="th">เลือกคำตอบเพื่อตรวจได้ทันที</p>
+<p class="small muted" lang="en">Pick an answer to check it straight away.</p><div class="quiz" data-quiz><fieldset class="quiz-q"><legend><span class="n">1.</span> <span lang="th">ถ้า \(A\) เป็น \(2\times3\) และ \(B\) เป็น \(3\times4\) แล้ว \(AB\) มีขนาด</span><span lang="en">If \(A\) is \(2\times3\) and \(B\) is \(3\times4\), \(AB\) is</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0">\(4\times2\)</button><button type="button" class="quiz-op" data-ok="0"><span lang="th">นิยามไม่ได้</span><span lang="en">undefined</span></button><button type="button" class="quiz-op" data-ok="1">\(2\times4\)</button><button type="button" class="quiz-op" data-ok="0">\(3\times3\)</button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden><span lang="th">(2×3)(3×4) ตัวในเท่ากัน ตัวนอกคือขนาดผลลัพธ์</span><span lang="en">Inner sizes match; outer sizes give the result.</span></div></fieldset><fieldset class="quiz-q"><legend><span class="n">2.</span> <span lang="th">\((AB)^T\) เท่ากับ</span><span lang="en">\((AB)^T\) equals</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0">\(BA\)</button><button type="button" class="quiz-op" data-ok="1">\(B^TA^T\)</button><button type="button" class="quiz-op" data-ok="0">\(A^TB^T\)</button><button type="button" class="quiz-op" data-ok="0">\(AB\)</button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden><span lang="th">ลำดับกลับด้าน</span><span lang="en">The order reverses.</span></div></fieldset><fieldset class="quiz-q"><legend><span class="n">3.</span> <span lang="th">\(\det\begin{bmatrix}3&amp;1\\4&amp;2\end{bmatrix}\) เท่ากับ</span><span lang="en">\(\det\begin{bmatrix}3&amp;1\\4&amp;2\end{bmatrix}\) is</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0">10</button><button type="button" class="quiz-op" data-ok="1">2</button><button type="button" class="quiz-op" data-ok="0">−2</button><button type="button" class="quiz-op" data-ok="0">5</button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden>\(6-4\)</div></fieldset><fieldset class="quiz-q"><legend><span class="n">4.</span> <span lang="th">เมทริกซ์ใดไม่มีอินเวอร์ส</span><span lang="en">Which matrix has no inverse?</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0">\(\begin{bmatrix}1&amp;0\\0&amp;5\end{bmatrix}\)</button><button type="button" class="quiz-op" data-ok="0">\(\begin{bmatrix}2&amp;4\\1&amp;3\end{bmatrix}\)</button><button type="button" class="quiz-op" data-ok="1">\(\begin{bmatrix}2&amp;4\\1&amp;2\end{bmatrix}\)</button><button type="button" class="quiz-op" data-ok="0">\(\begin{bmatrix}0&amp;1\\1&amp;0\end{bmatrix}\)</button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden>\(\det=4-4=0\)</div></fieldset><fieldset class="quiz-q"><legend><span class="n">5.</span> <span lang="th">การกระจายโคแฟกเตอร์ควรเลือกแถวหรือหลักแบบใด</span><span lang="en">For cofactor expansion, pick the row or column with</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0"><span lang="th">แถวแรกเสมอ</span><span lang="en">always row 1</span></button><button type="button" class="quiz-op" data-ok="0"><span lang="th">ที่มีเลขมากที่สุด</span><span lang="en">the largest numbers</span></button><button type="button" class="quiz-op" data-ok="0"><span lang="th">หลักสุดท้ายเสมอ</span><span lang="en">always the last column</span></button><button type="button" class="quiz-op" data-ok="1"><span lang="th">ที่มีเลขศูนย์มากที่สุด</span><span lang="en">the most zeros</span></button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden><span lang="th">พจน์ที่คูณศูนย์หายไปทั้งก้อน</span><span lang="en">Zero entries kill whole terms.</span></div></fieldset><fieldset class="quiz-q"><legend><span class="n">6.</span> <span lang="th">อินเวอร์สของ \(\begin{bmatrix}a&amp;b\\c&amp;d\end{bmatrix}\) คือ</span><span lang="en">The inverse of \(\begin{bmatrix}a&amp;b\\c&amp;d\end{bmatrix}\) is</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0">\(\begin{bmatrix}1/a&amp;1/b\\1/c&amp;1/d\end{bmatrix}\)</button><button type="button" class="quiz-op" data-ok="0">\(\frac{1}{ad+bc}\begin{bmatrix}d&amp;b\\c&amp;a\end{bmatrix}\)</button><button type="button" class="quiz-op" data-ok="0">\(\frac{1}{ad-bc}\begin{bmatrix}a&amp;-b\\-c&amp;d\end{bmatrix}\)</button><button type="button" class="quiz-op" data-ok="1">\(\frac{1}{ad-bc}\begin{bmatrix}d&amp;-b\\-c&amp;a\end{bmatrix}\)</button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden><span lang="th">สลับแนวทแยงหลัก เปลี่ยนเครื่องหมายแนวทแยงรอง</span><span lang="en">Swap the diagonal, negate the off-diagonal.</span></div></fieldset><p class="quiz-score" aria-live="polite"></p></div>
+
+<h2 id="practice"><span lang="th">โจทย์สุ่มฝึกทำ</span><span lang="en">Random practice</span></h2><p class="small muted" lang="th">ระบบสุ่มตัวเลขใหม่ทุกครั้ง พิมพ์คำตอบแล้วกด “ตรวจคำตอบ” (รับเศษส่วน เช่น 3/4) ทำได้ไม่จำกัดจำนวนข้อ</p>
+<p class="small muted" lang="en">New numbers every time. Type your answer and press “Check” (fractions such as 3/4 are fine). Practise as much as you like.</p>
+<section class="widget" data-la="practice" data-gen="2"><header><span class="label"><span lang="th">ฝึกทำ</span><span lang="en">Practice</span></span><span class="title"><span lang="th">โจทย์สุ่มพร้อมเฉลย</span><span lang="en">Random problems with solutions</span></span></header><div class="w-body"></div></section>
+<!-- QUIZ:END -->
 
 <nav class="pager" id="pager" aria-label="Chapter navigation"></nav>
 

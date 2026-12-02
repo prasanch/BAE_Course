@@ -13,6 +13,8 @@
 <link rel="stylesheet" href="../../style.css">
 <script src="../../js/main.js"></script>
 <script src="../../js/analytics.js"></script>
+<script defer src="../../js/lab-core.js"></script>
+<script defer src="../../js/la-widgets.js"></script>
 <script defer src="../../js/widgets.js"></script>
 </head>
 <body>
@@ -49,8 +51,11 @@
     <li><a href="#p-of-x"><span lang="th">เมื่อ \(P\) ขึ้นกับ \(x\)</span><span lang="en">When \(P\) depends on \(x\)</span></a></li>
     <li><a href="#tabular"><span lang="th">อินทิเกรตทีละส่วนแบบตาราง</span><span lang="en">Tabular integration by parts</span></a></li>
     <li><a href="#x-of-y"><span lang="th">เชิงเส้นใน \(x\): หา \(x(y)\)</span><span lang="en">Linear in \(x\): solving for \(x(y)\)</span></a></li>
-    <li><a href="#exercises"><span lang="th">แบบฝึกหัด</span><span lang="en">Exercises</span></a></li>
-  </ol>
+        <li data-lab><a href="#lab"><span lang="th">ห้องทดลอง</span><span lang="en">Interactive lab</span></a></li>
+        <li><a href="#exercises"><span lang="th">แบบฝึกหัด</span><span lang="en">Exercises</span></a></li>
+        <li data-lab><a href="#quiz"><span lang="th">แบบทดสอบท้ายบท</span><span lang="en">End-of-chapter quiz</span></a></li>
+        <li data-lab><a href="#practice"><span lang="th">โจทย์สุ่มฝึกทำ</span><span lang="en">Random practice</span></a></li>
+          </ol>
 </nav>
 
 <!-- ============================================================ -->
@@ -283,6 +288,18 @@
   </div>
 </div>
 
+
+<!-- LAB:START -->
+<h2 id="lab"><span lang="th">ห้องทดลอง</span><span lang="en">Interactive lab</span></h2><p class="small muted" lang="th">ทดลองกับเครื่องมือด้านล่างเพื่อเห็นภาพของเนื้อหาในบทนี้</p>
+<p class="small muted" lang="en">Experiment with the tools below to see this chapter’s ideas in action.</p>
+<p lang="th">สนามทิศทางของสมการเชิงเส้นอันดับหนึ่ง ผลเฉลยทุกเส้นเข้าหา “ผลเฉลยสถานะคงตัว” เมื่อ \(x\) มาก (พจน์ \(Ce^{-\int P}\) หายไป) ลองลากจุดเริ่มต้นหลายตำแหน่ง</p>
+<p lang="en">Slope fields of first-order linear equations. All solutions approach the steady state as \(x\) grows (the \(Ce^{-\int P}\) term dies away). Try several starting points.</p>
+<section class="widget" data-la="slope" data-set="lin"><header><span class="label"><span lang="th">ทดลอง</span><span lang="en">Interactive</span></span><span class="title"><span lang="th">สนามทิศทางของสมการเชิงเส้น</span><span lang="en">Slope fields of linear equations</span></span></header><div class="w-body"></div></section>
+<p lang="th">ทบทวนทั้ง 4 แบบ: สมการเชิงเส้นมักแก้ได้ด้วยวิธีอื่นด้วย</p>
+<p lang="en">Review all four types — linear equations often fit other methods too.</p>
+<section class="widget" data-la="classify"><header><span class="label"><span lang="th">ทดลอง</span><span lang="en">Interactive</span></span><span class="title"><span lang="th">แก้ด้วยวิธีใดได้บ้าง</span><span lang="en">Which methods apply?</span></span></header><div class="w-body"></div></section>
+<!-- LAB:END -->
+
 <!-- ============================================================ -->
 <h2 id="exercises"><span lang="th">แบบฝึกหัด</span><span lang="en">Exercises</span></h2>
 <div class="exercises">
@@ -319,6 +336,18 @@
     </div></details>
   </div></div></div>
 </div>
+
+
+
+
+<!-- QUIZ:START -->
+<h2 id="quiz"><span lang="th">แบบทดสอบท้ายบท</span><span lang="en">End-of-chapter quiz</span></h2><p class="small muted" lang="th">เลือกคำตอบเพื่อตรวจได้ทันที</p>
+<p class="small muted" lang="en">Pick an answer to check it straight away.</p><div class="quiz" data-quiz><fieldset class="quiz-q"><legend><span class="n">1.</span> <span lang="th">รูปมาตรฐานของสมการเชิงเส้นอันดับหนึ่งคือ</span><span lang="en">The standard form of a first-order linear equation is</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0">\(y''+Py'+Qy=0\)</button><button type="button" class="quiz-op" data-ok="0">\(y'=P(x)Q(y)\)</button><button type="button" class="quiz-op" data-ok="1">\(y'+P(x)y=Q(x)\)</button><button type="button" class="quiz-op" data-ok="0">\(M\,dx+N\,dy=0\)</button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden><span lang="th">สัมประสิทธิ์ของ \(y'\) ต้องเป็น 1</span><span lang="en">The coefficient of \(y'\) must be 1.</span></div></fieldset><fieldset class="quiz-q"><legend><span class="n">2.</span> <span lang="th">ตัวประกอบอินทิเกรตของ \(y'+\frac{2}{x}y=x\) คือ</span><span lang="en">The integrating factor of \(y'+\frac{2}{x}y=x\) is</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0">\(e^{2x}\)</button><button type="button" class="quiz-op" data-ok="0">\(\frac{1}{x^2}\)</button><button type="button" class="quiz-op" data-ok="0">\(2\ln x\)</button><button type="button" class="quiz-op" data-ok="1">\(x^2\)</button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden>\(e^{2\ln x}=x^2\)</div></fieldset><fieldset class="quiz-q"><legend><span class="n">3.</span> <span lang="th">\(xy'+3y=x\) มี \(P(x)\) เท่ากับ</span><span lang="en">For \(xy'+3y=x\), \(P(x)=\)</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0">3</button><button type="button" class="quiz-op" data-ok="0">\(3x\)</button><button type="button" class="quiz-op" data-ok="1">\(\frac{3}{x}\)</button><button type="button" class="quiz-op" data-ok="0">\(x\)</button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden><span lang="th">หารด้วย \(x\) ก่อน</span><span lang="en">Divide by \(x\) first.</span></div></fieldset><fieldset class="quiz-q"><legend><span class="n">4.</span> <span lang="th">หลังคูณด้วย \(\mu\) ด้านซ้ายจะกลายเป็น</span><span lang="en">After multiplying by \(\mu\), the left side becomes</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0"><span lang="th">\(\mu y'\) เท่านั้น</span><span lang="en">only \(\mu y'\)</span></button><button type="button" class="quiz-op" data-ok="0">\(\mu'y\)</button><button type="button" class="quiz-op" data-ok="1">\(\frac{d}{dx}(\mu y)\)</button><button type="button" class="quiz-op" data-ok="0">\(\frac{d}{dx}(\mu+y)\)</button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden><span lang="th">กฎผลคูณ และ \(\mu'=P\mu\)</span><span lang="en">Product rule with \(\mu'=P\mu\).</span></div></fieldset><fieldset class="quiz-q"><legend><span class="n">5.</span> <span lang="th">ผลเฉลยของ \(y'+3y=6\) เมื่อ \(x\to\infty\) เข้าหา</span><span lang="en">As \(x\to\infty\), solutions of \(y'+3y=6\) approach</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0">0</button><button type="button" class="quiz-op" data-ok="1">2</button><button type="button" class="quiz-op" data-ok="0">6</button><button type="button" class="quiz-op" data-ok="0">\(\infty\)</button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden>\(y=2+Ce^{-3x}\)</div></fieldset><fieldset class="quiz-q"><legend><span class="n">6.</span> <span lang="th">ทำไมจึงไม่ต้องใส่ค่าคงที่ใน \(\mu=e^{\int P\,dx}\)</span><span lang="en">Why can we drop the constant in \(\mu=e^{\int P\,dx}\)?</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="1"><span lang="th">\(e^C\) เป็นตัวคูณที่ตัดกันทั้งสองข้าง</span><span lang="en">\(e^C\) is a factor that cancels from both sides</span></button><button type="button" class="quiz-op" data-ok="0"><span lang="th">ต้องใส่เสมอ</span><span lang="en">we may not drop it</span></button><button type="button" class="quiz-op" data-ok="0"><span lang="th">เพราะ \(C=0\) เสมอ</span><span lang="en">because \(C=0\) always</span></button><button type="button" class="quiz-op" data-ok="0"><span lang="th">เพราะ \(\mu\) ต้องเป็น 1</span><span lang="en">because \(\mu\) must be 1</span></button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden><span lang="th">ค่าคงที่ที่ต้องใช้มาจาก \(\int\mu Q\,dx\)</span><span lang="en">The constant we need comes from \(\int\mu Q\,dx\).</span></div></fieldset><p class="quiz-score" aria-live="polite"></p></div>
+
+<h2 id="practice"><span lang="th">โจทย์สุ่มฝึกทำ</span><span lang="en">Random practice</span></h2><p class="small muted" lang="th">ระบบสุ่มตัวเลขใหม่ทุกครั้ง พิมพ์คำตอบแล้วกด “ตรวจคำตอบ” (รับเศษส่วน เช่น 3/4) ทำได้ไม่จำกัดจำนวนข้อ</p>
+<p class="small muted" lang="en">New numbers every time. Type your answer and press “Check” (fractions such as 3/4 are fine). Practise as much as you like.</p>
+<section class="widget" data-la="practice" data-gen="10"><header><span class="label"><span lang="th">ฝึกทำ</span><span lang="en">Practice</span></span><span class="title"><span lang="th">โจทย์สุ่มพร้อมเฉลย</span><span lang="en">Random problems with solutions</span></span></header><div class="w-body"></div></section>
+<!-- QUIZ:END -->
 
 <nav class="pager" id="pager" aria-label="Chapter navigation"></nav>
 

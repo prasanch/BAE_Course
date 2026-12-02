@@ -13,6 +13,8 @@
 <link rel="stylesheet" href="../../style.css">
 <script src="../../js/main.js"></script>
 <script src="../../js/analytics.js"></script>
+<script defer src="../../js/lab-core.js"></script>
+<script defer src="../../js/la-widgets.js"></script>
 </head>
 <body>
 <header class="topbar">
@@ -46,8 +48,11 @@
     <li><a href="#exact"><span lang="th">สมการแม่นตรง</span><span lang="en">Exact equations</span></a></li>
     <li><a href="#exact-examples"><span lang="th">ตัวอย่างสมการแม่นตรง</span><span lang="en">Exact examples</span></a></li>
     <li><a href="#summary"><span lang="th">สรุป: เลือกวิธีไหน</span><span lang="en">Summary: which method?</span></a></li>
-    <li><a href="#exercises"><span lang="th">แบบฝึกหัด</span><span lang="en">Exercises</span></a></li>
-  </ol>
+        <li data-lab><a href="#lab"><span lang="th">ห้องทดลอง</span><span lang="en">Interactive lab</span></a></li>
+        <li><a href="#exercises"><span lang="th">แบบฝึกหัด</span><span lang="en">Exercises</span></a></li>
+        <li data-lab><a href="#quiz"><span lang="th">แบบทดสอบท้ายบท</span><span lang="en">End-of-chapter quiz</span></a></li>
+        <li data-lab><a href="#practice"><span lang="th">โจทย์สุ่มฝึกทำ</span><span lang="en">Random practice</span></a></li>
+          </ol>
 </nav>
 
 <!-- ============================================================ -->
@@ -222,6 +227,18 @@
 </table>
 </div>
 
+
+<!-- LAB:START -->
+<h2 id="lab"><span lang="th">ห้องทดลอง</span><span lang="en">Interactive lab</span></h2><p class="small muted" lang="th">ทดลองกับเครื่องมือด้านล่างเพื่อเห็นภาพของเนื้อหาในบทนี้</p>
+<p class="small muted" lang="en">Experiment with the tools below to see this chapter’s ideas in action.</p>
+<p lang="th">สนามทิศทางของสมการเอกพันธ์และสมการแม่นตรงจากในบท ผลเฉลยของสมการแม่นตรงคือเส้นระดับ \(f(x,y)=C\) ลากจุดเริ่มต้นแล้วดูว่า \(C\) เท่าไร</p>
+<p lang="en">Slope fields of the homogeneous and exact equations from the chapter. Solutions of an exact equation are level curves \(f(x,y)=C\); drag the starting point to read \(C\).</p>
+<section class="widget" data-la="slope" data-set="exact"><header><span class="label"><span lang="th">ทดลอง</span><span lang="en">Interactive</span></span><span class="title"><span lang="th">สนามทิศทาง: เอกพันธ์และแม่นตรง</span><span lang="en">Slope fields: homogeneous and exact</span></span></header><div class="w-body"></div></section>
+<p lang="th">เกมจำแนกประเภท: สมการเดียวอาจแก้ได้หลายวิธี เลือกทุกวิธีที่ใช้ได้</p>
+<p lang="en">Classification game: one equation may suit several methods. Choose every one that applies.</p>
+<section class="widget" data-la="classify"><header><span class="label"><span lang="th">ทดลอง</span><span lang="en">Interactive</span></span><span class="title"><span lang="th">แก้ด้วยวิธีใดได้บ้าง</span><span lang="en">Which methods apply?</span></span></header><div class="w-body"></div></section>
+<!-- LAB:END -->
+
 <!-- ============================================================ -->
 <h2 id="exercises"><span lang="th">แบบฝึกหัด</span><span lang="en">Exercises</span></h2>
 <div class="exercises">
@@ -259,6 +276,18 @@
     </div></details>
   </div></div></div>
 </div>
+
+
+
+
+<!-- QUIZ:START -->
+<h2 id="quiz"><span lang="th">แบบทดสอบท้ายบท</span><span lang="en">End-of-chapter quiz</span></h2><p class="small muted" lang="th">เลือกคำตอบเพื่อตรวจได้ทันที</p>
+<p class="small muted" lang="en">Pick an answer to check it straight away.</p><div class="quiz" data-quiz><fieldset class="quiz-q"><legend><span class="n">1.</span> <span lang="th">สมการใดเป็นสมการเอกพันธ์</span><span lang="en">Which equation is homogeneous?</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0">\((x+1)\,dx+y\,dy=0\)</button><button type="button" class="quiz-op" data-ok="0">\(dx+e^y\,dy=0\)</button><button type="button" class="quiz-op" data-ok="0">\(y\,dx+x^2\,dy=0\)</button><button type="button" class="quiz-op" data-ok="1">\((x^2+y^2)\,dx-xy\,dy=0\)</button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden><span lang="th">ทุกพจน์ดีกรีรวม 2</span><span lang="en">Every term has total degree 2.</span></div></fieldset><fieldset class="quiz-q"><legend><span class="n">2.</span> <span lang="th">สมการเอกพันธ์แก้โดยแทน</span><span lang="en">A homogeneous equation is solved by substituting</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0">\(y=e^v\)</button><button type="button" class="quiz-op" data-ok="0">\(v=xy\)</button><button type="button" class="quiz-op" data-ok="1">\(y=vx\)</button><button type="button" class="quiz-op" data-ok="0">\(y=x+v\)</button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden><span lang="th">แล้วจะกลายเป็นสมการแยกตัวแปรได้</span><span lang="en">It then becomes separable.</span></div></fieldset><fieldset class="quiz-q"><legend><span class="n">3.</span> <span lang="th">\(M\,dx+N\,dy=0\) เป็นสมการแม่นตรงเมื่อ</span><span lang="en">\(M\,dx+N\,dy=0\) is exact when</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="1">\(\frac{\partial M}{\partial y}=\frac{\partial N}{\partial x}\)</button><button type="button" class="quiz-op" data-ok="0">\(M=N\)</button><button type="button" class="quiz-op" data-ok="0">\(M_x+N_y=0\)</button><button type="button" class="quiz-op" data-ok="0">\(\frac{\partial M}{\partial x}=\frac{\partial N}{\partial y}\)</button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden><span lang="th">อนุพันธ์ย่อยผสมเท่ากัน</span><span lang="en">Mixed partials are equal.</span></div></fieldset><fieldset class="quiz-q"><legend><span class="n">4.</span> <span lang="th">\((2xy+3)\,dx+(x^2+k)\,dy=0\) แม่นตรงเมื่อ \(k\) เท่ากับ</span><span lang="en">\((2xy+3)\,dx+(x^2+k)\,dy=0\) is exact for</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="1"><span lang="th">ทุกค่าของ \(k\)</span><span lang="en">every \(k\)</span></button><button type="button" class="quiz-op" data-ok="0">\(k=3\)</button><button type="button" class="quiz-op" data-ok="0">\(k=0\)</button><button type="button" class="quiz-op" data-ok="0"><span lang="th">ไม่มีค่า \(k\)</span><span lang="en">no \(k\)</span></button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden><span lang="th">\(M_y=2x=N_x\) ไม่ขึ้นกับ \(k\)</span><span lang="en">\(M_y=2x=N_x\) for any \(k\).</span></div></fieldset><fieldset class="quiz-q"><legend><span class="n">5.</span> <span lang="th">ผลเฉลยของ \((4x-y)\,dx+(6y-x)\,dy=0\) คือ</span><span lang="en">The solution of \((4x-y)\,dx+(6y-x)\,dy=0\) is</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="1">\(2x^2-xy+3y^2=C\)</button><button type="button" class="quiz-op" data-ok="0">\(2x^2+3y^2=C\)</button><button type="button" class="quiz-op" data-ok="0">\(2x^2-2xy+3y^2=C\)</button><button type="button" class="quiz-op" data-ok="0">\(4x^2-xy+6y^2=C\)</button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden><span lang="th">นับพจน์ \(-xy\) ครั้งเดียว</span><span lang="en">Count the \(-xy\) term once.</span></div></fieldset><fieldset class="quiz-q"><legend><span class="n">6.</span> <span lang="th">ถ้า \(f(x,y)=C\) เป็นผลเฉลย แล้ว \(df\) เท่ากับ</span><span lang="en">If \(f(x,y)=C\) is a solution, then \(df=\)</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0">\(C\)</button><button type="button" class="quiz-op" data-ok="0">\(f_x\)</button><button type="button" class="quiz-op" data-ok="0">1</button><button type="button" class="quiz-op" data-ok="1">0</button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden><span lang="th">\(f\) คงที่ตามผลเฉลย</span><span lang="en">\(f\) is constant along the solution.</span></div></fieldset><p class="quiz-score" aria-live="polite"></p></div>
+
+<h2 id="practice"><span lang="th">โจทย์สุ่มฝึกทำ</span><span lang="en">Random practice</span></h2><p class="small muted" lang="th">ระบบสุ่มตัวเลขใหม่ทุกครั้ง พิมพ์คำตอบแล้วกด “ตรวจคำตอบ” (รับเศษส่วน เช่น 3/4) ทำได้ไม่จำกัดจำนวนข้อ</p>
+<p class="small muted" lang="en">New numbers every time. Type your answer and press “Check” (fractions such as 3/4 are fine). Practise as much as you like.</p>
+<section class="widget" data-la="practice" data-gen="9"><header><span class="label"><span lang="th">ฝึกทำ</span><span lang="en">Practice</span></span><span class="title"><span lang="th">โจทย์สุ่มพร้อมเฉลย</span><span lang="en">Random problems with solutions</span></span></header><div class="w-body"></div></section>
+<!-- QUIZ:END -->
 
 <nav class="pager" id="pager" aria-label="Chapter navigation"></nav>
 

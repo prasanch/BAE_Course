@@ -13,6 +13,8 @@
 <link rel="stylesheet" href="../../style.css">
 <script src="../../js/main.js"></script>
 <script src="../../js/analytics.js"></script>
+<script defer src="../../js/lab-core.js"></script>
+<script defer src="../../js/la-widgets.js"></script>
 <script defer src="../../js/widgets.js"></script>
 </head>
 <body>
@@ -47,8 +49,11 @@
     <li><a href="#transform"><span lang="th">การแปลงฟูเรียร์</span><span lang="en">The Fourier transform</span></a></li>
     <li><a href="#pulse"><span lang="th">ตัวอย่าง: พัลส์สี่เหลี่ยม</span><span lang="en">Example: rectangular pulse</span></a></li>
     <li><a href="#explore-pulse"><span lang="th">ทดลอง: ความกว้าง vs สเปกตรัม</span><span lang="en">Explore: width vs spectrum</span></a></li>
-    <li><a href="#exercises"><span lang="th">แบบฝึกหัด</span><span lang="en">Exercises</span></a></li>
-  </ol>
+        <li data-lab><a href="#lab"><span lang="th">ห้องทดลอง</span><span lang="en">Interactive lab</span></a></li>
+        <li><a href="#exercises"><span lang="th">แบบฝึกหัด</span><span lang="en">Exercises</span></a></li>
+        <li data-lab><a href="#quiz"><span lang="th">แบบทดสอบท้ายบท</span><span lang="en">End-of-chapter quiz</span></a></li>
+        <li data-lab><a href="#practice"><span lang="th">โจทย์สุ่มฝึกทำ</span><span lang="en">Random practice</span></a></li>
+          </ol>
 </nav>
 
 <!-- ============================================================ -->
@@ -188,6 +193,16 @@
   <p lang="en">The Fourier transform <strong>is linear</strong>: \(\mathcal F\{\alpha f + \beta g\} = \alpha\mathcal F\{f\} + \beta\mathcal F\{g\}\). It also turns derivatives into multiplication (\(\mathcal F\{f'\} = i\omega F\)), converting differential equations into algebraic ones — an idea we use (through the <a href="ch12-laplace.html">Laplace transform</a>) in the ODE part.</p>
 </div>
 
+
+<!-- LAB:START -->
+<h2 id="lab"><span lang="th">ห้องทดลอง</span><span lang="en">Interactive lab</span></h2><p class="small muted" lang="th">ทดลองกับเครื่องมือด้านล่างเพื่อเห็นภาพของเนื้อหาในบทนี้</p>
+<p class="small muted" lang="en">Experiment with the tools below to see this chapter’s ideas in action.</p>
+<p lang="th">ลองสร้างคลื่นเองจากไซน์และโคไซน์: เลื่อนสัมประสิทธิ์ให้เส้นสีน้ำเงินทับเส้นสีเทา (ค่าคลาดเคลื่อน RMS ต่ำกว่า 0.2 ถือว่าเก่งมาก) แล้วกด “เฉลยสัมประสิทธิ์” เพื่อเทียบกับสูตร</p>
+<p lang="en">Build a wave yourself from sines and cosines: move the coefficients until the blue curve covers the grey one (RMS error below 0.2 is excellent), then press “Show coefficients” to compare with the formulas.</p>
+<section class="widget" data-la="harmonics"><header><span class="label"><span lang="th">ทดลอง</span><span lang="en">Interactive</span></span><span class="title"><span lang="th">สร้างอนุกรมฟูเรียร์ด้วยมือ</span><span lang="en">Build a Fourier series by hand</span></span></header><div class="w-body"></div></section>
+<ul><li><span lang="th">คลื่นสี่เหลี่ยมและฟันเลื่อยเป็นฟังก์ชันคี่ (รอบค่าเฉลี่ย) จึงใช้แต่ \(b_n\) ส่วนสามเหลี่ยม \(|t|\) เป็นฟังก์ชันคู่ จึงใช้แต่ \(a_n\)</span><span lang="en">Square and sawtooth waves are odd (about their mean), so only \(b_n\) appear; the triangle \(|t|\) is even, so only \(a_n\).</span></li></ul>
+<!-- LAB:END -->
+
 <!-- ============================================================ -->
 <h2 id="exercises"><span lang="th">แบบฝึกหัด</span><span lang="en">Exercises</span></h2>
 <div class="exercises">
@@ -211,6 +226,18 @@
     </div></details>
   </div></div></div>
 </div>
+
+
+
+
+<!-- QUIZ:START -->
+<h2 id="quiz"><span lang="th">แบบทดสอบท้ายบท</span><span lang="en">End-of-chapter quiz</span></h2><p class="small muted" lang="th">เลือกคำตอบเพื่อตรวจได้ทันที</p>
+<p class="small muted" lang="en">Pick an answer to check it straight away.</p><div class="quiz" data-quiz><fieldset class="quiz-q"><legend><span class="n">1.</span> <span lang="th">ใน \(f(t)=\frac{a_0}{2}+\sum(a_n\cos nt+b_n\sin nt)\) ค่า \(\frac{a_0}{2}\) คือ</span><span lang="en">In \(f(t)=\frac{a_0}{2}+\sum(a_n\cos nt+b_n\sin nt)\), \(\frac{a_0}{2}\) is</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0">\(f(0)\)</button><button type="button" class="quiz-op" data-ok="1"><span lang="th">ค่าเฉลี่ยของ \(f\) ในหนึ่งคาบ</span><span lang="en">the average of \(f\) over a period</span></button><button type="button" class="quiz-op" data-ok="0"><span lang="th">คาบ</span><span lang="en">the period</span></button><button type="button" class="quiz-op" data-ok="0"><span lang="th">ค่าสูงสุดของ \(f\)</span><span lang="en">the maximum of \(f\)</span></button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden>\(\frac{1}{2\pi}\int_0^{2\pi}f\,dt\)</div></fieldset><fieldset class="quiz-q"><legend><span class="n">2.</span> <span lang="th">ถ้า \(f\) เป็นฟังก์ชันคี่ จะได้</span><span lang="en">If \(f\) is odd,</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="1">\(a_0=a_n=0\)</button><button type="button" class="quiz-op" data-ok="0">\(b_n=0\)</button><button type="button" class="quiz-op" data-ok="0">\(a_n=b_n\)</button><button type="button" class="quiz-op" data-ok="0"><span lang="th">ทุกสัมประสิทธิ์เป็น 0</span><span lang="en">every coefficient is 0</span></button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden><span lang="th">\(f\cos nt\) เป็นฟังก์ชันคี่ ปริพันธ์ได้ 0</span><span lang="en">\(f\cos nt\) is odd, so its integral is 0.</span></div></fieldset><fieldset class="quiz-q"><legend><span class="n">3.</span> <span lang="th">ในตัวอย่าง 7.1 \(b_2\) เท่ากับ</span><span lang="en">In Example 7.1, \(b_2\) is</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="1">0</button><button type="button" class="quiz-op" data-ok="0">\(\frac{1}{2\pi}\)</button><button type="button" class="quiz-op" data-ok="0">\(\frac{2}{\pi}\)</button><button type="button" class="quiz-op" data-ok="0">\(\frac{1}{\pi}\)</button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden>\(\frac{1-(-1)^2}{2\pi}=0\)</div></fieldset><fieldset class="quiz-q"><legend><span class="n">4.</span> <span lang="th">ปรากฏการณ์กิบส์คือ</span><span lang="en">The Gibbs phenomenon is</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0"><span lang="th">คาบเปลี่ยน</span><span lang="en">the period changing</span></button><button type="button" class="quiz-op" data-ok="0"><span lang="th">\(a_0\) เป็นลบ</span><span lang="en">\(a_0\) becoming negative</span></button><button type="button" class="quiz-op" data-ok="1"><span lang="th">การพุ่งเกินราว 9% ใกล้จุดกระโดดที่ไม่หายไป</span><span lang="en">a ~9% overshoot near a jump that never disappears</span></button><button type="button" class="quiz-op" data-ok="0"><span lang="th">อนุกรมลู่ออก</span><span lang="en">the series diverging</span></button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden><span lang="th">เพิ่มพจน์แล้วยอดแหลมแคบลงแต่สูงเท่าเดิม</span><span lang="en">More terms make the spike narrower, not lower.</span></div></fieldset><fieldset class="quiz-q"><legend><span class="n">5.</span> <span lang="th">พัลส์ที่กว้างในเวลา (\(a\) มาก) จะมีสเปกตรัม</span><span lang="en">A pulse that is wide in time has a spectrum that is</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0"><span lang="th">เท่าเดิม</span><span lang="en">unchanged</span></button><button type="button" class="quiz-op" data-ok="0"><span lang="th">กว้างและเตี้ย</span><span lang="en">wide and low</span></button><button type="button" class="quiz-op" data-ok="0"><span lang="th">เป็นศูนย์</span><span lang="en">zero</span></button><button type="button" class="quiz-op" data-ok="1"><span lang="th">แคบและสูง</span><span lang="en">narrow and tall</span></button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden><span lang="th">หลักความไม่แน่นอนเวลา–ความถี่</span><span lang="en">Time–frequency uncertainty.</span></div></fieldset><fieldset class="quiz-q"><legend><span class="n">6.</span> <span lang="th">\(e^{i\theta}-e^{-i\theta}\) เท่ากับ</span><span lang="en">\(e^{i\theta}-e^{-i\theta}\) equals</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0">\(2\sin\theta\)</button><button type="button" class="quiz-op" data-ok="0">0</button><button type="button" class="quiz-op" data-ok="1">\(2i\sin\theta\)</button><button type="button" class="quiz-op" data-ok="0">\(2\cos\theta\)</button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden><span lang="th">สูตรของออยเลอร์</span><span lang="en">Euler’s formula.</span></div></fieldset><p class="quiz-score" aria-live="polite"></p></div>
+
+<h2 id="practice"><span lang="th">โจทย์สุ่มฝึกทำ</span><span lang="en">Random practice</span></h2><p class="small muted" lang="th">ระบบสุ่มตัวเลขใหม่ทุกครั้ง พิมพ์คำตอบแล้วกด “ตรวจคำตอบ” (รับเศษส่วน เช่น 3/4) ทำได้ไม่จำกัดจำนวนข้อ</p>
+<p class="small muted" lang="en">New numbers every time. Type your answer and press “Check” (fractions such as 3/4 are fine). Practise as much as you like.</p>
+<section class="widget" data-la="practice" data-gen="7"><header><span class="label"><span lang="th">ฝึกทำ</span><span lang="en">Practice</span></span><span class="title"><span lang="th">โจทย์สุ่มพร้อมเฉลย</span><span lang="en">Random problems with solutions</span></span></header><div class="w-body"></div></section>
+<!-- QUIZ:END -->
 
 <nav class="pager" id="pager" aria-label="Chapter navigation"></nav>
 

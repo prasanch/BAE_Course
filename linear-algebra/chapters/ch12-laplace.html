@@ -13,6 +13,8 @@
 <link rel="stylesheet" href="../../style.css">
 <script src="../../js/main.js"></script>
 <script src="../../js/analytics.js"></script>
+<script defer src="../../js/lab-core.js"></script>
+<script defer src="../../js/la-widgets.js"></script>
 </head>
 <body>
 <header class="topbar">
@@ -50,8 +52,11 @@
     <li><a href="#ode"><span lang="th">แก้ ODE ด้วยลาปลาซ</span><span lang="en">Solving ODEs with Laplace</span></a></li>
     <li><a href="#shift"><span lang="th">ทฤษฎีบทการเลื่อน</span><span lang="en">The shifting theorem</span></a></li>
     <li><a href="#table"><span lang="th">ตารางการแปลงลาปลาซ</span><span lang="en">Table of transforms</span></a></li>
-    <li><a href="#exercises"><span lang="th">แบบฝึกหัด</span><span lang="en">Exercises</span></a></li>
-  </ol>
+        <li data-lab><a href="#lab"><span lang="th">ห้องทดลอง</span><span lang="en">Interactive lab</span></a></li>
+        <li><a href="#exercises"><span lang="th">แบบฝึกหัด</span><span lang="en">Exercises</span></a></li>
+        <li data-lab><a href="#quiz"><span lang="th">แบบทดสอบท้ายบท</span><span lang="en">End-of-chapter quiz</span></a></li>
+        <li data-lab><a href="#practice"><span lang="th">โจทย์สุ่มฝึกทำ</span><span lang="en">Random practice</span></a></li>
+          </ol>
 </nav>
 
 <!-- ============================================================ -->
@@ -350,6 +355,18 @@
   </div>
 </section>
 
+
+<!-- LAB:START -->
+<h2 id="lab"><span lang="th">ห้องทดลอง</span><span lang="en">Interactive lab</span></h2><p class="small muted" lang="th">ทดลองกับเครื่องมือด้านล่างเพื่อเห็นภาพของเนื้อหาในบทนี้</p>
+<p class="small muted" lang="en">Experiment with the tools below to see this chapter’s ideas in action.</p>
+<p lang="th">การแปลงลาปลาซคือ “พื้นที่ใต้ \(e^{-st}f(t)\)” เลือกฟังก์ชัน เลื่อน \(s\) แล้วเทียบพื้นที่ที่คำนวณเชิงตัวเลขกับสูตรในตาราง</p>
+<p lang="en">The Laplace transform is “the area under \(e^{-st}f(t)\)”. Choose a function, move \(s\), and compare the numerical area with the table formula.</p>
+<section class="widget" data-la="laplace"><header><span class="label"><span lang="th">ทดลอง</span><span lang="en">Interactive</span></span><span class="title"><span lang="th">ปริพันธ์ที่นิยามการแปลงลาปลาซ</span><span lang="en">The integral behind the Laplace transform</span></span></header><div class="w-body"></div></section>
+<p lang="th">บัตรคำสำหรับท่องตาราง: นึกคำตอบก่อนแล้วคลิกพลิกดู</p>
+<p lang="en">Flash cards for the table: recall, then click to flip.</p>
+<section class="widget" data-la="cards"><header><span class="label"><span lang="th">ทดลอง</span><span lang="en">Interactive</span></span><span class="title"><span lang="th">บัตรคำตารางการแปลงลาปลาซ</span><span lang="en">Laplace table flash cards</span></span></header><div class="w-body"></div></section>
+<!-- LAB:END -->
+
 <!-- ============================================================ -->
 <h2 id="exercises"><span lang="th">แบบฝึกหัด</span><span lang="en">Exercises</span></h2>
 <div class="exercises">
@@ -393,6 +410,18 @@
     </div></details>
   </div></div></div>
 </div>
+
+
+
+
+<!-- QUIZ:START -->
+<h2 id="quiz"><span lang="th">แบบทดสอบท้ายบท</span><span lang="en">End-of-chapter quiz</span></h2><p class="small muted" lang="th">เลือกคำตอบเพื่อตรวจได้ทันที</p>
+<p class="small muted" lang="en">Pick an answer to check it straight away.</p><div class="quiz" data-quiz><fieldset class="quiz-q"><legend><span class="n">1.</span> <span lang="th">\(\mathcal L\{e^{3t}\}\) เท่ากับ</span><span lang="en">\(\mathcal L\{e^{3t}\}\) is</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="1"><span lang="th">\(\frac{1}{s-3}\) (สำหรับ \(s&gt;3\))</span><span lang="en">\(\frac{1}{s-3}\) (for \(s&gt;3\))</span></button><button type="button" class="quiz-op" data-ok="0">\(\frac{s}{s^2+9}\)</button><button type="button" class="quiz-op" data-ok="0">\(\frac{3}{s}\)</button><button type="button" class="quiz-op" data-ok="0">\(\frac{1}{s+3}\)</button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden><span lang="th">ตัวอย่าง 12.2</span><span lang="en">Example 12.2.</span></div></fieldset><fieldset class="quiz-q"><legend><span class="n">2.</span> <span lang="th">\(\mathcal L\{\sin2t\}\) เท่ากับ</span><span lang="en">\(\mathcal L\{\sin2t\}\) is</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0">\(\frac{1}{s^2+4}\)</button><button type="button" class="quiz-op" data-ok="0">\(\frac{s}{s^2+4}\)</button><button type="button" class="quiz-op" data-ok="1">\(\frac{2}{s^2+4}\)</button><button type="button" class="quiz-op" data-ok="0">\(\frac{2}{s^2-4}\)</button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden>\(\frac{a}{s^2+a^2}\)</div></fieldset><fieldset class="quiz-q"><legend><span class="n">3.</span> <span lang="th">\(\mathcal L\{y'\}\) เท่ากับ</span><span lang="en">\(\mathcal L\{y'\}\) is</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0">\(sY\)</button><button type="button" class="quiz-op" data-ok="1">\(sY-y(0)\)</button><button type="button" class="quiz-op" data-ok="0">\(s^2Y-y(0)\)</button><button type="button" class="quiz-op" data-ok="0">\(Y-y(0)\)</button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden><span lang="th">ปริพันธ์ทีละส่วน</span><span lang="en">Integration by parts.</span></div></fieldset><fieldset class="quiz-q"><legend><span class="n">4.</span> <span lang="th">\(\mathcal L^{-1}\left\{\frac{3}{s}\right\}\) เท่ากับ</span><span lang="en">\(\mathcal L^{-1}\left\{\frac{3}{s}\right\}\) is</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0">\(\frac{1}{3}\)</button><button type="button" class="quiz-op" data-ok="0">\(e^{3t}\)</button><button type="button" class="quiz-op" data-ok="1">3</button><button type="button" class="quiz-op" data-ok="0">\(3t\)</button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden><span lang="th">\(\mathcal L\{1\}=\frac1s\) และการแปลงเป็นเชิงเส้น</span><span lang="en">\(\mathcal L\{1\}=\frac1s\), and the transform is linear.</span></div></fieldset><fieldset class="quiz-q"><legend><span class="n">5.</span> <span lang="th">ทฤษฎีบทการเลื่อน: \(\mathcal L\{e^{-2t}\cos t\}\) เท่ากับ</span><span lang="en">Shifting theorem: \(\mathcal L\{e^{-2t}\cos t\}\) is</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0">\(\frac{s}{s^2+1}\cdot e^{-2}\)</button><button type="button" class="quiz-op" data-ok="1">\(\frac{s+2}{(s+2)^2+1}\)</button><button type="button" class="quiz-op" data-ok="0">\(\frac{s-2}{(s-2)^2+1}\)</button><button type="button" class="quiz-op" data-ok="0">\(\frac{1}{(s+2)^2+1}\)</button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden><span lang="th">แทน \(s\) ด้วย \(s+2\)</span><span lang="en">Replace \(s\) by \(s+2\).</span></div></fieldset><fieldset class="quiz-q"><legend><span class="n">6.</span> <span lang="th">ใช้ลาปลาซแก้ \(y'-y=0,\ y(0)=3\) ได้</span><span lang="en">Laplace on \(y'-y=0,\ y(0)=3\) gives</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="1">\(y=3e^{t}\)</button><button type="button" class="quiz-op" data-ok="0">\(y=3e^{-t}\)</button><button type="button" class="quiz-op" data-ok="0">\(y=3t\)</button><button type="button" class="quiz-op" data-ok="0">\(y=e^{3t}\)</button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden>\(Y=\frac{3}{s-1}\)</div></fieldset><p class="quiz-score" aria-live="polite"></p></div>
+
+<h2 id="practice"><span lang="th">โจทย์สุ่มฝึกทำ</span><span lang="en">Random practice</span></h2><p class="small muted" lang="th">ระบบสุ่มตัวเลขใหม่ทุกครั้ง พิมพ์คำตอบแล้วกด “ตรวจคำตอบ” (รับเศษส่วน เช่น 3/4) ทำได้ไม่จำกัดจำนวนข้อ</p>
+<p class="small muted" lang="en">New numbers every time. Type your answer and press “Check” (fractions such as 3/4 are fine). Practise as much as you like.</p>
+<section class="widget" data-la="practice" data-gen="12"><header><span class="label"><span lang="th">ฝึกทำ</span><span lang="en">Practice</span></span><span class="title"><span lang="th">โจทย์สุ่มพร้อมเฉลย</span><span lang="en">Random problems with solutions</span></span></header><div class="w-body"></div></section>
+<!-- QUIZ:END -->
 
 <nav class="pager" id="pager" aria-label="Chapter navigation"></nav>
 

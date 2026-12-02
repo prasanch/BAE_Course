@@ -13,6 +13,8 @@
 <link rel="stylesheet" href="../../style.css">
 <script src="../../js/main.js"></script>
 <script src="../../js/analytics.js"></script>
+<script defer src="../../js/lab-core.js"></script>
+<script defer src="../../js/la-widgets.js"></script>
 </head>
 <body>
 <header class="topbar">
@@ -47,8 +49,11 @@
     <li><a href="#ex-2x2"><span lang="th">ตัวอย่าง 2 ตัวแปร</span><span lang="en">Example: 2 unknowns</span></a></li>
     <li><a href="#ex-3x3"><span lang="th">ตัวอย่าง 3 ตัวแปร</span><span lang="en">Example: 3 unknowns</span></a></li>
     <li><a href="#curve-fit"><span lang="th">การประยุกต์: หาสมการเส้นโค้ง</span><span lang="en">Application: fitting curves</span></a></li>
-    <li><a href="#exercises"><span lang="th">แบบฝึกหัด</span><span lang="en">Exercises</span></a></li>
-  </ol>
+        <li data-lab><a href="#lab"><span lang="th">ห้องทดลอง</span><span lang="en">Interactive lab</span></a></li>
+        <li><a href="#exercises"><span lang="th">แบบฝึกหัด</span><span lang="en">Exercises</span></a></li>
+        <li data-lab><a href="#quiz"><span lang="th">แบบทดสอบท้ายบท</span><span lang="en">End-of-chapter quiz</span></a></li>
+        <li data-lab><a href="#practice"><span lang="th">โจทย์สุ่มฝึกทำ</span><span lang="en">Random practice</span></a></li>
+          </ol>
 </nav>
 
 <!-- ============================================================ -->
@@ -294,6 +299,19 @@
 <p lang="th">แนวคิดเดียวกันใช้กับพหุนามดีกรีสูงกว่าได้ เช่น พาราโบลา \(y = ax^2 + bx + c\) ผ่านจุด 3 จุด จะได้ระบบสมการ 3 สมการที่<strong>เป็นเชิงเส้นใน \(a, b, c\)</strong> (ลองทำในแบบฝึกหัดข้อ 3)</p>
 <p lang="en">The same idea works for higher-degree polynomials. A parabola \(y = ax^2 + bx + c\) through three points gives three equations that are <strong>linear in \(a, b, c\)</strong> (try Exercise 3).</p>
 
+
+<!-- LAB:START -->
+<h2 id="lab"><span lang="th">ห้องทดลอง</span><span lang="en">Interactive lab</span></h2><p class="small muted" lang="th">ทดลองกับเครื่องมือด้านล่างเพื่อเห็นภาพของเนื้อหาในบทนี้</p>
+<p class="small muted" lang="en">Experiment with the tools below to see this chapter’s ideas in action.</p>
+<p lang="th">ระบบสมการสองตัวแปรคือเส้นตรงสองเส้น ลองเลื่อนค่าสัมประสิทธิ์ดูว่าเมื่อใดได้คำตอบเดียว ไม่มีคำตอบ หรือมีคำตอบมากมาย</p>
+<p lang="en">A system in two unknowns is two lines. Move the coefficients and watch when there is one solution, none, or infinitely many.</p>
+<section class="widget" data-la="lines2"><header><span class="label"><span lang="th">ทดลอง</span><span lang="en">Interactive</span></span><span class="title"><span lang="th">ระบบสมการ 2 ตัวแปร = เส้นตรงสองเส้น</span><span lang="en">Two equations = two lines</span></span></header><div class="w-body"></div></section>
+<p lang="th">ห้องทดลอง RREF: เลือกการดำเนินการตามแถวเอง หรือกด “ขั้นต่อไป” ให้ระบบแนะนำ ทุกขั้นคิดเป็นเศษส่วนแบบแม่นยำ</p>
+<p lang="en">The RREF lab: choose your own row operations or press “Next step” for a hint. Every step uses exact fractions.</p>
+<section class="widget" data-la="rref"><header><span class="label"><span lang="th">ทดลอง</span><span lang="en">Interactive</span></span><span class="title"><span lang="th">ห้องทดลองการดำเนินการตามแถว</span><span lang="en">Row-operation lab</span></span></header><div class="w-body"></div></section>
+<ul><li><span lang="th">ชุด “ตอบเดียว” คือแบบฝึกหัดข้อ 2 ลองทำด้วยมือก่อน แล้วเทียบทีละขั้น</span><span lang="en">“Unique” is Exercise 2: do it by hand first, then compare step by step.</span></li><li><span lang="th">ชุด “ไม่มีคำตอบ” จะจบด้วยแถว \(0\;0\;0 \mid c\) โดย \(c\ne0\)</span><span lang="en">“None” ends with a row \(0\;0\;0 \mid c\), \(c\ne0\).</span></li><li><span lang="th">ชุด “หาเส้นโค้ง” คือ \(y=ax^2+bx+c\) ผ่าน \((1,6),(2,11),(3,18)\)</span><span lang="en">“Curve fit” is \(y=ax^2+bx+c\) through \((1,6),(2,11),(3,18)\).</span></li></ul>
+<!-- LAB:END -->
+
 <!-- ============================================================ -->
 <h2 id="exercises"><span lang="th">แบบฝึกหัด</span><span lang="en">Exercises</span></h2>
 
@@ -369,6 +387,18 @@
     </div></div>
   </div>
 </div>
+
+
+
+
+<!-- QUIZ:START -->
+<h2 id="quiz"><span lang="th">แบบทดสอบท้ายบท</span><span lang="en">End-of-chapter quiz</span></h2><p class="small muted" lang="th">เลือกคำตอบเพื่อตรวจได้ทันที</p>
+<p class="small muted" lang="en">Pick an answer to check it straight away.</p><div class="quiz" data-quiz><fieldset class="quiz-q"><legend><span class="n">1.</span> <span lang="th">ข้อใดเป็นสมการเชิงเส้น</span><span lang="en">Which equation is linear?</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0">\(x^2+y=4\)</button><button type="button" class="quiz-op" data-ok="0">\(xy+2=0\)</button><button type="button" class="quiz-op" data-ok="0">\(\sin x+y=1\)</button><button type="button" class="quiz-op" data-ok="1">\(\sqrt3\,x-\pi y=e\)</button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden><span lang="th">\(\sqrt3,\pi,e\) เป็นค่าคงที่ ตัวแปรมีกำลังหนึ่ง</span><span lang="en">\(\sqrt3,\pi,e\) are constants; each variable has power 1.</span></div></fieldset><fieldset class="quiz-q"><legend><span class="n">2.</span> <span lang="th">การดำเนินการใด <strong>ไม่ใช่</strong> การดำเนินการตามแถวมูลฐาน</span><span lang="en">Which is <strong>not</strong> an elementary row operation?</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0">\(R_1\leftrightarrow R_2\)</button><button type="button" class="quiz-op" data-ok="0">\(R_2\to R_2-3R_1\)</button><button type="button" class="quiz-op" data-ok="1">\(R_1\to0\cdot R_1\)</button><button type="button" class="quiz-op" data-ok="0">\(R_3\to\tfrac12R_3\)</button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden><span lang="th">ห้ามคูณแถวด้วยศูนย์ เพราะข้อมูลของสมการหายไป</span><span lang="en">Multiplying by zero destroys an equation.</span></div></fieldset><fieldset class="quiz-q"><legend><span class="n">3.</span> <span lang="th">RREF มีแถว \([\,0\;0\;0\mid5\,]\) แปลว่า</span><span lang="en">An RREF row \([\,0\;0\;0\mid5\,]\) means</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0">\(z=5\)</button><button type="button" class="quiz-op" data-ok="0"><span lang="th">คำตอบมากมาย</span><span lang="en">infinitely many solutions</span></button><button type="button" class="quiz-op" data-ok="0"><span lang="th">คำตอบเดียว</span><span lang="en">a unique solution</span></button><button type="button" class="quiz-op" data-ok="1"><span lang="th">ไม่มีคำตอบ</span><span lang="en">no solution</span></button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden><span lang="th">อ่านได้ว่า \(0=5\) เป็นไปไม่ได้</span><span lang="en">It reads \(0=5\).</span></div></fieldset><fieldset class="quiz-q"><legend><span class="n">4.</span> <span lang="th">ระบบ 3 สมการ 3 ตัวแปรที่ RREF มีตัวนำเพียง 2 ตัวและไม่มีแถวขัดแย้ง จะมีคำตอบ</span><span lang="en">A 3×3 system whose RREF has 2 pivots and no contradiction has</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0"><span lang="th">คำตอบเดียว</span><span lang="en">exactly one</span></button><button type="button" class="quiz-op" data-ok="0"><span lang="th">ไม่มี</span><span lang="en">none</span></button><button type="button" class="quiz-op" data-ok="0"><span lang="th">สองคำตอบ</span><span lang="en">exactly two</span></button><button type="button" class="quiz-op" data-ok="1"><span lang="th">มากมายไม่จำกัด (ตัวแปรอิสระ 1 ตัว)</span><span lang="en">infinitely many solutions (1 free variable)</span></button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden><span lang="th">ตัวแปรที่ไม่มีตัวนำเป็นตัวแปรอิสระ</span><span lang="en">The column without a pivot is free.</span></div></fieldset><fieldset class="quiz-q"><legend><span class="n">5.</span> <span lang="th">เส้น \(x+2y=4\) และ \(2x+4y=2\)</span><span lang="en">The lines \(x+2y=4\) and \(2x+4y=2\)</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="1"><span lang="th">ขนานกัน ไม่มีคำตอบ</span><span lang="en">are parallel: no solution</span></button><button type="button" class="quiz-op" data-ok="0"><span lang="th">ตัดกันจุดเดียว</span><span lang="en">meet once</span></button><button type="button" class="quiz-op" data-ok="0"><span lang="th">ทับกัน</span><span lang="en">coincide</span></button><button type="button" class="quiz-op" data-ok="0"><span lang="th">ตั้งฉากกัน</span><span lang="en">are perpendicular</span></button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden><span lang="th">ความชันเท่ากันแต่ค่าคงที่ไม่เป็นสัดส่วน</span><span lang="en">Same slope, different intercepts.</span></div></fieldset><fieldset class="quiz-q"><legend><span class="n">6.</span> <span lang="th">ต้องการ \(y=ax^2+bx+c\) ผ่าน 3 จุด จะได้ระบบสมการเชิงเส้นในตัวแปรใด</span><span lang="en">Fitting \(y=ax^2+bx+c\) through 3 points gives a linear system in</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0"><span lang="th">ไม่เป็นเชิงเส้น</span><span lang="en">it is not linear</span></button><button type="button" class="quiz-op" data-ok="0">\(x^2,x\)</button><button type="button" class="quiz-op" data-ok="0">\(x,y\)</button><button type="button" class="quiz-op" data-ok="1">\(a,b,c\)</button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden><span lang="th">\(x,y\) เป็นตัวเลขที่รู้ค่า สัมประสิทธิ์เป็นตัวไม่รู้</span><span lang="en">The points are known numbers; the coefficients are the unknowns.</span></div></fieldset><p class="quiz-score" aria-live="polite"></p></div>
+
+<h2 id="practice"><span lang="th">โจทย์สุ่มฝึกทำ</span><span lang="en">Random practice</span></h2><p class="small muted" lang="th">ระบบสุ่มตัวเลขใหม่ทุกครั้ง พิมพ์คำตอบแล้วกด “ตรวจคำตอบ” (รับเศษส่วน เช่น 3/4) ทำได้ไม่จำกัดจำนวนข้อ</p>
+<p class="small muted" lang="en">New numbers every time. Type your answer and press “Check” (fractions such as 3/4 are fine). Practise as much as you like.</p>
+<section class="widget" data-la="practice" data-gen="1"><header><span class="label"><span lang="th">ฝึกทำ</span><span lang="en">Practice</span></span><span class="title"><span lang="th">โจทย์สุ่มพร้อมเฉลย</span><span lang="en">Random problems with solutions</span></span></header><div class="w-body"></div></section>
+<!-- QUIZ:END -->
 
 <nav class="pager" id="pager" aria-label="Chapter navigation"></nav>
 

@@ -13,6 +13,8 @@
 <link rel="stylesheet" href="../../style.css">
 <script src="../../js/main.js"></script>
 <script src="../../js/analytics.js"></script>
+<script defer src="../../js/lab-core.js"></script>
+<script defer src="../../js/la-widgets.js"></script>
 </head>
 <body>
 <header class="topbar">
@@ -49,8 +51,11 @@
     <li><a href="#proj"><span lang="th">การฉาย</span><span lang="en">Projection</span></a></li>
     <li><a href="#distance"><span lang="th">ระยะจากจุดถึงเส้นตรง</span><span lang="en">Point-to-line distance</span></a></li>
     <li><a href="#cross"><span lang="th">ผลคูณไขว้</span><span lang="en">Cross product</span></a></li>
-    <li><a href="#exercises"><span lang="th">แบบฝึกหัด</span><span lang="en">Exercises</span></a></li>
-  </ol>
+        <li data-lab><a href="#lab"><span lang="th">ห้องทดลอง</span><span lang="en">Interactive lab</span></a></li>
+        <li><a href="#exercises"><span lang="th">แบบฝึกหัด</span><span lang="en">Exercises</span></a></li>
+        <li data-lab><a href="#quiz"><span lang="th">แบบทดสอบท้ายบท</span><span lang="en">End-of-chapter quiz</span></a></li>
+        <li data-lab><a href="#practice"><span lang="th">โจทย์สุ่มฝึกทำ</span><span lang="en">Random practice</span></a></li>
+          </ol>
 </nav>
 
 <!-- ============================================================ -->
@@ -319,6 +324,16 @@ D = \frac{|\overrightarrow{QP_0}\cdot\vec n|}{\lVert\vec n\rVert}
 <p lang="th">ตัวอย่าง: กล่อง \(\vec u = (2,0,0),\ \vec v = (0,3,0),\ \vec w = (0,0,4)\): \(\vec v\times\vec w = (12, 0, 0) = 12\hat i\) ดังนั้น \(\vec u\cdot(\vec v\times\vec w) = 2\hat i\cdot 12\hat i = 24 = 2\times3\times4\) ✓</p>
 <p lang="en">Example: the box \(\vec u = (2,0,0),\ \vec v = (0,3,0),\ \vec w = (0,0,4)\): \(\vec v\times\vec w = (12, 0, 0) = 12\hat i\), so \(\vec u\cdot(\vec v\times\vec w) = 2\hat i\cdot 12\hat i = 24 = 2\times3\times4\) ✓</p>
 
+
+<!-- LAB:START -->
+<h2 id="lab"><span lang="th">ห้องทดลอง</span><span lang="en">Interactive lab</span></h2><p class="small muted" lang="th">ทดลองกับเครื่องมือด้านล่างเพื่อเห็นภาพของเนื้อหาในบทนี้</p>
+<p class="small muted" lang="en">Experiment with the tools below to see this chapter’s ideas in action.</p>
+<p lang="th">ลากปลายลูกศร \(\vec u\) และ \(\vec v\) แล้วเลือกการดำเนินการ ตัวเลขทั้งหมดคำนวณใหม่ทันที</p>
+<p lang="en">Drag the tips of \(\vec u\) and \(\vec v\) and pick an operation; every number updates live.</p>
+<section class="widget" data-la="vec"><header><span class="label"><span lang="th">ทดลอง</span><span lang="en">Interactive</span></span><span class="title"><span lang="th">เวกเตอร์ ผลคูณจุด ภาพฉาย และระยะ</span><span lang="en">Vectors, dot product, projection and distance</span></span></header><div class="w-body"></div></section>
+<ul><li><span lang="th">โหมดผลคูณจุด: หาตำแหน่งที่ \(\vec u\cdot\vec v=0\) แล้วสังเกตมุม</span><span lang="en">Dot mode: find where \(\vec u\cdot\vec v=0\) and look at the angle.</span></li><li><span lang="th">โหมดภาพฉาย: \(\vec u-\operatorname{proj}_{\vec v}\vec u\) ตั้งฉากกับ \(\vec v\) เสมอ</span><span lang="en">Projection mode: \(\vec u-\operatorname{proj}_{\vec v}\vec u\) is always perpendicular to \(\vec v\).</span></li><li><span lang="th">โหมดระยะจุดถึงเส้น: \(\vec v=(a,b)\) คือเวกเตอร์แนวฉากของเส้น \(ax+by+c=0\)</span><span lang="en">Point-to-line mode: \(\vec v=(a,b)\) is the normal of \(ax+by+c=0\).</span></li></ul>
+<!-- LAB:END -->
+
 <!-- ============================================================ -->
 <h2 id="exercises"><span lang="th">แบบฝึกหัด</span><span lang="en">Exercises</span></h2>
 
@@ -359,6 +374,18 @@ D = \frac{|\overrightarrow{QP_0}\cdot\vec n|}{\lVert\vec n\rVert}
     </div></details>
   </div></div></div>
 </div>
+
+
+
+
+<!-- QUIZ:START -->
+<h2 id="quiz"><span lang="th">แบบทดสอบท้ายบท</span><span lang="en">End-of-chapter quiz</span></h2><p class="small muted" lang="th">เลือกคำตอบเพื่อตรวจได้ทันที</p>
+<p class="small muted" lang="en">Pick an answer to check it straight away.</p><div class="quiz" data-quiz><fieldset class="quiz-q"><legend><span class="n">1.</span> <span lang="th">\(\lVert(3,4,12)\rVert\) เท่ากับ</span><span lang="en">\(\lVert(3,4,12)\rVert\) is</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="1">13</button><button type="button" class="quiz-op" data-ok="0">12</button><button type="button" class="quiz-op" data-ok="0">169</button><button type="button" class="quiz-op" data-ok="0">19</button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden>\(\sqrt{9+16+144}\)</div></fieldset><fieldset class="quiz-q"><legend><span class="n">2.</span> <span lang="th">ถ้า \(\vec u\cdot\vec v=0\) (ทั้งคู่ไม่เป็นศูนย์) แสดงว่า</span><span lang="en">If \(\vec u\cdot\vec v=0\) (both non-zero), they are</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0"><span lang="th">ทิศตรงข้าม</span><span lang="en">opposite</span></button><button type="button" class="quiz-op" data-ok="0"><span lang="th">ขนานกัน</span><span lang="en">parallel</span></button><button type="button" class="quiz-op" data-ok="0"><span lang="th">ยาวเท่ากัน</span><span lang="en">of equal length</span></button><button type="button" class="quiz-op" data-ok="1"><span lang="th">ตั้งฉากกัน</span><span lang="en">perpendicular</span></button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden>\(\cos\theta=0\)</div></fieldset><fieldset class="quiz-q"><legend><span class="n">3.</span> <span lang="th">เวกเตอร์แนวฉากของเส้น \(2x-3y+5=0\) คือ</span><span lang="en">A normal vector of \(2x-3y+5=0\) is</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0">\((-3,5)\)</button><button type="button" class="quiz-op" data-ok="1">\((2,-3)\)</button><button type="button" class="quiz-op" data-ok="0">\((3,2)\)</button><button type="button" class="quiz-op" data-ok="0">\((2,5)\)</button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden><span lang="th">สัมประสิทธิ์ของ \(x\) และ \(y\)</span><span lang="en">The coefficients of \(x\) and \(y\).</span></div></fieldset><fieldset class="quiz-q"><legend><span class="n">4.</span> <span lang="th">\(\operatorname{proj}_{(1,0)}(3,4)\) คือ</span><span lang="en">\(\operatorname{proj}_{(1,0)}(3,4)\) is</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="1">\((3,0)\)</button><button type="button" class="quiz-op" data-ok="0">\((3,4)\)</button><button type="button" class="quiz-op" data-ok="0">3</button><button type="button" class="quiz-op" data-ok="0">\((0,4)\)</button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden><span lang="th">เงาบนแกน \(x\)</span><span lang="en">The shadow on the \(x\)-axis.</span></div></fieldset><fieldset class="quiz-q"><legend><span class="n">5.</span> <span lang="th">\(\hat i\times\hat j\) เท่ากับ</span><span lang="en">\(\hat i\times\hat j\) equals</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0">\(0\)</button><button type="button" class="quiz-op" data-ok="1">\(\hat k\)</button><button type="button" class="quiz-op" data-ok="0">\(1\)</button><button type="button" class="quiz-op" data-ok="0">\(-\hat k\)</button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden><span lang="th">กฎมือขวา</span><span lang="en">Right-hand rule.</span></div></fieldset><fieldset class="quiz-q"><legend><span class="n">6.</span> <span lang="th">พื้นที่สามเหลี่ยมที่มีด้าน \(\vec u,\vec v\) คือ</span><span lang="en">The area of the triangle with sides \(\vec u,\vec v\) is</span></legend><div class="quiz-ops"><button type="button" class="quiz-op" data-ok="0">\(\lVert\vec u\times\vec v\rVert\)</button><button type="button" class="quiz-op" data-ok="0">\(\lVert\vec u\rVert\lVert\vec v\rVert\)</button><button type="button" class="quiz-op" data-ok="0">\(\tfrac12\,\vec u\cdot\vec v\)</button><button type="button" class="quiz-op" data-ok="1">\(\tfrac12\lVert\vec u\times\vec v\rVert\)</button></div><p class="quiz-fb" aria-live="polite"></p><div class="quiz-why" hidden><span lang="th">ครึ่งหนึ่งของสี่เหลี่ยมด้านขนาน</span><span lang="en">Half the parallelogram.</span></div></fieldset><p class="quiz-score" aria-live="polite"></p></div>
+
+<h2 id="practice"><span lang="th">โจทย์สุ่มฝึกทำ</span><span lang="en">Random practice</span></h2><p class="small muted" lang="th">ระบบสุ่มตัวเลขใหม่ทุกครั้ง พิมพ์คำตอบแล้วกด “ตรวจคำตอบ” (รับเศษส่วน เช่น 3/4) ทำได้ไม่จำกัดจำนวนข้อ</p>
+<p class="small muted" lang="en">New numbers every time. Type your answer and press “Check” (fractions such as 3/4 are fine). Practise as much as you like.</p>
+<section class="widget" data-la="practice" data-gen="3"><header><span class="label"><span lang="th">ฝึกทำ</span><span lang="en">Practice</span></span><span class="title"><span lang="th">โจทย์สุ่มพร้อมเฉลย</span><span lang="en">Random problems with solutions</span></span></header><div class="w-body"></div></section>
+<!-- QUIZ:END -->
 
 <nav class="pager" id="pager" aria-label="Chapter navigation"></nav>
 
